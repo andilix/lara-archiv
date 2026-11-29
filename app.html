@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'fab4f1d173e935fe') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '8b9d635fee03b6d9') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
