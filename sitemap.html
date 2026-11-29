@@ -1,0 +1,236 @@
+<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><script>try{if(!localStorage.getItem("pub-k"))location.replace("index.html")}catch(e){}</script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lara Archiv Sitemap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, a family reference sheet
+   IDEA the app's own bottom menu, unfolded into a map like a stadium signpost
+   PICTURE the red banner and six-tab nav bar drawn large, each tab dropping a line into its column
+   COLOUR white ground, app red #C3122B, deep red #6E0A14, warm grey ink, gold for new features
+   TYPE Plus Jakarta Sans 800 display + Plus Jakarta Sans text
+   LAYOUT laptop: banner, nav bar, six columns; 720px: three columns; phone: one column in menu order */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140a0b);--ink:light-dark(#241517,#f5eeee);--muted:light-dark(#6d5f61,#bcaeb0);--line:light-dark(#eadfe0,#3a2729);--card:light-dark(#fbf6f6,#1f1214);--red:light-dark(#C3122B,#FF6E73);--deep:#6E0A14;--gold:light-dark(#9a6b00,#f0c14b);--goldbg:light-dark(#fff3d1,#3a2c08)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:linear-gradient(140deg,#6E0A14,#A3121F 55%,#D9412F);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem);padding-bottom:84px;position:relative;overflow:hidden}
+.top .num{position:absolute;right:max(5vw,16px);top:-30px;font-weight:800;font-size:clamp(140px,22vw,260px);line-height:1;opacity:.1;letter-spacing:-.04em}
+.top h1{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;max-width:16ch}
+.top p{margin:0;max-width:56ch;font-size:17px;opacity:.92}
+.banner{display:flex;align-items:center;gap:14px;margin-top:26px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:12px 16px;max-width:560px}
+.banner .av{width:52px;height:52px;border-radius:50%;background:#fff;color:#A3121F;display:grid;place-items:center;font-weight:800;font-size:20px;flex:0 0 auto;position:relative}
+.banner .av b{position:absolute;right:-4px;bottom:-4px;background:#f0c14b;color:#3a2c08;font-size:11px;border-radius:999px;padding:1px 6px}
+.banner small{display:block;font-size:13px;opacity:.85}
+.banner strong{font-size:18px}
+.nav{position:relative;margin-top:-52px;z-index:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;background:light-dark(#fff,#241517);border:1px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 8px 24px rgba(110,10,20,.14)}
+.nav a{display:block;text-align:center;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:12px 4px;border-radius:14px}
+.nav a:hover,.nav a:focus-visible{background:var(--red);color:#fff;outline:none}
+a.go{color:inherit;text-decoration:none;border-bottom:2px solid color-mix(in srgb,var(--red) 40%,transparent)}
+a.go:hover,a.go:focus-visible{color:var(--red);border-bottom-color:var(--red);outline:none}
+.card h2 a.go,.band h2 a.go{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--goldbg);color:var(--gold);vertical-align:2px}
+.tag.ed{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+.col{position:relative;padding-top:22px}
+.col::before{content:"";position:absolute;left:50%;top:0;height:22px;border-left:2px dashed var(--red);opacity:.5}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;height:100%}
+.card h2{margin:0 0 2px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:var(--red)}
+.card .sub{font-size:13px;color:var(--muted);margin:0 0 10px}
+.card h3{font-size:13px;font-weight:800;margin:12px 0 4px;color:var(--ink)}
+ul{margin:0;padding:0;list-style:none}
+li{font-size:14px;line-height:1.4;padding:5px 0 5px 14px;border-top:1px solid var(--line);position:relative}
+li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--red);opacity:.7}
+li .d{display:block;font-size:13px;color:var(--muted)}
+.band{padding-block:clamp(28px,4vw,56px)}
+.band h2.sec{font-weight:800;font-size:clamp(24px,4vw,32px);letter-spacing:-.02em;margin:0 0 6px}
+.band p.lead{margin:0 0 18px;color:var(--muted);max-width:62ch}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.start{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;counter-reset:s}
+.start div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14px}
+.start b{display:block;font-size:15px;margin-bottom:2px}
+.start div::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;font-size:12px;margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}.col:nth-child(n+4)::before{display:none}.start{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cols,.grid3,.start{grid-template-columns:minmax(0,1fr)}.col::before{display:none}.col{padding-top:0}.nav{grid-template-columns:repeat(3,minmax(0,1fr))}.nav a{font-size:13px;padding:10px 2px}.top{padding-bottom:80px}}
+</style>
+
+<header class="top">
+  <div class="num" aria-hidden="true">13</div>
+  <div class="wrap">
+    <h1>Lara Fußball Archiv: alle Seiten auf einen Blick</h1>
+    <p>Jeder Menüpunkt mit allen Funktionen. Mit „Bearbeiten“ markierte Punkte gibt es nur in Laras App, nicht in der Familien-Ansicht.</p><p style="margin-top:14px"><a href="app.html" style="color:#fff;font-weight:800">‹ Zurück zum Archiv</a></p>
+    <div class="banner" aria-label="Banner oben auf jeder Seite">
+      <div class="av">L<b>13</b></div>
+      <div><small>Banner auf jeder Seite · Saison wählen · Tipp aufs Profilbild öffnet die Startseite</small><strong>Lara · Torfrau</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="nav" aria-label="Menü der App">
+    <a href="app.html#spiele">Spiele</a><a href="app.html#rueckblick">Rückblick</a><a href="app.html#statistik">Statistik</a><a href="app.html#gegner">Gegner</a><a href="app.html#fotos">Fotos</a><a href="app.html#kader">Kader</a>
+  </nav>
+  <div class="legend"><span><span class="tag">Neu</span> in den letzten Tagen dazugekommen</span><span><span class="tag ed">Bearbeiten</span> nur im Bearbeiten-Modus sichtbar</span><span>Unterstrichene Namen und Überschriften mit › öffnen die Seite direkt</span></div>
+
+  <div class="cols">
+    <section class="col" id="spiele"><div class="card">
+      <h2><a class="go" href="app.html#spiele">Spiele <span aria-hidden="true">›</span></a></h2><p class="sub">Alle Spiele und Turniere</p>
+      <ul>
+        <li>Anstehend und Vergangen<span class="d">mit Monatstrennern</span></li>
+        <li>Suche, Filter nach Ergebnis und Bewerb</li>
+        <li>Ergebnis farbig hervorgehoben</li>
+        <li>+ Spiel <span class="tag ed">Bearbeiten</span></li>
+        <li>Spiele aus Excel importieren</li>
+        <li>Aus Kalender importieren (.ics)</li>
+      </ul>
+      <h3>Spielansicht</h3>
+      <ul>
+        <li>Spielbericht-Karte mit Ergebnis, Ort, Belag, Wetter, km</li>
+        <li>Laras Werte und Positionen</li>
+        <li>Fotos, Video, wichtiger Moment</li>
+        <li>Spielbericht teilen, als Text oder Bild</li>
+      </ul>
+      <h3>Spielformular</h3>
+      <ul>
+        <li>Spiel: Datum, Uhrzeit, Gegner, Heim/Auswärts/Neutral, Altersklasse, Bewerb</li>
+        <li>Ort: Ort, Stadion, Kilometer <span class="tag">Neu</span>, Belag, Wetter</li>
+        <li>Turnier und Hallenturnier: Platz, Teams, Spiele gespielt</li>
+        <li>Lara: Minuten, Gegentore, Elfer gehalten, Position, 2. Position mit Minuten <span class="tag">Neu</span>, Verwarnung, Elfer vergeben, Note</li>
+        <li>Erinnerung: Notiz, Moment, Video, Fotos</li>
+      </ul>
+    </div></section>
+
+    <section class="col" id="rueckblick"><div class="card">
+      <h2><a class="go" href="app.html#rueckblick">Rückblick <span aria-hidden="true">›</span></a></h2><p class="sub">Erinnerungen und Erfolge</p>
+      <ul>
+        <li><a class="go" href="app.html#story">Saison-Story</a> <span class="tag">Neu</span><span class="d">Karten zum Wischen, als Bild teilen</span></li>
+        <li><a class="go" href="app.html#zeitstrahl">Zeitstrahl</a> <span class="tag">Neu</span><span class="d">ganze Karriere seit 2018</span></li>
+        <li><a class="go" href="app.html#saisonbericht">Saisonbericht</a><span class="d">als Datei speichern</span></li>
+        <li><a class="go" href="app.html#saisonrueckblick">Saisonrückblick</a></li>
+        <li><a class="go" href="app.html#rueckblick">Jahrbuch als PDF</a><span class="d">mit Kader und Mannschaftsfotos</span></li>
+      </ul>
+      <h3>Auf der Seite</h3>
+      <ul>
+        <li>Saison-Block: Mannschaftsfoto, Profilbild, Rückennummer</li>
+        <li>Pokale und Medaillen: 1., 2., 3. Plätze, Auszeichnungen</li>
+        <li>Jubiläen <span class="tag">Neu</span></li>
+        <li>Wichtige Momente</li>
+        <li>Auszeichnungen</li>
+        <li>Erfolge: Liga und Cup <span class="tag ed">Bearbeiten</span></li>
+        <li>Turniere</li>
+        <li>Vereinsstationen</li>
+      </ul>
+    </div></section>
+
+    <section class="col" id="statistik"><div class="card">
+      <h2><a class="go" href="app.html#statistik">Statistik <span aria-hidden="true">›</span></a></h2><p class="sub">Zahlen der gewählten Saison</p>
+      <h3>Zahlen</h3>
+      <ul>
+        <li>Spiele, Siege, Unentschieden, Niederlagen</li>
+        <li>Turniere, Spiele bei Turnieren</li>
+        <li>Spielminuten, pro Spiel, im Tor, im Feld <span class="tag">Neu</span></li>
+        <li>Tore, Vorlagen</li>
+        <li>Gegentore, pro Spiel, Torverhältnis</li>
+        <li>Spiele ohne Gegentor, Elfer gehalten</li>
+        <li>Karten, Einsatzquote, Note</li>
+        <li>Gefahrene Kilometer <span class="tag">Neu</span></li>
+      </ul>
+      <h3>Auswertungen</h3>
+      <ul>
+        <li>Rekorde, auch Niederlagen</li>
+        <li>Saisonvergleich</li>
+        <li>Aktueller Verein</li>
+        <li>Nach Verein</li>
+        <li>Nach Heim / Auswärts / Neutral</li>
+        <li>Nach Bewerb</li>
+        <li>Nach Altersklasse</li>
+        <li>Nach Belag</li>
+      </ul>
+    </div></section>
+
+    <section class="col" id="gegner"><div class="card">
+      <h2><a class="go" href="app.html#gegner">Gegner <span aria-hidden="true">›</span></a></h2><p class="sub">Bilanz gegen jedes Team</p>
+      <ul>
+        <li>Alle Gegner alphabetisch</li>
+        <li>Siege, Unentschieden, Niederlagen, Tore</li>
+        <li>Jedes Spiel mit Datum und Verein, für den Lara damals spielte</li>
+      </ul>
+      <h3>Auch auf der Startseite</h3>
+      <ul>
+        <li>Bilanz gegen den nächsten Gegner</li>
+      </ul>
+    </div></section>
+
+    <section class="col" id="fotos"><div class="card">
+      <h2><a class="go" href="app.html#fotos">Fotos <span aria-hidden="true">›</span></a></h2><p class="sub">Fotoalbum</p>
+      <ul>
+        <li>Alle Fotos nach Saison und Spiel</li>
+        <li>Vollbild mit Wischen und Zähler <span class="tag">Neu</span></li>
+        <li>Fotos werden beim Spiel hochgeladen<span class="d">nur in Chrome, nicht in der Claude-App</span></li>
+      </ul>
+    </div></section>
+
+    <section class="col" id="kader"><div class="card">
+      <h2><a class="go" href="app.html#kader">Kader <span aria-hidden="true">›</span></a></h2><p class="sub">Mannschaften je Saison</p>
+      <ul>
+        <li>Auswahlmenü für mehrere Kader pro Saison</li>
+        <li>Spielerinnen nach Position, Trainerteam mit Kürzel TR, CO, TW</li>
+        <li>Nachnamen in Großbuchstaben</li>
+        <li>Mannschaftsfoto je Kader <span class="tag">Neu</span></li>
+        <li>Kader umbenennen <span class="tag ed">Bearbeiten</span></li>
+        <li>+ Person hinzufügen <span class="tag ed">Bearbeiten</span></li>
+      </ul>
+      <h3>Kader 2026/27</h3>
+      <ul>
+        <li>VFV Auswahl U15</li>
+        <li>VFV Auswahl U14 <span class="tag">Neu</span></li>
+      </ul>
+    </div></section>
+  </div>
+</div>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="sec"><a class="go" href="app.html#start">Startseite <span aria-hidden="true">›</span></a>, von oben nach unten</h2>
+    <p class="lead">Die Startseite öffnet sich beim Start der App und mit einem Tipp aufs Profilbild.</p>
+    <div class="start">
+      <div><b>Hinweise</b>Spiele ohne Ergebnis, Spiele mit fehlenden Angaben</div>
+      <div><b>Nächstes Spiel</b>mit Bilanz gegen den Gegner</div>
+      <div><b>Weitere Termine</b>die nächsten 3 Spiele</div>
+      <div><b>Saison bisher</b>Spiele, Bilanz, zu null, Form, Serien</div>
+      <div><b>Letztes Spiel</b>mit Laras Werten und Moment</div>
+      <div><b>Jubiläen</b>neue und wie viel bis zum nächsten <span class="tag">Neu</span></div>
+      <div><b>Heute vor … Jahren</b>ein Spiel von damals</div>
+      <div><b>Neuestes Foto</b>mit Link zum Fotoalbum</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap grid3">
+    <div class="card"><h2>Unten auf jeder Seite</h2><p class="sub">Fußleiste</p><ul>
+      <li><a class="go" href="app.html#profil">Profil</a>: Kind und Team, Spielerkarte teilen</li>
+      <li>Nur ansehen</li>
+      <li>Bearbeitung aktivieren, mit Passwort</li>
+      <li><a class="go" href="app.html#luecken">Liste mit fehlenden Angaben</a> <span class="tag ed">Bearbeiten</span></li>
+    </ul></div>
+    <div class="card"><h2><a class="go" href="app.html#start">Sicherung <span aria-hidden="true">›</span></a></h2><p class="sub">Daten sichern und mitnehmen</p><ul>
+      <li>Sicherung herunterladen</li>
+      <li>Sicherung einlesen</li>
+      <li>Spiele, Erfolge, Kader als CSV</li>
+    </ul></div>
+    <div class="card"><h2>Im Hintergrund</h2><p class="sub">Was die App selbst erledigt</p><ul>
+      <li>Gemeinsame Daten für alle, mit denen du teilst</li>
+      <li>Kilometer pro Ort merken <span class="tag">Neu</span></li>
+      <li>Jubiläen automatisch berechnen <span class="tag">Neu</span></li>
+      <li>Autovervollständigung für Gegner, Orte, Vereine</li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><div class="wrap">Training ist ausgeblendet und kommt später wieder. Wetter muss von Hand gewählt werden, weil die App keinen Internetzugriff hat.</div></footer>
+
+</body></html>
