@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '0335f1a5ddb24b0e') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '3266dbaf880d6adc') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -23,7 +23,7 @@
   } };
 })();
 </script></head><body>
-<title>Lara Fußball Archiv</title>
+<title>Lara Fußball Laufbahn</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -914,7 +914,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var bs = sl.small ? 76 : String(sl.big).length > 14 ? 110 : 150;
     y = wrap(sl.big || '', bs, '800', y, 940, bs * 1.1) + 30;
     x.globalAlpha = 0.9; wrap(sl.sub || '', 46, '600', y, 900, 60); x.globalAlpha = 0.7;
-    x.font = '700 36px ' + F; x.fillText((state.child || 'Lara') + ' · Fußball Archiv', W / 2, H - 110);
+    x.font = '700 36px ' + F; x.fillText((state.child || 'Lara') + ' · Fußball Laufbahn', W / 2, H - 110);
     return new Promise(function (res, rej) { try { c.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png'); } catch (e) { rej(e); } });
   }
   async function storyShare() {
@@ -1192,16 +1192,16 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     }).join('') + '</div></section>';
   }
   function repPage() { var pg = VIEWNAMES[view] || view, g = view === 'ginfo' ? state.games.find(function (x) { return x.id === editId; }) : null; return g ? pg + ' ' + fdate(g) + ' ' + (g.opp || '') : pg; }
-  function repMsgText(t) { return 'Fehler im Lara Fußball Archiv (Seite: ' + repPage() + '):\n' + (t || ''); }
+  function repMsgText(t) { return 'Fehler im Lara Fußball Laufbahn (Seite: ' + repPage() + '):\n' + (t || ''); }
   function updateRepLinks() {
     var ta = document.getElementById('rep-text'), t = ta ? ta.value.trim() : '', wa = document.getElementById('rep-wa'), ml = document.getElementById('rep-mail');
     if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(repMsgText(t));
-    if (ml) ml.href = 'mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Archiv') + '&body=' + encodeURIComponent(repMsgText(t));
+    if (ml) ml.href = 'mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Laufbahn') + '&body=' + encodeURIComponent(repMsgText(t));
   }
   function reportDialog() {
     if (!repOpen) return '';
     if (forcedRO || !repCol) return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Schreib es hier hinein und schick es per WhatsApp oder E-Mail an Andi.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
-      '<div class="row" style="margin-top:10px"><a class="btn rsend" id="rep-wa" style="text-decoration:none" href="https://wa.me/?text=' + encodeURIComponent(repMsgText('')) + '" target="_blank" rel="noopener">Per WhatsApp senden</a><a class="btn" id="rep-mail" style="text-decoration:none" href="mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Archiv') + '">Per E-Mail</a>' + (cmts && cmts.openComposer ? '<button class="btn" type="button" data-act="repcmt">Als Kommentar</button>' : '') + '<button class="btn" type="button" data-act="repclose">Schließen</button></div><p class="rmsg" role="status">' + esc(repMsg) + '</p></div></div>';
+      '<div class="row" style="margin-top:10px"><a class="btn rsend" id="rep-wa" style="text-decoration:none" href="https://wa.me/?text=' + encodeURIComponent(repMsgText('')) + '" target="_blank" rel="noopener">Per WhatsApp senden</a><a class="btn" id="rep-mail" style="text-decoration:none" href="mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Laufbahn') + '">Per E-Mail</a>' + (cmts && cmts.openComposer ? '<button class="btn" type="button" data-act="repcmt">Als Kommentar</button>' : '') + '<button class="btn" type="button" data-act="repclose">Schließen</button></div><p class="rmsg" role="status">' + esc(repMsg) + '</p></div></div>';
     return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Zum Beispiel ein falsches Ergebnis oder ein Tippfehler.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
       '<p class="rmsg" role="status">' + esc(repMsg) + '</p><div class="row"><button class="btn rsend" type="button" data-act="repsend">Senden</button><button class="btn" type="button" data-act="repclose">Abbrechen</button></div></div></div>';
   }
@@ -1403,7 +1403,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       var sc = Math.max(960 / pic.width, ph / pic.height), dw = pic.width * sc, dh = pic.height * sc;
       x.drawImage(pic, 60 + (960 - dw) / 2, cy + (ph - dh) / 2, dw, dh); x.restore();
     }
-    x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '700 28px ' + F; x.fillText('Lara Fußball Archiv', W / 2, H - 38);
+    x.textAlign = 'center'; x.fillStyle = 'rgba(255,255,255,.75)'; x.font = '700 28px ' + F; x.fillText('Lara Fußball Laufbahn', W / 2, H - 38);
     return new Promise(function (res, rej) { try { c.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png'); } catch (e) { rej(e); } });
   }
   async function playerCardBlob() {
@@ -1442,7 +1442,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       x.fillStyle = '#fff'; x.font = '800 50px ' + F; x.fillText(String(ch[0]), px + cw / 2, 1236);
       x.font = '600 24px ' + F; x.fillStyle = 'rgba(255,255,255,.85)'; x.fillText(ch[1], px + cw / 2, 1272);
     });
-    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '700 24px ' + F; x.fillText('Lara Fußball Archiv', cx, H - 22);
+    x.fillStyle = 'rgba(255,255,255,.6)'; x.font = '700 24px ' + F; x.fillText('Lara Fußball Laufbahn', cx, H - 22);
     return new Promise(function (res, rej) { try { c.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png'); } catch (e) { rej(e); } });
   }
   var cardUrl = '';
@@ -1609,7 +1609,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       say('Erstelle PDF ...');
       var P = MiniPdf(), RED = '#A3121F', MUT = '#6F6566', LINE = '#EAE1E1', y = 0, pn = 1;
       var name = state.child || 'Lara', num = si.number || state.number || '13', role = state.role || 'Torfrau', club = lastClub() || state.team || '';
-      var foot = function () { P.text('Lara Fußball Archiv · Seite ' + pn, 105, 290, 8, { align: 'center', color: MUT }); pn++; };
+      var foot = function () { P.text('Lara Fußball Laufbahn · Seite ' + pn, 105, 290, 8, { align: 'center', color: MUT }); pn++; };
       var newPage = function () { if (pn > 1) foot(); else pn++; P.page(); y = 20; };
       var ensure = function (h) { if (y + h > 278) newPage(); };
       var head = function (t) { ensure(16); y += 6; P.rect(15, y - 5, 1.4, 7, RED); P.text(t, 19, y, 14, { bold: true, color: RED }); y += 7; };
@@ -1621,7 +1621,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       P.text(name, 105, av ? 98 : 66, 36, { bold: true, align: 'center', color: '#FFFFFF' });
       P.text([role, '#' + num, club].filter(Boolean).join(' · '), 105, av ? 108 : 76, 13, { align: 'center', color: '#FFFFFF' });
       if (team) { var tw = 170, th = tw * team.h / team.w; if (th > 150) { th = 150; tw = th * team.w / team.h; } P.rect(105 - tw / 2 - 2, 120 - 2, tw + 4, th + 4, '#FFFFFF'); P.image(team, 105 - tw / 2, 120, tw, th); }
-      P.text('Lara Fußball Archiv', 105, 288, 9, { align: 'center', color: '#F6D5D2' });
+      P.text('Lara Fußball Laufbahn', 105, 288, 9, { align: 'center', color: '#F6D5D2' });
       newPage();
       head('Die Saison in Zahlen');
       var zn = pl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);

@@ -1,3 +1,3 @@
-# Lara Fußball Archiv – Familien-Webseite
+# Lara Fußball Laufbahn – Familien-Webseite
 
 Verschlüsselte Nur-Ansehen-Kopie. Wird jeden Montag automatisch aktualisiert und von Netlify veröffentlicht.
