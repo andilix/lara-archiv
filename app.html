@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '95df4c8d85090264') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '53504573e6ec33f0') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -307,8 +307,6 @@ tr.cur th, tr.cur td { background: var(--tint); }
 .medal.b { background: #B87333; }
 .medal.o { background: var(--accent); }
 .medal.x { background: #B42318; }
-.mchart { width: 100%; height: auto; display: block; } .mchart text { font-size: 11px; fill: var(--muted); }
-.mleg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 6px 0 0; } .mleg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
 .scn { background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 8px; } .scn b { font-variant-numeric: tabular-nums; } .scn .s { color: var(--muted); font-size: 13px; }
 .scf { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; margin-top: 8px; } .scf textarea { grid-column: 1 / -1; } .scf input, .scf textarea { width: 100%; }
 .dcard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; background: var(--surface); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); margin-bottom: 10px; }
@@ -2151,23 +2149,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     return '<section><h2>Laras Tagebuch</h2>' + es.map(function (e) { return diaryCard(e, false); }).join('') +
       (canDiary() ? '<div class="row"><button class="btn sm keep" data-act="dnew" data-ref="g:' + esc(g.id) + '">' + (es.length ? 'Noch einen Eintrag schreiben' : 'Eintrag schreiben') + '</button></div>' : '') + '</section>';
   }
-  function dCat(e) { var g = e.g && state.games.find(function (x) { return x.id === e.g; }); if (g && played(g)) return result(g); if (e.tr) return 'T'; return g ? 'G' : 'O'; }
-  var DCAT = { W: ['nach Siegen', 'var(--win)'], D: ['nach Unentschieden', 'var(--draw)'], L: ['nach Niederlagen', 'var(--loss)'], T: ['nach Trainings', 'var(--fg)'], G: ['zu Spielen ohne Ergebnis', 'var(--muted)'], O: ['ohne Bezug', 'var(--muted)'] };
-  function moodSection(es) {
-    var xs = es.filter(function (e) { return e.m >= 1 && e.m <= 5; }).slice().sort(function (a, b) { return String(a.d + a.at).localeCompare(String(b.d + b.at)); }).slice(-40);
-    if (xs.length < 2) return '';
-    var W = 320, H = 150, L = 30, Rr = 8, T = 10, B = 24, n = xs.length, px = function (i) { return L + (n === 1 ? 0 : i * (W - L - Rr) / (n - 1)); }, py = function (m) { return T + (5 - m) * (H - T - B) / 4; };
-    var s = '<svg class="mchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Stimmungsverlauf der letzten ' + n + ' Einträge">';
-    for (var m = 1; m <= 5; m++) s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + py(m) + '" y2="' + py(m) + '" stroke="var(--line)" stroke-width="1"/><text x="2" y="' + (py(m) + 5) + '" style="font-size:14px">' + DMOODS[m - 1] + '</text>';
-    s += '<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="' + xs.map(function (e, i) { return px(i).toFixed(1) + ',' + py(e.m).toFixed(1); }).join(' ') + '"/>';
-    s += xs.map(function (e, i) { var c = DCAT[dCat(e)]; return '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(e.m).toFixed(1) + '" r="4.5" fill="' + c[1] + '" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(fmtD(e.d) + ': ' + DMN[e.m - 1]) + '</title></circle>'; }).join('');
-    s += '<text x="' + L + '" y="' + (H - 6) + '">' + esc(fmtD(xs[0].d)) + '</text><text x="' + (W - Rr) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(fmtD(xs[n - 1].d)) + '</text></svg>';
-    var grp = {}; es.forEach(function (e) { if (!(e.m >= 1)) return; var k = dCat(e); (grp[k] = grp[k] || []).push(e.m); });
-    var tiles = ['W', 'D', 'L', 'T', 'O'].filter(function (k) { return grp[k]; }).map(function (k) { var a = grp[k], av = a.reduce(function (x, y) { return x + y; }, 0) / a.length; return '<div class="stat"><div class="v">' + DMOODS[Math.round(av) - 1] + ' <span class="num">' + String(Math.round(av * 10) / 10).replace('.', ',') + '</span></div><div class="l">' + DCAT[k][0] + ' (' + a.length + ')</div></div>'; }).join('');
-    var used = {}; xs.forEach(function (e) { used[dCat(e)] = 1; });
-    var leg = ['W', 'D', 'L', 'T', 'O'].filter(function (k) { return used[k] || (k === 'O' && used.G); }).map(function (k) { return '<span><i style="background:' + DCAT[k][1] + '"></i>' + { W: 'Sieg', D: 'Unentschieden', L: 'Niederlage', T: 'Training', O: 'Sonstiges' }[k] + '</span>'; }).join('');
-    return '<section><h2>Stimmungsverlauf</h2>' + s + '<div class="mleg">' + leg + '</div>' + (tiles ? '<div class="stats" style="margin-top:12px">' + tiles + '</div>' : '') + '<p class="foot" style="text-align:left">Skala von 1 (😢) bis 5 (😄). Die Durchschnitte zählen alle Einträge, die Kurve zeigt die letzten ' + n + '.</p></section>';
-  }
   function scoutsFor(opp) { var b = oppBase(opp); return b ? (state.scouts || []).filter(function (x) { return oppBase(x.opp) === b; }).sort(function (a, c) { return String(c.at).localeCompare(String(a.at)); }) : []; }
   function scoutRow(x, del) { return '<div class="scn"><div>' + (x.no ? '<b>#' + esc(x.no) + '</b> ' : '') + (x.name ? '<b>' + esc(x.name) + '</b>' : '') + ((x.no || x.name) ? ' · ' : '') + esc(x.t) + '</div><div class="s">' + esc(x.opp) + (x.d ? ' · ' + esc(fmtD(x.d)) : '') + (del ? ' · <button class="link" data-act="scdel" data-id="' + esc(x.id) + '">Löschen</button>' : '') + '</div></div>'; }
   function scoutSection(g) {
@@ -2230,7 +2211,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (canDiary()) h += '<div class="row"><button class="btn primary keep" data-act="dnew">Neuer Eintrag</button></div>';
     if (dErr) h += '<p class="foot" style="text-align:left">' + esc(dErr) + '</p>';
     h += es.length ? '<section>' + es.map(function (e) { return diaryCard(e, true); }).join('') + '</section>' : '<div class="empty">Noch keine Einträge. Hier kann Lara nach Spielen und Trainings aufschreiben, wie es ihr ging.</div>';
-    if (es.length) h = h.replace('<section><div class="dcard">', moodSection(es) + '<section><h2>Alle Einträge</h2><div class="dcard">');
     return h + footer();
   }
   function renderDiaryForm() {
