@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'f240436f57a832c4') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '95df4c8d85090264') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -307,6 +307,10 @@ tr.cur th, tr.cur td { background: var(--tint); }
 .medal.b { background: #B87333; }
 .medal.o { background: var(--accent); }
 .medal.x { background: #B42318; }
+.mchart { width: 100%; height: auto; display: block; } .mchart text { font-size: 11px; fill: var(--muted); }
+.mleg { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted); margin: 6px 0 0; } .mleg i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.scn { background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 8px; } .scn b { font-variant-numeric: tabular-nums; } .scn .s { color: var(--muted); font-size: 13px; }
+.scf { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; margin-top: 8px; } .scf textarea { grid-column: 1 / -1; } .scf input, .scf textarea { width: 100%; }
 .dcard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; background: var(--surface); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); margin-bottom: 10px; }
 .dcard .dm { font-size: 30px; line-height: 1; } .dcard p { margin: 4px 0 6px; white-space: normal; overflow-wrap: anywhere; } .dcard .s { color: var(--muted); font-size: 13px; }
 .dmoods { display: flex; gap: 6px; flex-wrap: wrap; } .dmoods label { display: inline-flex; } .dmoods input { position: absolute; opacity: 0; pointer-events: none; }
@@ -1374,7 +1378,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + '<div class="row"><button class="btn primary keep" data-act="story">Saison-Story</button><button class="btn primary keep" data-act="timeline">Zeitstrahl</button><button class="btn primary keep" data-act="paper">Laras Zeitung</button><button class="btn primary keep" data-act="diary">Laras Tagebuch</button></div><div class="row"><button class="btn" data-act="report">Saisonbericht ansehen</button><button class="btn" data-act="recap">Saisonrückblick ansehen</button>' + (dl ? '<button class="btn" data-act="yearbook">Jahrbuch als PDF</button><button class="btn" data-act="photobook">Fotobuch als PDF</button>' : '') + '</div><p class="foot" id="yb-msg" role="status" style="text-align:left"></p>' +
+    var h = header() + tabs() + '<div class="row"><button class="btn primary keep" data-act="story">Saison-Story</button><button class="btn primary keep" data-act="timeline">Zeitstrahl</button><button class="btn primary keep" data-act="paper">Laras Zeitung</button><button class="btn primary keep" data-act="diary">Laras Tagebuch</button></div><div class="row"><button class="btn" data-act="report">Saisonbericht ansehen</button><button class="btn" data-act="recap">Saisonrückblick ansehen</button>' + (dl ? '<button class="btn" data-act="yearbook">Jahrbuch als PDF</button><button class="btn" data-act="photobook">Fotobuch als PDF</button><button class="btn" data-act="profilepdf">Steckbrief als PDF</button>' : '') + '</div><p class="foot" id="yb-msg" role="status" style="text-align:left"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -2147,12 +2151,86 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     return '<section><h2>Laras Tagebuch</h2>' + es.map(function (e) { return diaryCard(e, false); }).join('') +
       (canDiary() ? '<div class="row"><button class="btn sm keep" data-act="dnew" data-ref="g:' + esc(g.id) + '">' + (es.length ? 'Noch einen Eintrag schreiben' : 'Eintrag schreiben') + '</button></div>' : '') + '</section>';
   }
+  function dCat(e) { var g = e.g && state.games.find(function (x) { return x.id === e.g; }); if (g && played(g)) return result(g); if (e.tr) return 'T'; return g ? 'G' : 'O'; }
+  var DCAT = { W: ['nach Siegen', 'var(--win)'], D: ['nach Unentschieden', 'var(--draw)'], L: ['nach Niederlagen', 'var(--loss)'], T: ['nach Trainings', 'var(--fg)'], G: ['zu Spielen ohne Ergebnis', 'var(--muted)'], O: ['ohne Bezug', 'var(--muted)'] };
+  function moodSection(es) {
+    var xs = es.filter(function (e) { return e.m >= 1 && e.m <= 5; }).slice().sort(function (a, b) { return String(a.d + a.at).localeCompare(String(b.d + b.at)); }).slice(-40);
+    if (xs.length < 2) return '';
+    var W = 320, H = 150, L = 30, Rr = 8, T = 10, B = 24, n = xs.length, px = function (i) { return L + (n === 1 ? 0 : i * (W - L - Rr) / (n - 1)); }, py = function (m) { return T + (5 - m) * (H - T - B) / 4; };
+    var s = '<svg class="mchart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Stimmungsverlauf der letzten ' + n + ' Einträge">';
+    for (var m = 1; m <= 5; m++) s += '<line x1="' + L + '" x2="' + (W - Rr) + '" y1="' + py(m) + '" y2="' + py(m) + '" stroke="var(--line)" stroke-width="1"/><text x="2" y="' + (py(m) + 5) + '" style="font-size:14px">' + DMOODS[m - 1] + '</text>';
+    s += '<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" points="' + xs.map(function (e, i) { return px(i).toFixed(1) + ',' + py(e.m).toFixed(1); }).join(' ') + '"/>';
+    s += xs.map(function (e, i) { var c = DCAT[dCat(e)]; return '<circle cx="' + px(i).toFixed(1) + '" cy="' + py(e.m).toFixed(1) + '" r="4.5" fill="' + c[1] + '" stroke="var(--surface)" stroke-width="1.5"><title>' + esc(fmtD(e.d) + ': ' + DMN[e.m - 1]) + '</title></circle>'; }).join('');
+    s += '<text x="' + L + '" y="' + (H - 6) + '">' + esc(fmtD(xs[0].d)) + '</text><text x="' + (W - Rr) + '" y="' + (H - 6) + '" text-anchor="end">' + esc(fmtD(xs[n - 1].d)) + '</text></svg>';
+    var grp = {}; es.forEach(function (e) { if (!(e.m >= 1)) return; var k = dCat(e); (grp[k] = grp[k] || []).push(e.m); });
+    var tiles = ['W', 'D', 'L', 'T', 'O'].filter(function (k) { return grp[k]; }).map(function (k) { var a = grp[k], av = a.reduce(function (x, y) { return x + y; }, 0) / a.length; return '<div class="stat"><div class="v">' + DMOODS[Math.round(av) - 1] + ' <span class="num">' + String(Math.round(av * 10) / 10).replace('.', ',') + '</span></div><div class="l">' + DCAT[k][0] + ' (' + a.length + ')</div></div>'; }).join('');
+    var used = {}; xs.forEach(function (e) { used[dCat(e)] = 1; });
+    var leg = ['W', 'D', 'L', 'T', 'O'].filter(function (k) { return used[k] || (k === 'O' && used.G); }).map(function (k) { return '<span><i style="background:' + DCAT[k][1] + '"></i>' + { W: 'Sieg', D: 'Unentschieden', L: 'Niederlage', T: 'Training', O: 'Sonstiges' }[k] + '</span>'; }).join('');
+    return '<section><h2>Stimmungsverlauf</h2>' + s + '<div class="mleg">' + leg + '</div>' + (tiles ? '<div class="stats" style="margin-top:12px">' + tiles + '</div>' : '') + '<p class="foot" style="text-align:left">Skala von 1 (😢) bis 5 (😄). Die Durchschnitte zählen alle Einträge, die Kurve zeigt die letzten ' + n + '.</p></section>';
+  }
+  function scoutsFor(opp) { var b = oppBase(opp); return b ? (state.scouts || []).filter(function (x) { return oppBase(x.opp) === b; }).sort(function (a, c) { return String(c.at).localeCompare(String(a.at)); }) : []; }
+  function scoutRow(x, del) { return '<div class="scn"><div>' + (x.no ? '<b>#' + esc(x.no) + '</b> ' : '') + (x.name ? '<b>' + esc(x.name) + '</b>' : '') + ((x.no || x.name) ? ' · ' : '') + esc(x.t) + '</div><div class="s">' + esc(x.opp) + (x.d ? ' · ' + esc(fmtD(x.d)) : '') + (del ? ' · <button class="link" data-act="scdel" data-id="' + esc(x.id) + '">Löschen</button>' : '') + '</div></div>'; }
+  function scoutSection(g) {
+    if (!g.opp || isT(g.comp) || g.nogame) return '';
+    var ns = scoutsFor(g.opp), ed = !viewOnly && !forcedRO && !family;
+    if (!ns.length && !ed) return '';
+    var h = '<section><h2>Notizen zu Gegnerinnen</h2>' + (ns.length ? ns.map(function (x) { return scoutRow(x, ed); }).join('') : '<p class="foot" style="text-align:left">Noch keine Notizen zu ' + esc(g.opp) + '.</p>');
+    if (ed) h += '<details class="fs"><summary>Notiz hinzufügen</summary><form id="scform" data-opp="' + esc(g.opp) + '" data-d="' + esc(g.date) + '" novalidate><div class="scf"><label>Nr.<input type="text" id="sc-no" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Name (optional)<input type="text" id="sc-name" maxlength="40" autocomplete="off"></label><label style="grid-column:1/-1">Notiz<textarea id="sc-t" rows="2" maxlength="300" placeholder="z. B. schießt Elfer immer links unten"></textarea></label></div><div class="err" id="sc-err" role="alert"></div><div class="row"><button class="btn sm primary" type="submit">Notiz speichern</button></div></form></details>';
+    return h + '<p class="foot" style="text-align:left">Die Notizen gelten für alle Teams dieses Vereins und erscheinen vor jedem Spiel gegen sie.</p></section>';
+  }
+  async function saveProfilePdf() {
+    var msg = document.getElementById('yb-msg'), say = function (t) { if (msg) msg.textContent = t; };
+    if (!dl) { say('Das Speichern ist hier nicht möglich.'); return; }
+    try {
+      say('Erstelle Steckbrief ...');
+      var name = state.child || 'Lara', role = state.role || 'Torfrau', num = state.number || '13', club = lastClub() || state.team || '', RED = '#A3121F', MUT = '#6F6566', INK = '#1E1213', LINE = '#EAE1E1';
+      var av = state.photo ? await ybImgX(state.photo, 500, true) : null;
+      var gs = state.games.filter(function (g) { return !g.nogame && g.date <= today(); }).sort(cmp), s = stats(gs);
+      var gk = gs.filter(function (g) { return played(g) && notSub(g) && (g.pos === 'Tor' || g.pos2 === 'Tor'); }), gc = function (g) { return typeof g.conceded === 'number' ? g.conceded : g.tg; };
+      var ein = function (l) { return l.filter(function (g) { return notSub(g) && (played(g) || isT(g.comp)); }).length; }, zn = gk.filter(function (g) { return gc(g) === 0; }).length, ga = gk.reduce(function (a, g) { return a + gc(g); }, 0), pens = gs.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+      var P = MiniPdf(); P.page('#FFFFFF');
+      P.rect(0, 0, 210, 62, RED);
+      if (av) P.image(av, 16, 11, 40, 40);
+      var tx = av ? 64 : 16;
+      P.text('STECKBRIEF', tx, 20, 9, { bold: true, color: '#F6D5D8' });
+      P.text(name, tx, 33, 26, { bold: true, color: '#FFFFFF' });
+      P.text([role, '#' + num].join(' · '), tx, 42, 12, { color: '#FFFFFF' });
+      if (club) P.text(club, tx, 49, 11, { color: '#F6D5D8' });
+      P.text('Stand ' + fmtD(today()), 194, 20, 9, { align: 'right', color: '#F6D5D8' });
+      var y = 76;
+      function head(t) { if (y > 270) { P.page('#FFFFFF'); y = 20; } P.text(t.toUpperCase(), 16, y, 10, { bold: true, color: RED }); P.rect(16, y + 2, 178, 0.4, RED); y += 9; }
+      head('Karriere in Zahlen');
+      var tiles = [['Einsätze', ein(gs)], ['Minuten', fmtN(s.min)], ['Siege', s.W], ['Spiele im Tor', gk.length], ['Zu Null', zn], ['Ø Gegentore', gk.length ? String(Math.round(ga / gk.length * 10) / 10).replace('.', ',') : '–'], ['Elfer gehalten', pens], ['Turniere', s.T]];
+      tiles.forEach(function (t, i) { var cx = 16 + (i % 4) * 45, cy = y + Math.floor(i / 4) * 20; P.rect(cx, cy, 42, 17, '#F7F1F1'); P.text(String(t[1]), cx + 21, cy + 9, 14, { bold: true, align: 'center', color: INK }); P.text(t[0], cx + 21, cy + 14.5, 7.5, { align: 'center', color: MUT }); });
+      y += 46;
+      head('Stationen');
+      var st = []; gs.forEach(function (g) { var c = g.club || state.team || ''; if (!c) return; var o = st.find(function (x) { return x.c === c; }); if (!o) { o = { c: c, a: g.season || seasonOf(g.date), b: '', ages: [], n: 0 }; st.push(o); } o.b = g.season || seasonOf(g.date); if (g.age && /^U\d+$/.test(g.age) && o.ages.indexOf(g.age) < 0) o.ages.push(g.age); if (notSub(g) && (played(g) || isT(g.comp))) o.n++; });
+      st.forEach(function (o) { if (y > 280) { P.page('#FFFFFF'); y = 20; } o.ages.sort(function (a, b) { return parseInt(a.slice(1)) - parseInt(b.slice(1)); }); P.text(o.a === o.b ? o.a : o.a + ' – ' + o.b, 16, y, 10, { color: MUT }); P.text(o.c, 60, y, 10.5, { bold: true, color: INK }); P.text([o.ages.length ? o.ages[0] + (o.ages.length > 1 ? ' bis ' + o.ages[o.ages.length - 1] : '') : '', o.n + ' Einsätze'].filter(Boolean).join(' · '), 194, y, 10, { align: 'right', color: MUT }); y += 7; });
+      y += 4; head('Saison für Saison');
+      var cols = [16, 48, 120, 142, 166, 194]; ['Saison', 'Team', 'Einsätze', 'Minuten', 'Im Tor', 'Zu Null'].forEach(function (t, i) { P.text(t, cols[i] + (i > 1 ? 0 : 0), y, 8, { bold: true, color: MUT, align: i > 1 ? 'right' : 'left' }); }); y += 6;
+      var sns = []; gs.forEach(function (g) { var k = g.season || seasonOf(g.date); if (sns.indexOf(k) < 0) sns.push(k); });
+      sns.forEach(function (k) {
+        if (y > 284) { P.page('#FFFFFF'); y = 20; }
+        var l = gs.filter(function (g) { return (g.season || seasonOf(g.date)) === k; }), ss = stats(l), kg = l.filter(function (g) { return played(g) && notSub(g) && (g.pos === 'Tor' || g.pos2 === 'Tor'); });
+        var cl = []; l.forEach(function (g) { if (g.club && cl.indexOf(g.club) < 0) cl.push(g.club); });
+        var ct = cl.join(', '); while (ct.length > 4 && P.width(ct, 9) > 68) ct = ct.slice(0, -2); if (ct !== cl.join(', ')) ct = ct.replace(/[ ,]+$/, '') + '…';
+        P.text(k, cols[0], y, 9, { color: INK }); P.text(ct, cols[1], y, 9, { color: INK }); P.text(String(ein(l)), cols[2], y, 9, { align: 'right' }); P.text(fmtN(ss.min), cols[3], y, 9, { align: 'right' }); P.text(String(kg.length), cols[4], y, 9, { align: 'right' }); P.text(String(kg.filter(function (g) { return gc(g) === 0; }).length), cols[5], y, 9, { align: 'right' });
+        P.rect(16, y + 2, 178, 0.2, LINE); y += 6.2;
+      });
+      var su = (state.successes || []).filter(function (x) { return x.place === 1 || x.place === 2 || x.place === 3 || x.result; }).sort(function (a, b) { return String(b.season).localeCompare(String(a.season)); }).slice(0, 10);
+      if (su.length) { y += 4; head('Erfolge'); su.forEach(function (x) { if (y > 284) { P.page('#FFFFFF'); y = 20; } P.text(x.season || '', 16, y, 9.5, { color: MUT }); var t = [x.place ? x.place + '. Platz' + (x.teams ? ' von ' + x.teams : '') : '', x.result].filter(Boolean).join(' · '); P.text(P.wrap([x.name, x.club].filter(Boolean).join(' · '), 9.5, true, 90)[0], 40, y, 9.5, { bold: true, color: INK }); P.text(t, 194, y, 9.5, { align: 'right', color: INK }); y += 6.5; }); }
+      P.text(name + ' · Fußball-Laufbahn', 105, 290, 8, { align: 'center', color: MUT });
+      await dl.save({ filename: 'steckbrief-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pdf', data: P.output() });
+      say('Steckbrief als PDF gespeichert.');
+    } catch (e) { say(e && e.code === 'declined' ? '' : 'Der Steckbrief konnte nicht erstellt werden' + (e && e.message ? ' (' + e.message + ')' : '') + '.'); }
+  }
   function renderDiary() {
     var es = diaryAll(), h = header() + tabs();
     h += '<section class="hero"><div class="eyebrow">Laras Tagebuch</div><div class="opp">' + esc(state.child || 'Lara') + ' schreibt</div><div class="when">' + es.length + (es.length === 1 ? ' Eintrag' : ' Einträge') + '</div></section>';
     if (canDiary()) h += '<div class="row"><button class="btn primary keep" data-act="dnew">Neuer Eintrag</button></div>';
     if (dErr) h += '<p class="foot" style="text-align:left">' + esc(dErr) + '</p>';
     h += es.length ? '<section>' + es.map(function (e) { return diaryCard(e, true); }).join('') + '</section>' : '<div class="empty">Noch keine Einträge. Hier kann Lara nach Spielen und Trainings aufschreiben, wie es ihr ging.</div>';
+    if (es.length) h = h.replace('<section><div class="dcard">', moodSection(es) + '<section><h2>Alle Einträge</h2><div class="dcard">');
     return h + footer();
   }
   function renderDiaryForm() {
@@ -2348,6 +2426,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       h += '</section>';
     }
     if (!played(g) && !g.nogame) h += oppPreview(g);
+    h += scoutSection(g);
     if (!g.nogame && g.date <= today()) h += diarySection(g);
     if (Array.isArray(g.gz) && gzSum(g.gz)) h += gzSection([g], 'Wo die Gegentore reingingen');
     if (g.moment) h += '<section><h2>Wichtiger Moment</h2><p class="mem"><b>★ ' + esc(g.moment) + '</b></p></section>';
@@ -2380,7 +2459,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (!gs.length) return h + '<div class="empty">Sobald Spiele mit Ergebnis eingetragen sind, siehst du hier die Bilanz gegen jeden Gegner.</div>' + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
     h += '<section><h2>Bilanz gegen jeden Gegner</h2><div class="ohead"><span>Gegner</span><span>S-U-N</span><span>Tore</span></div><div class="list">' + gs.map(function (o) {
       return '<details class="opp"><summary><span class="oname">' + esc(o.name) + '</span><span class="num oval">' + o.s.W + '-' + o.s.D + '-' + o.s.L + '</span><span class="num oval">' + o.s.GF + ':' + o.s.GA + '</span>' + (o.s.P ? '<span class="record obar" aria-hidden="true">' + ['W', 'D', 'L'].map(function (k) { var n = o.s[k], c = { W: 'win', D: 'draw', L: 'loss' }[k]; return n ? '<i style="width:' + (n / o.s.P * 100) + '%;background:var(--' + c + ')"></i>' : ''; }).join('') + '</span>' : '') + '</summary><div class="olist">' +
-        o.games.slice().sort(cmp).reverse().map(function (g) { return '<div class="orow num"><span>' + fmtD(g.date) + (g.club ? ' <span class="muted">· ' + esc(g.club) + '</span>' : '') + '</span><span>' + VL[venue(g)] + '</span><span class="score">' + g.og + ':' + g.tg + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>'; }).join('') + '</div></details>';
+        o.games.slice().sort(cmp).reverse().map(function (g) { return '<div class="orow num"><span>' + fmtD(g.date) + (g.club ? ' <span class="muted">· ' + esc(g.club) + '</span>' : '') + '</span><span>' + VL[venue(g)] + '</span><span class="score">' + g.og + ':' + g.tg + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>'; }).join('') + (function () { var ns = scoutsFor(o.name); return ns.length ? '<div style="padding:8px 0 4px">' + ns.map(function (x) { return scoutRow(x, false); }).join('') + '</div>' : ''; })() + '</div></details>';
     }).join('') + '</div><p class="foot" style="text-align:left">S-U-N: Siege, Unentschieden, Niederlagen. Tippe auf einen Gegner für die einzelnen Spiele. Es zählen nur Spiele mit Ergebnis, gleiche Gegner werden zusammengefasst.</p></section>';
     return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
   }
@@ -3236,6 +3315,8 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     else if (a === 'wxload') { loadWeather(); }
     else if (a === 'yearbook') { saveYearbookPdf(); }
     else if (a === 'photobook') { savePhotoBookPdf(); }
+    else if (a === 'profilepdf') { saveProfilePdf(); }
+    else if (a === 'scdel') { if (viewOnly) return; if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = 'Wirklich löschen?'; return; } var sid = b.getAttribute('data-id'); state.scouts = (state.scouts || []).filter(function (x) { return x.id !== sid; }); persist(); render(); }
     else if (a === 'diary') { view = 'diary'; render(); window.scrollTo(0, 0); }
     else if (a === 'dnew') { if (!canDiary()) return; dRef = b.getAttribute('data-ref') || ''; dBack = dRef.indexOf('g:') === 0 ? dRef : 'diary'; formErr = ''; view = 'dform'; render(); window.scrollTo(0, 0); }
     else if (a === 'dback') { formErr = ''; if (dBack.indexOf('g:') === 0) { editId = dBack.slice(2); view = 'ginfo'; } else view = 'diary'; render(); window.scrollTo(0, 0); }
@@ -3303,6 +3384,11 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
 
   $app.addEventListener('submit', function (e) {
     e.preventDefault(); if (e.target.id === 'dform') { diarySave(); return; } if (viewOnly) return;
+    if (e.target.id === 'scform') {
+      var st = val('sc-t'); if (!st) { document.getElementById('sc-err').textContent = 'Bitte eine Notiz eingeben.'; return; }
+      state.scouts = state.scouts || []; state.scouts.push({ id: 's' + Date.now().toString(36), opp: e.target.getAttribute('data-opp'), d: e.target.getAttribute('data-d') || today(), no: val('sc-no').replace(/[^0-9]/g, ''), name: val('sc-name'), t: st, at: new Date().toISOString() });
+      persist(); render(); return;
+    }
     if (e.target.id === 'trform') {
       if (!val('t-date')) { formErr = 'Das Datum fehlt noch.'; document.getElementById('ferr').textContent = formErr; return; }
       if (!editTid && val('t-rep') && !val('t-until')) { formErr = 'Bitte ein Enddatum für die Serie angeben.'; document.getElementById('ferr').textContent = formErr; return; }
@@ -3393,7 +3479,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
         if (snap.metadata && snap.metadata.hasPendingWrites) return;
         if (snap.exists) {
           var d = JSON.parse(JSON.stringify(snap.data()));
-          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {} };
+          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], scouts: Array.isArray(d.scouts) ? d.scouts : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {} };
           try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
         }
         synced = true;
