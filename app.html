@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '7112904834d05baa') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '0bbdf63d61a0640a') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -335,13 +335,31 @@ tr.cur th, tr.cur td { background: var(--tint); }
 @media (prefers-color-scheme: dark) { .mapw .ml { fill: #1D3446; stroke: #2E5272; } }
 .mtog { display: flex; gap: 8px; margin: 0 0 10px; } .mtog .btn[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .cgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.mcard { aspect-ratio: 5 / 7; border-radius: 14px; border: 0; padding: 8px 8px 9px; display: flex; flex-direction: column; text-align: left; font: inherit; cursor: pointer; box-shadow: var(--shadow); position: relative; overflow: hidden; color: #2A1D05; }
-.mcard .mr { font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; } .mcard .mp { font-size: 11px; font-weight: 800; letter-spacing: .06em; opacity: .8; }
-.mcard .mo { margin-top: auto; font-size: 13px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; } .mcard .md { font-size: 11px; opacity: .85; margin-top: 2px; font-variant-numeric: tabular-nums; } .mcard .mw { margin-top: 5px; font-size: 9.5px; font-weight: 800; letter-spacing: .05em; background: rgba(255,255,255,.35); border-radius: 99px; padding: 2px 6px; align-self: flex-start; }
-.mcard.t-g { background: linear-gradient(150deg, #F5DB86, #D9A930 55%, #B9861B); } .mcard.t-s { background: linear-gradient(150deg, #EEF1F4, #BCC3CA 55%, #8E969E); color: #1F2429; }
-.mcard.t-b { background: linear-gradient(150deg, #E2A66B, #B8743A 55%, #7D4A20); color: #fff; } .mcard.t-h { background: linear-gradient(150deg, #F2B705, #C3122B 50%, #5A0912); color: #fff; } .mcard.t-b .mw, .mcard.t-h .mw { background: rgba(255,255,255,.2); }
-.mcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.cimg { width: 100%; max-width: 420px; display: block; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); aspect-ratio: 5 / 7; background: var(--tint); }
+.mcard { aspect-ratio: 5 / 7; border-radius: 14px; border: 0; padding: 0; display: block; font: inherit; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,.18); position: relative; overflow: hidden; color: #2A1D05; text-align: left; transition: transform .2s; isolation: isolate; }
+.mcard:hover { transform: translateY(-3px) rotate(-1deg); } .mcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.mcard .mph { position: absolute; left: 7%; right: 7%; top: 7%; height: 56%; width: 86%; object-fit: cover; border-radius: 9px; box-shadow: 0 0 0 2px rgba(255,255,255,.65); z-index: 0; background: rgba(255,255,255,.25); }
+.mcard .mini { position: absolute; left: 7%; right: 7%; top: 7%; height: 56%; border-radius: 9px; display: grid; place-items: center; font-size: 44px; font-weight: 800; opacity: .45; box-shadow: 0 0 0 2px rgba(255,255,255,.65); }
+.mcard .mr { position: absolute; left: 9%; top: 8%; z-index: 2; font-size: 24px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; background: var(--cbg); color: var(--cink); border-radius: 0 0 10px 10px; padding: 5px 6px 7px; text-align: center; min-width: 40px; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+.mcard .mr small { display: block; font-size: 9px; letter-spacing: .08em; margin-top: 2px; }
+.mcard .ms { position: absolute; right: 9%; top: 9%; z-index: 2; font-size: 10px; letter-spacing: 1px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.6); }
+.mcard .mb { position: absolute; left: 0; right: 0; bottom: 0; top: 64%; padding: 6px 9px 8px; display: flex; flex-direction: column; color: var(--cink); }
+.mcard .mo { font-size: 12.5px; font-weight: 800; line-height: 1.15; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; } .mcard .md { font-size: 10.5px; opacity: .85; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mcard .mw { margin-top: auto; font-size: 9px; font-weight: 800; letter-spacing: .05em; background: rgba(255,255,255,.35); border-radius: 99px; padding: 2px 7px; align-self: flex-start; white-space: nowrap; overflow: hidden; max-width: 100%; text-overflow: ellipsis; }
+.mcard::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%); background-size: 250% 100%; background-position: 120% 0; transition: background-position .7s; }
+.mcard:hover::after { background-position: -40% 0; }
+.mcard.t-g { --cbg: #2A1D05; --cink: #2A1D05; background: linear-gradient(150deg, #FBE7A1, #E0B13D 45%, #B9861B 75%, #F3D57C); } .mcard.t-g .mr { --cbg: #2A1D05; color: #F7DB83; }
+.mcard.t-s { --cink: #1F2429; background: linear-gradient(150deg, #FFFFFF, #C9CFD5 45%, #8E969E 75%, #E3E7EB); } .mcard.t-s .mr { background: #1F2429; color: #E8ECEF; }
+.mcard.t-b { --cink: #FFFFFF; background: linear-gradient(150deg, #EAB27A, #B8743A 45%, #6E3F1A 80%, #C98A4B); } .mcard.t-b .mr { background: #3B200B; color: #F1C08E; }
+.mcard.t-h { --cink: #FFFFFF; background: linear-gradient(150deg, #F2B705, #E0462F 35%, #C3122B 60%, #4A0710); } .mcard.t-h .mr { background: #fff; color: #A3121F; } .mcard.t-b .mw, .mcard.t-h .mw { background: rgba(255,255,255,.22); }
+.mcard.t-h::before { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: linear-gradient(125deg, rgba(255,0,128,.0) 20%, rgba(255,0,128,.18) 35%, rgba(255,230,0,.18) 45%, rgba(0,255,170,.18) 55%, rgba(0,160,255,.18) 65%, rgba(0,160,255,0) 80%); background-size: 300% 300%; mix-blend-mode: soft-light; animation: holo 5s linear infinite; }
+@keyframes holo { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+.cprog { height: 8px; border-radius: 99px; background: var(--surface2); overflow: hidden; display: flex; margin: 10px 0 4px; } .cprog i { display: block; height: 100%; }
+.cwrap { perspective: 1200px; max-width: 420px; margin: 0 auto; } .ctilt { position: relative; border-radius: 22px; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .15s ease-out; transform-style: preserve-3d; box-shadow: 0 18px 40px rgba(0,0,0,.28); }
+.ctilt .shine { position: absolute; inset: 0; border-radius: 22px; pointer-events: none; background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.45), rgba(255,255,255,0) 45%); mix-blend-mode: soft-light; }
+.ctilt.t-h .shine, .ctilt.t-g .shine { background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255,255,255,.5), rgba(255,255,255,0) 40%), linear-gradient(calc(var(--ry, 0deg) * 4 + 115deg), rgba(255,0,128,.0) 25%, rgba(255,0,128,.16) 38%, rgba(255,230,0,.16) 48%, rgba(0,255,170,.16) 58%, rgba(0,160,255,.16) 68%, rgba(0,160,255,0) 80%); }
+.cimg { width: 100%; display: block; border-radius: 22px; aspect-ratio: 5 / 7; background: var(--tint); }
+@keyframes cin { from { transform: rotateY(-90deg) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } } .ctilt.in { animation: cin .55s cubic-bezier(.2,.8,.2,1); }
+@media (prefers-reduced-motion: reduce) { .mcard, .mcard::after, .ctilt { transition: none; } .mcard.t-h::before, .ctilt.in { animation: none; } .mcard:hover { transform: none; } }
 .rk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .rk li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
 .rk .ri { font-size: 22px; text-align: center; } .rk b { display: block; } .rk span { color: var(--muted); font-size: 13px; } .rk li.hit { background: var(--tint); }
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
@@ -2327,12 +2345,16 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
   var TIERN = { h: 'Highlight', g: 'Gold', s: 'Silber', b: 'Bronze' };
   function cardPos(g) { return inGoal(g) ? 'TW' : { Verteidigung: 'VT', Mittelfeld: 'MF', Angriff: 'ST' }[g.pos] || 'SP'; }
   function cardList() { return state.games.filter(inSeason).filter(isCard).sort(cmp).reverse(); }
-  function miniCard(g) { var t = cardTier(g); return '<button class="mcard t-' + t + ' keep" data-act="card" data-id="' + esc(g.id) + '" aria-label="' + esc(TIERN[t] + '-Karte: ' + g.opp + ', ' + fmtD(g.date)) + '"><span class="mr">' + cardRating(g) + '</span><span class="mp">' + cardPos(g) + '</span><span class="mo">' + esc(g.opp) + '</span><span class="md">' + esc(fmtD(g.date)) + ' · ' + g.og + ':' + g.tg + '</span><span class="mw">' + esc(cardWhy(g)[0]) + '</span></button>'; }
+  var TSTARS = { h: '★★★★', g: '★★★', s: '★★', b: '★' };
+  function cardPid(g) { return (g.photos && g.photos[0]) || (((state.seasons || {})[g.season || seasonOf(g.date)] || {}).avatar) || state.photo || ''; }
+  function cardSerial(g) { var A = state.games.filter(isCard).sort(cmp); return [A.indexOf(g) + 1, A.length]; }
+  function miniCard(g) { var t = cardTier(g), pid = cardPid(g); return '<button class="mcard t-' + t + ' keep" data-act="card" data-id="' + esc(g.id) + '" aria-label="' + esc(TIERN[t] + '-Karte: ' + g.opp + ', ' + fmtD(g.date) + ', Wertung ' + cardRating(g)) + '">' + (pid ? '<img class="mph" src="/_blob/' + esc(pid) + '" alt="" loading="lazy">' : '<span class="mini" aria-hidden="true">' + esc((state.child || 'L').charAt(0)) + '</span>') + '<span class="mr">' + cardRating(g) + '<small>' + cardPos(g) + '</small></span><span class="ms" aria-hidden="true">' + TSTARS[t] + '</span><span class="mb"><span class="mo">' + esc(g.opp) + '</span><span class="md">' + esc(fmtD(g.date)) + ' · ' + g.og + ':' + g.tg + '</span><span class="mw">' + esc(cardWhy(g)[0]) + '</span></span></button>'; }
   function renderCards() {
     var L = cardList(), h = header() + tabs(), cnt = { h: 0, g: 0, s: 0, b: 0 };
     L.forEach(function (g) { cnt[cardTier(g)]++; });
     h += '<section class="hero"><div class="eyebrow">Laras Sammelalbum</div><div class="opp">' + L.length + (L.length === 1 ? ' Karte' : ' Karten') + '</div><div class="when">' + ['h', 'g', 's', 'b'].filter(function (k) { return cnt[k]; }).map(function (k) { return cnt[k] + ' ' + TIERN[k]; }).join(' · ') + '</div></section>';
     if (!L.length) return h + '<div class="empty">Sammelkarten gibt es für besondere Spiele: Siege, Spiele zu Null, gehaltene Elfer, Tore und Highlights.</div>' + footer();
+    h += '<div class="cprog" role="img" aria-label="Verteilung: ' + ['h', 'g', 's', 'b'].map(function (k) { return cnt[k] + ' ' + TIERN[k]; }).join(', ') + '">' + [['h', '#C3122B'], ['g', '#D9A930'], ['s', '#9CA4AC'], ['b', '#B8743A']].map(function (x) { return cnt[x[0]] ? '<i style="width:' + (cnt[x[0]] / L.length * 100) + '%;background:' + x[1] + '"></i>' : ''; }).join('') + '</div>';
     h += '<p class="foot" style="text-align:left">Jedes besondere Spiel wird zur Karte: Siege, Spiele zu Null, gehaltene Elfer, Tore und mit ★ markierte Highlights. Tippe auf eine Karte, um sie groß zu sehen und zu teilen.</p>';
     ['h', 'g', 's', 'b'].forEach(function (k) { var l = L.filter(function (g) { return cardTier(g) === k; }); if (l.length) h += '<section><h2>' + TIERN[k] + ' <span class="muted" style="font-weight:600">· ' + l.length + '</span></h2><div class="cgrid">' + l.map(miniCard).join('') + '</div></section>'; });
     return h + footer();
@@ -2342,42 +2364,74 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var g = state.games.find(function (x) { return x.id === editId; }); if (!isCard(g)) return renderCards();
     var L = cardList(), i = L.indexOf(g), h = header();
     h += '<div class="row"><button class="btn sm keep" data-act="cards">Zum Album</button><button class="btn sm keep" data-act="edit" data-id="' + esc(g.id) + '">Zum Spiel</button></div>';
-    h += '<img class="cimg" id="card-img" alt="' + esc(TIERN[cardTier(g)] + '-Sammelkarte: ' + (state.child || 'Lara') + ' gegen ' + g.opp + ', ' + fmtD(g.date) + ', Wertung ' + cardRating(g)) + '">';
+    h += '<div class="cwrap"><div class="ctilt in t-' + cardTier(g) + '" id="card-tilt"><img class="cimg" id="card-img" alt="' + esc(TIERN[cardTier(g)] + '-Sammelkarte: ' + (state.child || 'Lara') + ' gegen ' + g.opp + ', ' + fmtD(g.date) + ', Wertung ' + cardRating(g)) + '"><span class="shine" aria-hidden="true"></span></div></div>';
     h += '<div class="row" style="justify-content:center;margin-top:14px">' + (i >= 0 ? '<button class="btn sm keep" data-act="cardnav" data-d="-1"' + (i <= 0 ? ' disabled' : '') + ' aria-label="Vorherige Karte">‹</button>' : '') + '<button class="btn primary keep" data-act="cardshare">Karte teilen</button>' + (i >= 0 ? '<button class="btn sm keep" data-act="cardnav" data-d="1"' + (i >= L.length - 1 ? ' disabled' : '') + ' aria-label="Nächste Karte">›</button>' : '') + '</div><p class="foot" id="cd-msg" role="status">' + (i >= 0 ? 'Karte ' + (i + 1) + ' von ' + L.length : '') + '</p>';
-    setTimeout(function () { cardBlob(g).then(function (b) { var im = document.getElementById('card-img'); if (!im) return; if (cardUrl2) URL.revokeObjectURL(cardUrl2); cardUrl2 = URL.createObjectURL(b); im.src = cardUrl2; }).catch(function () { var m = document.getElementById('cd-msg'); if (m) m.textContent = 'Die Karte konnte nicht gezeichnet werden.'; }); }, 0);
+    setTimeout(cardTilt, 0);
+    setTimeout(function () { sammelBlob(g).then(function (b) { var im = document.getElementById('card-img'); if (!im) return; if (cardUrl2) URL.revokeObjectURL(cardUrl2); cardUrl2 = URL.createObjectURL(b); im.src = cardUrl2; }).catch(function () { var m = document.getElementById('cd-msg'); if (m) m.textContent = 'Die Karte konnte nicht gezeichnet werden.'; }); }, 0);
     return h + footer();
   }
-  var TIERC = { g: ['#7A5A12', '#F1D27A', '#C99A2E', '#2A1D05'], s: ['#5F6770', '#EEF1F4', '#9CA4AC', '#1F2429'], b: ['#4E2B10', '#D99A5E', '#8A5426', '#FFFFFF'], h: ['#4A0710', '#C3122B', '#F2B705', '#FFFFFF'] };
-  async function cardBlob(g) {
+  var TIERC = { g: ['#6E4E0C', '#FBE7A1', '#D9A930', '#2A1D05', '#B9861B'], s: ['#4F5760', '#FFFFFF', '#AEB5BC', '#1F2429', '#7E868E'], b: ['#4E2B10', '#EAB27A', '#A8652F', '#FFFFFF', '#6E3F1A'], h: ['#3A0610', '#F2B705', '#D02A2A', '#FFFFFF', '#7A0A18'] };
+  function cardTilt() {
+    var el = document.getElementById('card-tilt'); if (!el) return;
+    try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    function mv(e) { var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height; el.style.setProperty('--ry', ((px - .5) * 16).toFixed(2) + 'deg'); el.style.setProperty('--rx', ((.5 - py) * 16).toFixed(2) + 'deg'); el.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); el.style.setProperty('--my', (py * 100).toFixed(1) + '%'); }
+    el.addEventListener('pointermove', mv); el.addEventListener('pointerleave', function () { ['--rx', '--ry', '--mx', '--my'].forEach(function (k) { el.style.removeProperty(k); }); });
+  }
+  function rnd(seed) { var s = 0; for (var i = 0; i < seed.length; i++) s = (s * 31 + seed.charCodeAt(i)) >>> 0; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  async function sammelBlob(g) {
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
     var W = 1000, H = 1400, c = document.createElement('canvas'); c.width = W; c.height = H;
-    var x = c.getContext('2d'), F = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif', t = cardTier(g), C = TIERC[t], ink = C[3], name = state.child || 'Lara';
-    var pid = (g.photos && g.photos[0]) || (((state.seasons || {})[g.season || seasonOf(g.date)] || {}).avatar) || state.photo, pic = pid ? await loadImg('/_blob/' + pid) : null;
-    var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, C[1]); gr.addColorStop(0.5, C[2]); gr.addColorStop(1, C[0]);
-    rr(x, 0, 0, W, H, 70); x.fillStyle = gr; x.fill();
-    x.save(); rr(x, 0, 0, W, H, 70); x.clip(); x.globalAlpha = 0.12; x.fillStyle = '#fff'; for (var k = -H; k < W; k += 90) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k + 40, 0); x.lineTo(k + 40 + H, H); x.lineTo(k + H, H); x.closePath(); x.fill(); } x.restore();
-    rr(x, 26, 26, W - 52, H - 52, 52); x.lineWidth = 6; x.strokeStyle = 'rgba(255,255,255,.55)'; x.stroke();
-    x.textBaseline = 'alphabetic'; x.fillStyle = ink; x.textAlign = 'left';
-    x.font = '800 170px ' + F; x.fillText(String(cardRating(g)), 80, 220); var rw = x.measureText(String(cardRating(g))).width;
-    x.font = '800 56px ' + F; x.fillText(cardPos(g), 100 + rw, 140); x.font = '700 34px ' + F; x.globalAlpha = 0.85; x.fillText(g.age || g.season || '', 102 + rw, 200); x.globalAlpha = 1;
-    x.textAlign = 'right'; x.font = '800 38px ' + F; x.fillText(TIERN[t].toUpperCase(), W - 80, 120); x.font = '600 30px ' + F; x.globalAlpha = 0.85; x.fillText(wrapLines(x, g.club || state.team || '', 380, 1)[0] || '', W - 80, 168); x.fillText(g.season || seasonOf(g.date), W - 80, 208); x.globalAlpha = 1;
-    var px = 80, py = 250, pw = W - 160, ph = 560;
-    x.save(); rr(x, px, py, pw, ph, 40); x.clip();
-    if (pic) { var sc = Math.max(pw / pic.width, ph / pic.height), dw = pic.width * sc, dh = pic.height * sc; x.drawImage(pic, px + (pw - dw) / 2, py + (ph - dh) / 2.6, dw, dh); }
-    else { x.fillStyle = 'rgba(255,255,255,.25)'; x.fillRect(px, py, pw, ph); x.fillStyle = ink; x.font = '800 300px ' + F; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(name.charAt(0).toUpperCase(), W / 2, py + ph / 2); x.textBaseline = 'alphabetic'; }
-    x.restore(); rr(x, px, py, pw, ph, 40); x.lineWidth = 5; x.strokeStyle = 'rgba(255,255,255,.7)'; x.stroke();
-    x.textAlign = 'center'; x.fillStyle = ink; x.font = '800 108px ' + F; x.fillText(wrapLines(x, name.toUpperCase(), 840, 1)[0], W / 2, 925);
-    x.font = '700 44px ' + F; x.fillText(wrapLines(x, 'gegen ' + g.opp, 840, 1)[0], W / 2, 990);
-    x.font = '600 34px ' + F; x.globalAlpha = 0.85; x.fillText(fmtD(g.date) + ' · ' + VL[venue(g)] + (g.place ? ' · ' + pName(String(g.place)) : ''), W / 2, 1040); x.globalAlpha = 1;
-    x.fillStyle = ink; x.globalAlpha = 0.35; x.fillRect(120, 1068, W - 240, 3); x.globalAlpha = 1;
-    var cells = [['ERG', g.og + ':' + g.tg], inGoal(g) ? ['GEG', gConc(g)] : ['TOR', g.goals || 0], ['MIN', g.min != null ? g.min : '–'], inGoal(g) ? ['ELF', g.pens || 0] : ['VOR', g.assists || 0], ['WER', cardRating(g)], ['NR', g.number || ((state.seasons || {})[g.season || seasonOf(g.date)] || {}).number || state.number || '–']];
-    cells.forEach(function (cl, i) { var cx = 210 + (i % 3) * 290, cy = 1140 + Math.floor(i / 3) * 92; x.textAlign = 'right'; x.font = '800 50px ' + F; x.fillStyle = ink; x.fillText(String(cl[1]), cx, cy); x.textAlign = 'left'; x.font = '700 34px ' + F; x.globalAlpha = 0.8; x.fillText(cl[0], cx + 16, cy); x.globalAlpha = 1; });
-    var why = '★ ' + cardWhy(g).slice(0, 3).join(' · '); x.font = '800 32px ' + F; var ww = Math.min(840, x.measureText(why).width + 70);
-    rr(x, (W - ww) / 2, 1268, ww, 64, 32); x.fillStyle = t === 'g' || t === 's' ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.2)'; x.fill(); x.fillStyle = ink; x.textAlign = 'center'; x.fillText(wrapLines(x, why, 800, 1)[0], W / 2, 1311);
+    var x = c.getContext('2d'), F = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif', t = cardTier(g), C = TIERC[t], ink = C[3], name = state.child || 'Lara', R0 = rnd(String(g.id));
+    var pid = cardPid(g), pic = pid ? await loadImg('/_blob/' + pid) : null, ser = cardSerial(g), rating = cardRating(g);
+    // Grund
+    x.save(); rr(x, 0, 0, W, H, 64); x.clip();
+    var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, C[1]); gr.addColorStop(0.42, C[2]); gr.addColorStop(0.78, C[0]); gr.addColorStop(1, C[4]); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+    // Strahlen
+    x.save(); x.translate(W / 2, 470); for (var k = 0; k < 36; k++) { x.rotate(Math.PI * 2 / 36); x.beginPath(); x.moveTo(0, 0); x.lineTo(1400, -60); x.lineTo(1400, 60); x.closePath(); x.fillStyle = k % 2 ? 'rgba(255,255,255,.07)' : 'rgba(255,255,255,0)'; x.fill(); } x.restore();
+    // Wabenmuster unten
+    x.globalAlpha = 0.08; x.strokeStyle = ink; x.lineWidth = 2; for (var hy = 900; hy < H + 40; hy += 52) for (var hx = (hy / 52 % 2) * 30 - 30; hx < W + 60; hx += 60) { x.beginPath(); for (var q = 0; q < 6; q++) { var an = Math.PI / 3 * q + Math.PI / 6; x.lineTo(hx + 30 * Math.cos(an), hy + 30 * Math.sin(an)); } x.closePath(); x.stroke(); } x.globalAlpha = 1;
+    // Holo
+    if (t === 'h' || t === 'g') { var hg = x.createLinearGradient(0, 0, W, H); ['rgba(255,0,128,0)', 'rgba(255,0,128,.22)', 'rgba(255,230,0,.22)', 'rgba(0,255,170,.22)', 'rgba(0,160,255,.22)', 'rgba(160,0,255,0)'].forEach(function (cl, i) { hg.addColorStop(i / 5, cl); }); x.globalCompositeOperation = 'soft-light'; x.fillStyle = hg; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'source-over'; }
+    // Funkeln
+    if (t === 'h' || t === 'g') { for (var sp = 0; sp < (t === 'h' ? 26 : 14); sp++) { var sx = R0() * W, sy = R0() * H, sr = 6 + R0() * 14; x.save(); x.translate(sx, sy); x.fillStyle = 'rgba(255,255,255,' + (0.35 + R0() * 0.5) + ')'; x.beginPath(); x.moveTo(0, -sr); x.quadraticCurveTo(0, 0, sr, 0); x.quadraticCurveTo(0, 0, 0, sr); x.quadraticCurveTo(0, 0, -sr, 0); x.quadraticCurveTo(0, 0, 0, -sr); x.fill(); x.restore(); } }
+    x.restore();
+    // Folienrahmen
+    var fg = x.createLinearGradient(0, 0, W, H); fg.addColorStop(0, 'rgba(255,255,255,.95)'); fg.addColorStop(0.3, C[1]); fg.addColorStop(0.5, 'rgba(255,255,255,.9)'); fg.addColorStop(0.7, C[2]); fg.addColorStop(1, 'rgba(255,255,255,.85)');
+    rr(x, 18, 18, W - 36, H - 36, 50); x.lineWidth = 12; x.strokeStyle = fg; x.stroke();
+    rr(x, 40, 40, W - 80, H - 80, 36); x.lineWidth = 2.5; x.strokeStyle = 'rgba(255,255,255,.55)'; x.stroke();
+    // Foto
+    var px = 70, py = 70, pw = W - 140, ph = 760;
+    x.save(); rr(x, px, py, pw, ph, 30); x.clip();
+    if (pic) { var sc = Math.max(pw / pic.width, ph / pic.height), dw = pic.width * sc, dh = pic.height * sc; x.drawImage(pic, px + (pw - dw) / 2, py + (ph - dh) / 2.8, dw, dh); }
+    else { x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(px, py, pw, ph); x.fillStyle = ink; x.globalAlpha = .5; x.font = '800 340px ' + F; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(name.charAt(0).toUpperCase(), W / 2, py + ph / 2); x.textBaseline = 'alphabetic'; x.globalAlpha = 1; }
+    var fade = x.createLinearGradient(0, py + ph * 0.55, 0, py + ph); fade.addColorStop(0, 'rgba(0,0,0,0)'); fade.addColorStop(1, 'rgba(0,0,0,.55)'); x.fillStyle = fade; x.fillRect(px, py, pw, ph);
+    x.restore(); rr(x, px, py, pw, ph, 30); x.lineWidth = 4; x.strokeStyle = 'rgba(255,255,255,.8)'; x.stroke();
+    // Wertungs-Wappen
+    var bx = 100, by = 70, bw = 190, bh = 270; x.save(); x.beginPath(); x.moveTo(bx, by); x.lineTo(bx + bw, by); x.lineTo(bx + bw, by + bh - 60); x.lineTo(bx + bw / 2, by + bh); x.lineTo(bx, by + bh - 60); x.closePath();
+    x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 18; x.shadowOffsetY = 6; x.fillStyle = t === 'h' ? '#FFFFFF' : C[3] === '#FFFFFF' ? C[0] : C[3]; x.fill(); x.restore();
+    var bink = t === 'h' ? '#A3121F' : C[1]; x.fillStyle = bink; x.textAlign = 'center'; x.font = '800 118px ' + F; x.fillText(String(rating), bx + bw / 2, by + 125); x.font = '800 44px ' + F; x.fillText(cardPos(g), bx + bw / 2, by + 180);
+    x.font = '700 22px ' + F; x.globalAlpha = .85; x.fillText(String(g.age || '').toUpperCase(), bx + bw / 2, by + 214); x.globalAlpha = 1;
+    // Stufe oben rechts
+    x.textAlign = 'right'; x.fillStyle = '#FFFFFF'; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 10; x.font = '800 40px ' + F; x.fillText(TIERN[t].toUpperCase(), W - 105, 140); x.font = '700 38px ' + F; x.fillText(TSTARS[t], W - 105, 190); x.shadowBlur = 0;
+    // Name auf Foto
+    x.textAlign = 'left'; x.fillStyle = '#FFFFFF'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16; x.font = '800 120px ' + F; x.fillText(wrapLines(x, name.toUpperCase(), 820, 1)[0], 100, 800); x.shadowBlur = 0;
+    // Gegner
+    x.fillStyle = ink; x.textAlign = 'center'; x.font = '800 50px ' + F; x.fillText(wrapLines(x, 'vs. ' + g.opp, 840, 1)[0], W / 2, 910);
+    x.font = '600 32px ' + F; x.globalAlpha = .85; x.fillText([fmtD(g.date), VL[venue(g)], g.club || ''].filter(Boolean).join('  ·  '), W / 2, 958); x.globalAlpha = 1;
+    // Werte
+    var cells = [['ERG', g.og + ':' + g.tg], inGoal(g) ? ['GEG', gConc(g)] : ['TOR', g.goals || 0], ['MIN', g.min != null ? g.min : '–'], inGoal(g) ? ['ELF', g.pens || 0] : ['VOR', g.assists || 0], ['NOTE', typeof g.grade === 'number' ? gfmt(g.grade) : '–'], ['NR', g.number || ((state.seasons || {})[g.season || seasonOf(g.date)] || {}).number || state.number || '–']];
+    x.fillStyle = t === 'g' || t === 's' ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.18)'; rr(x, 90, 990, W - 180, 200, 26); x.fill();
+    x.fillStyle = ink; x.globalAlpha = .3; x.fillRect(W / 3 + 30, 1010, 2, 160); x.fillRect(W * 2 / 3 - 30, 1010, 2, 160); x.globalAlpha = 1;
+    cells.forEach(function (cl, i) { var cx = [210, 500, 790][i % 3], cy = 1072 + Math.floor(i / 3) * 86; x.textAlign = 'center'; x.fillStyle = ink; x.font = '800 54px ' + F; x.fillText(String(cl[1]), cx, cy); x.font = '700 24px ' + F; x.globalAlpha = .75; x.fillText(cl[0], cx, cy + 30); x.globalAlpha = 1; });
+    // Gründe
+    var why = cardWhy(g).slice(0, 3); x.font = '800 28px ' + F; var ws = why.map(function (w) { return x.measureText(w).width + 44; }), tot = ws.reduce(function (a, b) { return a + b; }, 0) + (why.length - 1) * 14, wx = (W - tot) / 2;
+    why.forEach(function (w, i) { rr(x, wx, 1214, ws[i], 54, 27); x.fillStyle = i === 0 ? (t === 'h' ? '#F2B705' : t === 'g' ? '#2A1D05' : t === 's' ? '#1F2429' : '#3B200B') : 'rgba(255,255,255,.3)'; x.fill(); x.fillStyle = i === 0 ? (t === 'h' ? '#3A0610' : '#FFFFFF') : ink; x.textAlign = 'center'; x.fillText(w, wx + ws[i] / 2, 1251); wx += ws[i] + 14; });
+    // Fuß
+    x.font = '700 24px ' + F; x.fillStyle = ink; x.globalAlpha = .7; x.textAlign = 'left'; x.fillText('SAISON ' + (g.season || seasonOf(g.date)), 90, 1318); x.textAlign = 'right'; x.fillText('NR. ' + ('00' + ser[0]).slice(-3) + ' / ' + ('00' + ser[1]).slice(-3), W - 90, 1318); x.globalAlpha = 1;
     return new Promise(function (res, rej) { try { c.toBlob(function (b) { b ? res(b) : rej(new Error('blob')); }, 'image/png'); } catch (e) { rej(e); } });
   }
   async function shareCard(g) {
-    var msg = document.getElementById('cd-msg'), blob; try { blob = await cardBlob(g); } catch (e) { if (msg) msg.textContent = 'Die Karte konnte nicht erstellt werden.'; return; }
+    var msg = document.getElementById('cd-msg'), blob; try { blob = await sammelBlob(g); } catch (e) { if (msg) msg.textContent = 'Die Karte konnte nicht erstellt werden.'; return; }
     var fn = 'sammelkarte-' + g.date + '-' + String(g.opp).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
     try { var file = new File([blob], fn, { type: 'image/png' }); if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Sammelkarte' }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
     if (dl) { try { await dl.save({ filename: fn, data: blob }); if (msg) msg.textContent = 'Karte gespeichert.'; } catch (e) { if (msg && !(e && e.code === 'declined')) msg.textContent = 'Das Speichern ist hier nicht möglich.'; } }
