@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '2432c92794f131cf') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'ef2be80fd747c5df') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -324,6 +324,9 @@ tr.cur th, tr.cur td { background: var(--tint); }
 .mcard.t-b { background: linear-gradient(150deg, #E2A66B, #B8743A 55%, #7D4A20); color: #fff; } .mcard.t-h { background: linear-gradient(150deg, #F2B705, #C3122B 50%, #5A0912); color: #fff; } .mcard.t-b .mw, .mcard.t-h .mw { background: rgba(255,255,255,.2); }
 .mcard:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .cimg { width: 100%; max-width: 420px; display: block; margin: 0 auto; border-radius: 22px; box-shadow: var(--shadow); aspect-ratio: 5 / 7; background: var(--tint); }
+.rk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .rk li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; align-items: center; background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
+.rk .ri { font-size: 22px; text-align: center; } .rk b { display: block; } .rk span { color: var(--muted); font-size: 13px; } .rk li.hit { background: var(--tint); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
 .scn { background: var(--surface); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); margin-bottom: 8px; } .scn b { font-variant-numeric: tabular-nums; } .scn .s { color: var(--muted); font-size: 13px; }
 .scf { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 8px; margin-top: 8px; } .scf textarea { grid-column: 1 / -1; } .scf input, .scf textarea { width: 100%; }
 .dcard { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; background: var(--surface); border-radius: 18px; padding: 12px 14px; box-shadow: var(--shadow); margin-bottom: 10px; }
@@ -1340,6 +1343,8 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       bil = '<div class="oppbil num">' + (bs.P ? 'Bisher gegen ' + esc(next.opp) + ': ' + bs.W + '-' + bs.D + '-' + bs.L + ' (S-U-N) · ' + bs.GF + ':' + bs.GA + ' Tore' + (lv ? ' · zuletzt ' + lv.og + ':' + lv.tg : '') : 'Erstes Spiel gegen diesen Gegner') + ' · <button class="link" data-act="edit" data-id="' + esc(next.id) + '">Vorschau</button></div>';
     }
     h += heroNext(next, bil);
+    if (next) { var rkp = rkPreview(next); if (rkp.length) h += '<section><h2>Rekord-Alarm</h2>' + rkList(rkp, false) + '</section>'; }
+    if (last && last.date >= addDays(t, -7)) { var rkh = rkHits(last); if (rkh.length) { h += '<section><h2>🎉 Geschafft im letzten Spiel</h2>' + rkList(rkh, true) + '<div class="row" style="margin-top:8px"><button class="btn sm keep" data-act="edit" data-id="' + esc(last.id) + '">Zum Spiel gegen ' + esc(last.opp) + '</button></div></section>'; rkCelebrate('g:' + last.id); } }
     var more = all.filter(function (g) { return isOpen(g) && g.date >= t && g !== next; }).slice(0, 3);
     if (more.length) h += '<section><h2>Weitere Termine</h2><div class="list">' + more.map(function (g) { return gameRow(g, false); }).join('') + '</div></section>';
     var sn = curSeason === 'alle' ? season() : curSeason, sl = all.filter(function (g) { return (g.season || seasonOf(g.date)) === sn && notSub(g); }), ss = stats(sl);
@@ -2341,6 +2346,79 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (dl) { try { await dl.save({ filename: fn, data: blob }); if (msg) msg.textContent = 'Karte gespeichert.'; } catch (e) { if (msg && !(e && e.code === 'declined')) msg.textContent = 'Das Speichern ist hier nicht möglich.'; } }
     else if (msg) msg.textContent = 'Das Speichern ist hier nicht möglich.';
   }
+  // Rekord-Alarm
+  var RK_E = [10, 25, 50, 75, 100, 125, 150, 175, 200, 250, 300, 350, 400, 450, 500], RK_Z = [5, 10, 15, 20, 25, 30, 35, 40, 50, 60, 75, 100];
+  function rkCounts(g) { return !g.nogame && notSub(g) && (played(g) || isT(g.comp)); }
+  function rkState(list) {
+    var s = { e: 0, t: 0, z: 0, m: 0, zc: 0, zb: 0, wc: 0, wb: 0, uc: 0, ub: 0 };
+    list.forEach(function (g) {
+      if (!rkCounts(g)) return; s.e++; s.m += g.min || 0;
+      if (!played(g)) return;
+      var r = result(g); s.wc = r === 'W' ? s.wc + 1 : 0; s.uc = r !== 'L' ? s.uc + 1 : 0; s.wb = Math.max(s.wb, s.wc); s.ub = Math.max(s.ub, s.uc);
+      if (inGoal(g)) { s.t++; if (gConc(g) === 0) { s.z++; s.zc++; } else s.zc = 0; s.zb = Math.max(s.zb, s.zc); }
+    });
+    return s;
+  }
+  function rkNext(arr, v) { for (var i = 0; i < arr.length; i++) if (arr[i] > v) return arr[i]; return (Math.floor(v / 100) + 1) * 100; }
+  function rkBefore(g) { return state.games.slice().sort(cmp).filter(function (x) { return x !== g && cmp(x, g) <= 0 && x.date <= today() && x.date <= g.date; }); }
+  function rkPreview(g) {
+    var s = rkState(rkBefore(g)), out = [], nt = rkNext(RK_E, s.t), d = g.dur || 80, MS = milestones(), IC = { sp: '🎯', w: '🏆', zn: '🧱', go: '⚽', pe: '🧤', tu: '🏟️', mi: '⏱️' };
+    MS.next.forEach(function (m) {
+      var tu = isT(g.comp), ok = m.key === 'sp' ? !tu && m.left <= 3 : m.key === 'mi' ? m.left <= d : m.key === 'tu' ? tu && m.left === 1 : m.key === 'w' || m.key === 'zn' ? !tu && m.left === 1 : m.key === 'pe' ? m.left === 1 && MS.count.pe > 0 : false;
+      if (!ok) return;
+      var sub = { sp: m.left === 1 ? 'Mit diesem Spiel' : 'Aktuell ' + MS.count.sp + ' Spiele', w: 'Mit einem Sieg', zn: 'Mit einem Spiel ohne Gegentor', pe: 'Mit dem nächsten gehaltenen Elfer', tu: 'Mit diesem Turnier', mi: 'Noch ' + fmtN(m.left) + ' Minuten' }[m.key];
+      out.push([IC[m.key], m.key === 'sp' && m.left > 1 ? 'Noch ' + m.left + ' Spiele bis zum ' + m.label : m.label, sub]);
+    });
+    if (nt - s.t <= 2 && !isT(g.comp)) out.push(['🧤', nt - s.t === 1 ? nt + '. Spiel im Tor' : 'Noch ' + (nt - s.t) + ' Spiele im Tor bis ' + nt, nt - s.t === 1 ? 'Wenn sie im Tor steht' : 'Aktuell ' + s.t + ' Spiele im Tor']);
+    if (isT(g.comp)) return out.slice(0, 5);
+    if (s.zc >= 1 && s.zc + 1 > s.zb) out.push(['🔥', 'Längste Zu-Null-Serie', 'Mit Zu-Null wären es ' + (s.zc + 1) + ' in Folge (bisher Rekord ' + s.zb + ')']);
+    else if (s.zc >= 1 && s.zc + 1 === s.zb) out.push(['🔥', 'Zu-Null-Rekord einstellen', 'Mit Zu-Null wären es ' + s.zb + ' in Folge']);
+    if (s.wc >= 2 && s.wc + 1 > s.wb) out.push(['🏆', 'Längste Siegesserie', 'Mit einem Sieg wären es ' + (s.wc + 1) + ' in Folge (bisher Rekord ' + s.wb + ')']);
+    else if (s.uc >= 3 && s.uc + 1 > s.ub) out.push(['🛡️', 'Längste Serie ohne Niederlage', 'Ohne Niederlage wären es ' + (s.uc + 1) + ' Spiele (bisher Rekord ' + s.ub + ')']);
+    var k = oppKey(g.opp), vs = k && !isT(g.comp) ? rkBefore(g).filter(function (x) { return played(x) && notSub(x) && oppKey(x.opp) === k; }) : [];
+    if (vs.length >= 2 && !vs.some(function (x) { return result(x) === 'W'; })) out.push(['🆚', 'Erster Sieg gegen ' + g.opp, 'Bisher ' + vs.length + ' Spiele ohne Sieg']);
+    var vg = vs.filter(inGoal); if (vg.length >= 2 && !vg.some(function (x) { return gConc(x) === 0; })) out.push(['🆚', 'Erstes Zu-Null gegen ' + g.opp, 'Bisher ' + vg.length + ' Spiele im Tor mit Gegentor']);
+    return out.slice(0, 5);
+  }
+  function rkHits(g) {
+    if (!rkCounts(g) || g.date > today()) return [];
+    var bl = rkBefore(g), a = rkState(bl), b = rkState(bl.concat([g])), out = [];
+    function ms(arr, x, y, t) { for (var i = 0; i < arr.length; i++) if (arr[i] > x && arr[i] <= y) return t(arr[i]); var h0 = Math.floor(x / 100), h1 = Math.floor(y / 100); if (y > arr[arr.length - 1] && h1 > h0) return t(h1 * 100); return null; }
+    var m, IC = { sp: '🎯', w: '🏆', zn: '🧱', go: '⚽', pe: '🧤', tu: '🏟️', mi: '⏱️' };
+    milestones().list.forEach(function (x) { if (x.g === g && x.n > 1) out.push([IC[x.key], x.label, 'Jubiläum']); });
+    if ((m = ms(RK_E, a.t, b.t, function (v) { return v + '. Spiel im Tor'; }))) out.push(['🧤', m, 'Jubiläum']);
+    if (b.zb > a.zb && b.zb >= 3) out.push(['🔥', 'Neuer Rekord: ' + b.zb + ' Spiele zu Null in Folge', 'Längste Zu-Null-Serie']);
+    if (b.wb > a.wb && b.wb >= 3) out.push(['🏆', 'Neuer Rekord: ' + b.wb + ' Siege in Folge', 'Längste Siegesserie']);
+    else if (b.ub > a.ub && b.ub >= 4) out.push(['🛡️', 'Neuer Rekord: ' + b.ub + ' Spiele ohne Niederlage', 'Längste Serie ohne Niederlage']);
+    if (played(g) && !isT(g.comp)) {
+      var k = oppKey(g.opp), vs = bl.filter(function (x) { return played(x) && notSub(x) && oppKey(x.opp) === k; });
+      if (vs.length >= 2 && result(g) === 'W' && !vs.some(function (x) { return result(x) === 'W'; })) out.push(['🆚', 'Erster Sieg gegen ' + g.opp, 'Nach ' + vs.length + ' Versuchen']);
+      var vg = vs.filter(inGoal); if (inGoal(g) && gConc(g) === 0 && vg.length >= 2 && !vg.some(function (x) { return gConc(x) === 0; })) out.push(['🆚', 'Erstes Zu-Null gegen ' + g.opp, 'Nach ' + vg.length + ' Spielen']);
+    }
+    return out;
+  }
+  function rkList(items, hit) { return '<ul class="rk">' + items.map(function (x) { return '<li' + (hit ? ' class="hit"' : '') + '><span class="ri" aria-hidden="true">' + x[0] + '</span><div><b>' + esc(x[1]) + '</b><span>' + esc(x[2]) + '</span></div></li>'; }).join('') + '</ul>'; }
+  function rkSection(g) {
+    if (g.nogame) return '';
+    if (isOpen(g) && g.date >= today()) { var p = rkPreview(g); return p.length ? '<section><h2>Rekord-Alarm</h2>' + rkList(p, false) + '</section>' : ''; }
+    var hs = rkHits(g); if (!hs.length) return '';
+    if (g.date >= addDays(today(), -14)) rkCelebrate('g:' + g.id);
+    return '<section><h2>🎉 Rekorde in diesem Spiel</h2>' + rkList(hs, true) + '</section>';
+  }
+  function addDays(d, n) { var x = dt(d); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); }
+  function rkCelebrate(key) {
+    var seen = {}; try { seen = JSON.parse(localStorage.getItem('rk-seen') || '{}'); } catch (e) {}
+    if (seen[key]) return; seen[key] = 1; try { localStorage.setItem('rk-seen', JSON.stringify(seen)); } catch (e) {}
+    try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
+    setTimeout(confetti, 250);
+  }
+  function confetti() {
+    var c = document.createElement('canvas'); c.className = 'confetti'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+    var W = c.width = innerWidth * (devicePixelRatio || 1), H = c.height = innerHeight * (devicePixelRatio || 1), x = c.getContext('2d'), s = devicePixelRatio || 1, cols = ['#C3122B', '#F2B705', '#0F9D6B', '#FFFFFF', '#FF6E73'], ps = [];
+    for (var i = 0; i < 140; i++) ps.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .35, vx: (Math.random() - .5) * 16 * s, vy: (-Math.random() * 14 - 6) * s, r: (4 + Math.random() * 5) * s, a: Math.random() * 6, va: (Math.random() - .5) * .3, c: cols[i % cols.length] });
+    var t0 = performance.now();
+    (function f(t) { var dtm = t - t0; x.clearRect(0, 0, W, H); ps.forEach(function (p) { p.vy += .45 * s; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r * .5, p.r * 2, p.r); x.restore(); }); if (dtm < 3200) requestAnimationFrame(f); else c.remove(); })(t0);
+  }
   function renderDiary() {
     var es = diaryAll(), h = header() + tabs();
     h += '<section class="hero"><div class="eyebrow">Laras Tagebuch</div><div class="opp">' + esc(state.child || 'Lara') + ' schreibt</div><div class="when">' + es.length + (es.length === 1 ? ' Eintrag' : ' Einträge') + '</div></section>';
@@ -2541,6 +2619,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       if (g.card) h += '<p class="mem"><i class="card ' + ({ 'Blaue Karte': 'blue', 'Gelbe Karte': 'yellow', 'Rote Karte': 'red' }[g.card] || '') + '"></i> ' + esc(g.card) + '</p>';
       h += '</section>';
     }
+    h += rkSection(g);
     if (!played(g) && !g.nogame) h += oppPreview(g);
     h += scoutSection(g);
     if (!g.nogame && g.date <= today()) h += diarySection(g);
