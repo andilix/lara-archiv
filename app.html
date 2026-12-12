@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '494a83e5974be5b2') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '7112904834d05baa') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1429,7 +1429,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
   };
   function hubIc(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + HUBI[k] + '</svg>'; }
-  function qGrid(items, cls) { return '<nav class="qgrid' + (cls ? ' ' + cls : '') + '" aria-label="Rückblick">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[2] ? ' aria-label="' + x[1].replace('&shy;', '') + ' als PDF herunterladen"' : '') + '><span class="ic">' + hubIc(x[2] ? x[0] : x[0]) + '</span>' + (x[2] ? '<span class="pdf" aria-hidden="true">PDF</span>' : '') + '<b>' + x[1] + '</b></button>'; }).join('') + '</nav>'; }
+  function qGrid(items, cls, lab) { return '<nav class="qgrid' + (cls ? ' ' + cls : '') + '" aria-label="' + (lab || 'Rückblick') + '">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[2] ? ' aria-label="' + x[1].replace('&shy;', '') + ' als PDF herunterladen"' : '') + '><span class="ic">' + hubIc(x[2] ? x[0] : x[0]) + '</span>' + (x[2] ? '<span class="pdf" aria-hidden="true">PDF</span>' : '') + '<b>' + x[1] + '</b></button>'; }).join('') + '</nav>'; }
   function hubTiles(items) { return '<div class="hub">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[3] ? ' class="wide"' : '') + '><span class="ic">' + hubIc(x[0]) + '</span><b>' + x[1] + '</b><span class="s">' + x[2] + '</span></button>'; }).join('') + '</div>'; }
   function renderTrophies() {
     var list = state.games.filter(inSeason).sort(cmp).reverse();
@@ -2927,7 +2927,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var isEx = state.games.length === 0;
     var list = (isEx ? examples() : state.games.filter(inSeason)).filter(notSub);
     var s = stats(list);
-    var h = header() + tabs();
+    var h = header() + tabs() + qGrid([['compare', 'Saison&shy;vergleich'], ['map', 'Landkarte']], '', 'Statistik');
     if (isEx) h += '<div class="note"><b>Beispieldaten</b><span>Die Zahlen stammen aus Beispielspielen.</span></div>';
     if (!s.P && !s.T) { return h + '<div class="empty">Sobald ein Ergebnis eingetragen ist, erscheint hier die Saison.</div>' + seasonsSection() + footer() + '<button class="fab" data-act="new">+ Spiel</button>'; }
     function seg(n, c) { return n ? '<i style="width:' + (n / s.P * 100) + '%;background:var(--' + c + ')"></i>' : ''; }
@@ -2938,7 +2938,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     h += '<section><h2>Zahlen</h2><div class="stats num">' +
       [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Turniere', s.T], ['Spiele bei Turnieren', list.filter(function (g) { return isT(g.comp); }).reduce(function (a, g) { return a + (g.gp || 0); }, 0)], ['Spielminuten', s.min], ['Spielminuten pro Spiel', (function () { var mg = list.filter(function (g) { return typeof g.min === 'number'; }); return mg.length ? String(Math.round(mg.reduce(function (a, g) { return a + g.min; }, 0) / mg.length * 10) / 10).replace('.', ',') : '-'; })()], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Tore', s.goals], ['Vorlagen', s.assists], ['Spiele ohne Gegentor', list.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length], ['Elfer gehalten', list.reduce(function (a, g) { return a + (g.pens || 0); }, 0)], ['Elfer vergeben', list.reduce(function (a, g) { return a + (g.pgiven || 0); }, 0)], ['Gegentore', s.conceded], ['Ø Gegentore', (function () { var cg = list.filter(function (g) { return typeof g.conceded === 'number'; }); return cg.length ? String(Math.round(cg.reduce(function (a, g) { return a + g.conceded; }, 0) / cg.length * 100) / 100).replace('.', ',') : '-'; })()], ['Torverhältnis', s.GF + ':' + s.GA], ['Blaue Karten', s.blue, 'blue'], ['Gelbe Karten', s.yellow, 'yellow'], ['Rote Karten', s.red, 'red'],
        ['Einsatzquote', s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-'], ['Ø Note', s.gn ? gfmt((s.gs / s.gn).toFixed(2).replace(/0$/, '')) : '-'], ['Gefahrene Kilometer', fmtN(s.km)]].map(function (x) { return '<div class="stat"><div class="v">' + x[1] + '</div><div class="l">' + (x[2] ? '<i class="card ' + x[2] + '"></i>' : '') + x[0] + '</div></div>'; }).join('') + '</div></section>';
-    h += qGrid([['compare', 'Saisonvergleich'], ['map', 'Landkarte']], 'q2');
     h += gzSection(list);
     h += recordsSection(list);
     h += seasonsSection();
