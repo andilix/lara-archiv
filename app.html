@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'ef2be80fd747c5df') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '1ba5f4b031617876') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -180,6 +180,16 @@ textarea { min-height: 76px; resize: vertical; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 16px rgba(195, 18, 43, .28); }
 .btn.primary:disabled { opacity: .45; box-shadow: none; }
 .ro .btn.primary.keep { display: inline-block; }
+.hub { display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.hub > button { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; text-align: left; padding: 14px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); font: inherit; color: var(--fg); cursor: pointer; min-height: 116px; transition: border-color .15s, transform .15s; }
+.hub > button:hover { border-color: var(--accent); } .hub > button:active { transform: scale(.98); } .hub > button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hub .ic { width: 38px; height: 38px; border-radius: 12px; background: var(--tint); color: var(--accent); display: grid; place-items: center; margin-bottom: 6px; } .hub .ic svg { width: 21px; height: 21px; }
+.hub > button.wide { grid-column: span 2; background: linear-gradient(135deg, var(--hero-from), var(--hero-to)); color: var(--hero-fg); border-color: transparent; } .hub > button.wide .s { color: var(--hero-fg); opacity: .85; } .hub > button.wide .ic { background: rgba(255,255,255,.18); color: var(--hero-fg); } .hub > button.wide b { font-size: 18px; }
+.hub b { font-size: 15px; line-height: 1.2; } .hub .s { font-size: 12.5px; color: var(--muted); line-height: 1.3; }
+.hubh { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 2px 8px; }
+.dlist { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden; margin-bottom: 6px; }
+.dlist button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; background: none; border: 0; border-top: 1px solid var(--line); font: inherit; color: var(--fg); text-align: left; cursor: pointer; }
+.dlist button:first-child { border-top: 0; } .dlist button:hover { background: var(--surface2); } .dlist b { display: block; font-size: 15px; } .dlist .s { font-size: 12.5px; color: var(--muted); } .dlist svg { width: 20px; height: 20px; color: var(--accent); }
 .btn.danger { background: transparent; border-color: var(--loss); color: var(--loss); }
 .err { color: var(--loss); font-weight: 600; min-height: 1.2em; }
 
@@ -1394,11 +1404,27 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (lightbox) h += lbHtml();
     return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
   }
+  var HUBI = {
+    story: '<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10 9l5 3-5 3z"/>',
+    timeline: '<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M14 7h5M5 17h5"/>',
+    paper: '<path d="M4 5h13v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>',
+    diary: '<path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M8 3v18"/><path d="M11 8h4M11 12h4"/>',
+    cards: '<rect x="3" y="6" width="11" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/><path d="M8.5 11l1 2 2 .3-1.5 1.4.4 2-1.9-1-1.9 1 .4-2L5.5 13.3l2-.3z"/>',
+    report: '<path d="M5 20V10M12 20V4M19 20v-7"/>',
+    recap: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+    compare: '<path d="M8 4v16M16 4v16"/><path d="M4 8l4-4 4 4M12 16l4 4 4-4"/>',
+    map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    go: '<path d="M9 5l7 7-7 7"/>',
+    dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
+  };
+  function hubIc(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + HUBI[k] + '</svg>'; }
+  function hubTiles(items) { return '<div class="hub">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[3] ? ' class="wide"' : '') + '><span class="ic">' + hubIc(x[0]) + '</span><b>' + x[1] + '</b><span class="s">' + x[2] + '</span></button>'; }).join('') + '</div>'; }
   function renderTrophies() {
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + '<div class="row"><button class="btn primary keep" data-act="story">Saison-Story</button><button class="btn primary keep" data-act="timeline">Zeitstrahl</button><button class="btn primary keep" data-act="paper">Laras Zeitung</button><button class="btn primary keep" data-act="diary">Laras Tagebuch</button><button class="btn primary keep" data-act="cards">Sammelkarten</button></div><div class="row"><button class="btn" data-act="report">Saisonbericht ansehen</button><button class="btn" data-act="recap">Saisonrückblick ansehen</button>' + (dl ? '<button class="btn" data-act="yearbook">Jahrbuch als PDF</button><button class="btn" data-act="photobook">Fotobuch als PDF</button><button class="btn" data-act="profilepdf">Steckbrief als PDF</button>' : '') + '</div><p class="foot" id="yb-msg" role="status" style="text-align:left"></p>' +
+    var h = header() + tabs() + '<div class="hubh">Erleben</div>' + hubTiles([['story', 'Saison-Story', 'Die Saison zum Durchtippen, Bild für Bild', 1], ['timeline', 'Zeitstrahl', 'Alles der Reihe nach'], ['paper', 'Laras Zeitung', 'Die Saison als Titelseite'], ['diary', 'Laras Tagebuch', 'Was Lara selbst aufschreibt'], ['cards', 'Sammelkarten', 'Besondere Spiele als Karten']]) + '<div class="hubh">Nachlesen</div><div class="dlist">' + [['report', 'Saisonbericht', 'Alle Zahlen der Saison'], ['recap', 'Saisonrückblick', 'Die Höhepunkte als Text']].map(function (x) { return '<button type="button" data-act="' + x[0] + '"><span><b>' + x[1] + '</b><span class="s">' + x[2] + '</span></span>' + hubIc('go') + '</button>'; }).join('') + '</div>' +
+      (dl ? '<div class="hubh">Herunterladen</div><div class="dlist">' + [['yearbook', 'Jahrbuch', 'Die ganze Saison auf mehreren Seiten'], ['photobook', 'Fotobuch', 'Fotos mit Spielen, zum Drucken'], ['profilepdf', 'Steckbrief', 'Eine Seite mit Laufbahn und Zahlen']].map(function (x) { return '<button type="button" data-act="' + x[0] + '"><span><b>' + x[1] + '</b><span class="s">PDF · ' + x[2] + '</span></span>' + hubIc('dl') + '</button>'; }).join('') + '</div>' : '') + '<p class="foot" id="yb-msg" role="status" style="text-align:left"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -2901,7 +2927,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     h += '<section><h2>Zahlen</h2><div class="stats num">' +
       [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Turniere', s.T], ['Spiele bei Turnieren', list.filter(function (g) { return isT(g.comp); }).reduce(function (a, g) { return a + (g.gp || 0); }, 0)], ['Spielminuten', s.min], ['Spielminuten pro Spiel', (function () { var mg = list.filter(function (g) { return typeof g.min === 'number'; }); return mg.length ? String(Math.round(mg.reduce(function (a, g) { return a + g.min; }, 0) / mg.length * 10) / 10).replace('.', ',') : '-'; })()], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Tore', s.goals], ['Vorlagen', s.assists], ['Spiele ohne Gegentor', list.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length], ['Elfer gehalten', list.reduce(function (a, g) { return a + (g.pens || 0); }, 0)], ['Elfer vergeben', list.reduce(function (a, g) { return a + (g.pgiven || 0); }, 0)], ['Gegentore', s.conceded], ['Ø Gegentore', (function () { var cg = list.filter(function (g) { return typeof g.conceded === 'number'; }); return cg.length ? String(Math.round(cg.reduce(function (a, g) { return a + g.conceded; }, 0) / cg.length * 100) / 100).replace('.', ',') : '-'; })()], ['Torverhältnis', s.GF + ':' + s.GA], ['Blaue Karten', s.blue, 'blue'], ['Gelbe Karten', s.yellow, 'yellow'], ['Rote Karten', s.red, 'red'],
        ['Einsatzquote', s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-'], ['Ø Note', s.gn ? gfmt((s.gs / s.gn).toFixed(2).replace(/0$/, '')) : '-'], ['Gefahrene Kilometer', fmtN(s.km)]].map(function (x) { return '<div class="stat"><div class="v">' + x[1] + '</div><div class="l">' + (x[2] ? '<i class="card ' + x[2] + '"></i>' : '') + x[0] + '</div></div>'; }).join('') + '</div></section>';
-    h += '<div class="row"><button class="btn primary keep" data-act="compare">Saisonvergleich</button><button class="btn primary keep" data-act="map">Karriere-Landkarte</button></div>';
+    h += hubTiles([['compare', 'Saisonvergleich', 'Zwei Saisons nebeneinander'], ['map', 'Karriere-Landkarte', 'Alle Spielorte auf der Karte']]);
     h += gzSection(list);
     h += recordsSection(list);
     h += seasonsSection();
