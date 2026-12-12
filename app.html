@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '2316f1eb83db5439') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '53224b433da864f4') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2425,8 +2425,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     x.font = '700 22px ' + F; x.globalAlpha = .85; x.fillText(String(g.age || '').toUpperCase(), bx + bw / 2, by + 214); x.globalAlpha = 1;
     // Stufe oben rechts
     x.textAlign = 'right'; x.fillStyle = '#FFFFFF'; x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 10; x.font = '800 40px ' + F; x.fillText(TIERN[t].toUpperCase(), W - 105, 140); x.font = '700 38px ' + F; x.fillText(TSTARS[t], W - 105, 190); x.shadowBlur = 0;
-    // Name auf Foto
-    x.textAlign = 'left'; x.fillStyle = '#FFFFFF'; x.shadowColor = 'rgba(0,0,0,.6)'; x.shadowBlur = 16; x.font = '800 120px ' + F; x.fillText(wrapLines(x, name.toUpperCase(), 820, 1)[0], 100, 800); x.shadowBlur = 0;
     // Gegner
     x.fillStyle = ink; x.textAlign = 'center'; x.font = '800 50px ' + F; x.fillText(wrapLines(x, 'vs. ' + g.opp, 840, 1)[0], W / 2, 910);
     x.font = '600 32px ' + F; x.globalAlpha = .85; x.fillText([fmtD(g.date), VL[venue(g)], g.club || ''].filter(Boolean).join('  ·  '), W / 2, 958); x.globalAlpha = 1;
