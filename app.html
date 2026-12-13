@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'b7be432a3968d244') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '9f8af7ec55c26388') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1463,7 +1463,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     map: '<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
     yearbook: '<path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2z"/><path d="M5 21a2 2 0 0 1 2-2h12v3H7"/><path d="M9 7h6"/>',
     photobook: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
-    posterpdf: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 7h8M8 10h5"/><path d="M8 17l3-3 2 2 3-3"/>',
     profilepdf: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a5 5 0 0 1 9 0"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
@@ -1475,7 +1474,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + qGrid([['story', 'Story'], ['timeline', 'Zeitstrahl'], ['paper', 'Zeitung'], ['diary', 'Tagebuch'], ['cards', 'Sammel&shy;karten'], ['report', 'Bericht'], ['recap', 'Rückblick']].concat(dl ? [['yearbook', 'Jahrbuch', 1], ['photobook', 'Fotobuch', 1], ['profilepdf', 'Steckbrief', 1], ['posterpdf', 'Poster', 1]] : [])) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
+    var h = header() + tabs() + qGrid([['story', 'Story'], ['timeline', 'Zeitstrahl'], ['paper', 'Zeitung'], ['diary', 'Tagebuch'], ['cards', 'Sammel&shy;karten'], ['report', 'Bericht'], ['recap', 'Rückblick']].concat(dl ? [['yearbook', 'Jahrbuch', 1], ['photobook', 'Fotobuch', 1], ['profilepdf', 'Steckbrief', 1]] : [])) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -2582,64 +2581,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     }, rm ? 0 : 620);
   }
   function pkClose() { var ov = document.getElementById('pkov'); if (ov) ov.remove(); document.body.style.overflow = ''; pkQ = []; render(); try { if (pkLast && pkLast.focus) pkLast.focus(); } catch (e) {} }
-  // Karriere-Poster
-  function mapCanvas(z, list, scale) {
-    var B = MAPB[z], c = document.createElement('canvas'); c.width = Math.round(B.w * scale); c.height = Math.round(B.h * scale);
-    var x = c.getContext('2d'); x.scale(scale, scale); x.fillStyle = '#F1ECEC'; x.fillRect(0, 0, B.w, B.h);
-    function P(d, fill, stroke, lw, dash) { if (!d) return; var p = new Path2D(d); if (fill) { x.fillStyle = fill; x.fill(p, 'evenodd'); } if (stroke) { x.setLineDash(dash || []); x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(p); x.setLineDash([]); } }
-    P(B.o, '#FFFFFF', '#D9CFCF', .8); P(B.a, '#FBE9EA', '#D9CFCF', .8); P(B.s, null, '#CDBFBF', .7, [3, 3]); P(B.l, '#BFDDF2', '#8DBCDD', .6); P(B.v, null, '#A3121F', 1.4);
-    var m = {}; list.forEach(function (g) { var ll = geoOf(g), p = String(g.place || '').trim(); if (!ll || !inMap(z, ll)) return; var o = m[p] || (m[p] = { name: p, ll: ll, games: [] }); o.games.push(g); });
-    var ps = Object.keys(m).map(function (k) { var o = m[k]; o.s = stats(o.games); o.n = o.games.length; return o; }).sort(function (a, b) { return b.n - a.n; }), mx = ps.length ? ps[0].n : 1;
-    ps.forEach(function (o) { var q = mxy(z, o.ll), r = (z === 'r' ? 5 : 3.5) + Math.sqrt(o.n / mx) * (z === 'r' ? 16 : 9); x.beginPath(); x.arc(q[0], q[1], r, 0, Math.PI * 2); x.fillStyle = !o.s.P ? 'rgba(111,101,102,.85)' : o.s.W > o.s.L ? 'rgba(15,157,107,.85)' : o.s.L > o.s.W ? 'rgba(195,18,43,.85)' : 'rgba(201,138,20,.85)'; x.fill(); x.lineWidth = 1.5; x.strokeStyle = '#fff'; x.stroke(); });
-    x.font = '700 13px Helvetica, Arial, sans-serif'; x.fillStyle = '#1E1213'; x.lineWidth = 3; x.strokeStyle = '#fff';
-    ps.slice(0, 7).forEach(function (o) { var q = mxy(z, o.ll), r = (z === 'r' ? 5 : 3.5) + Math.sqrt(o.n / mx) * (z === 'r' ? 16 : 9), t = pName(o.name).split(' - ')[0]; x.strokeText(t, q[0] + r + 3, q[1] + 4); x.fillText(t, q[0] + r + 3, q[1] + 4); });
-    if (z === 'r') { x.font = 'italic 600 13px Helvetica, Arial, sans-serif'; x.fillStyle = '#5B86A6'; var qb = mxy('r', [47.6, 9.45]); x.fillText('Bodensee', qb[0], qb[1]); }
-    return c;
-  }
-  function jpg(c, bg) { var d = document.createElement('canvas'); d.width = c.width; d.height = c.height; var x = d.getContext('2d'); x.fillStyle = bg || '#FFFFFF'; x.fillRect(0, 0, d.width, d.height); x.drawImage(c, 0, 0); return { d: d.toDataURL('image/jpeg', 0.9), w: d.width, h: d.height }; }
-  async function savePosterPdf() {
-    var msg = document.getElementById('yb-msg'), say = function (t) { if (msg) msg.textContent = t; };
-    if (!dl) { say('Das Speichern ist hier nicht möglich.'); return; }
-    try {
-      say('Erstelle Poster ... das dauert einen Moment.');
-      var name = state.child || 'Lara', role = state.role || 'Torfrau', num = state.number || '13', club = lastClub(), RED = '#A3121F', MUT = '#6F6566', INK = '#1E1213', BG = '#FBF7F7';
-      var gs = state.games.filter(function (g) { return !g.nogame && g.date <= today(); }).sort(cmp), s = stats(gs);
-      var ein = gs.filter(function (g) { return notSub(g) && (played(g) || isT(g.comp)); }), gk = gs.filter(function (g) { return played(g) && notSub(g) && inGoal(g); });
-      var zn = gk.filter(function (g) { return gConc(g) === 0; }).length, pens = gs.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
-      var seas = []; gs.forEach(function (g) { var k = g.season || seasonOf(g.date); if (seas.indexOf(k) < 0) seas.push(k); });
-      var P = MiniPdf({ w: 297, h: 420 }); P.page(BG);
-      // Kopf
-      P.rect(0, 0, 297, 96, RED); P.rect(0, 92, 297, 4, '#F2B705');
-      var av = state.photo ? await ybImgX(state.photo, 700, true) : null; if (av) P.image(av, 20, 16, 64, 64);
-      var tx = av ? 96 : 20;
-      P.text('FUSSBALL-LAUFBAHN', tx, 32, 13, { bold: true, color: '#F6D5D8' });
-      P.text(name, tx, 58, 54, { bold: true, color: '#FFFFFF' });
-      P.text([role, '#' + num, club].filter(Boolean).join('  ·  '), tx, 71, 17, { color: '#FFFFFF' });
-      P.text(seas.length ? 'Saison ' + seas[0] + ' bis ' + seas[seas.length - 1] : '', tx, 81, 13, { color: '#F6D5D8' });
-      // Zahlen
-      var T = [['Einsätze', ein.length], ['Minuten', fmtN(s.min)], ['Spiele im Tor', gk.length], ['Zu Null', zn], ['Siege', s.W], ['Elfer gehalten', pens]];
-      T.forEach(function (t, i) { var x0 = 20 + i * 43.5; P.rect(x0, 106, 40.5, 30, '#FFFFFF', '#EADCDC'); P.text(String(t[1]), x0 + 20.25, 123, 26, { bold: true, align: 'center', color: INK }); P.text(t[0], x0 + 20.25, 131, 10, { align: 'center', color: MUT }); });
-      // Karte
-      P.text('SPIELORTE', 20, 150, 12, { bold: true, color: RED }); P.rect(20, 152, 135, 0.5, RED);
-      var mc = mapCanvas('r', ein, 2.2), mw = 135, mh = mw * mc.height / mc.width; P.image(jpg(mc), 20, 156, mw, mh);
-      var D = {}; ein.forEach(function (g) { var p = String(g.place || '').trim(); if (p) D[p] = 1; }), lands = {}; Object.keys(D).forEach(function (p) { if (GEO[p]) lands[pCountry(p)] = 1; });
-      P.text(Object.keys(D).length + ' Orte in ' + Object.keys(lands).length + ' Ländern', 20, 156 + mh + 6, 10, { color: MUT });
-      // Stationen
-      var rx = 166, ry = 150; P.text('STATIONEN', rx, ry, 12, { bold: true, color: RED }); P.rect(rx, ry + 2, 111, 0.5, RED); ry += 10;
-      var st = []; gs.forEach(function (g) { var c = g.club || state.team || ''; if (!c) return; var o = st.find(function (x) { return x.c === c; }); if (!o) { o = { c: c, a: g.season || seasonOf(g.date), b: '', n: 0 }; st.push(o); } o.b = g.season || seasonOf(g.date); if (notSub(g) && (played(g) || isT(g.comp))) o.n++; });
-      st.forEach(function (o) { P.rect(rx, ry - 3.2, 2.4, 2.4, RED); P.text(P.wrap(o.c, 11, true, 72)[0], rx + 5, ry, 11, { bold: true, color: INK }); P.text(o.n + ' Einsätze', rx + 111, ry, 10, { align: 'right', color: MUT }); P.text(o.a === o.b ? o.a : o.a + ' bis ' + o.b, rx + 5, ry + 4.6, 9, { color: MUT }); ry += 11; });
-      var su = (state.successes || []).filter(function (x) { return x.place === 1 || x.place === 2 || x.place === 3; }).sort(function (a, b) { return String(b.season).localeCompare(String(a.season)); }).slice(0, Math.max(0, Math.floor((300 - ry - 14) / 6.5)));
-      if (su.length) { ry += 4; P.text('ERFOLGE', rx, ry, 12, { bold: true, color: RED }); P.rect(rx, ry + 2, 111, 0.5, RED); ry += 9; su.forEach(function (x) { P.text(x.place + '.', rx, ry, 10, { bold: true, color: x.place === 1 ? '#B9861B' : INK }); P.text(P.wrap([x.name, x.season].filter(Boolean).join(' · '), 10, false, 102)[0], rx + 7, ry, 10, { color: INK }); ry += 6.5; }); }
-      // Karten
-      var cy = Math.max(156 + mh + 16, 300); P.text('DIE BESTEN SAMMELKARTEN', 20, cy, 12, { bold: true, color: RED }); P.rect(20, cy + 2, 257, 0.5, RED);
-      var TO = { h: 0, g: 1, s: 2, b: 3 }, best = state.games.filter(isCard).sort(function (a, b) { return TO[cardTier(a)] - TO[cardTier(b)] || cardRating(b) - cardRating(a) || String(b.date).localeCompare(String(a.date)); }).slice(0, 4);
-      var cw = 60, ch = cw * 1.4, cx0 = 20 + (257 - (best.length * cw + (best.length - 1) * 5.67)) / 2;
-      for (var i = 0; i < best.length; i++) { say('Erstelle Poster ... Karte ' + (i + 1) + ' von ' + best.length); var cv = await sammelCanvas(best[i]), sm = document.createElement('canvas'); sm.width = 600; sm.height = 840; sm.getContext('2d').drawImage(cv, 0, 0, 600, 840); P.image(jpg(sm, BG), cx0 + i * (cw + 5.67), cy + 6, cw, ch); }
-      P.text(name + ' · Fußball-Laufbahn · Stand ' + fmtD(today()), 148.5, 412, 9, { align: 'center', color: MUT });
-      await dl.save({ filename: 'poster-' + String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pdf', data: P.output() });
-      say('Poster als PDF gespeichert (A3).');
-    } catch (e) { say(e && e.code === 'declined' ? '' : 'Das Poster konnte nicht erstellt werden' + (e && e.message ? ' (' + e.message + ')' : '') + '.'); }
-  }
   function renderDiary() {
     var es = diaryAll(), h = header() + tabs();
     h += '<section class="hero"><div class="eyebrow">Laras Tagebuch</div><div class="opp">' + esc(state.child || 'Lara') + ' schreibt</div><div class="when">' + es.length + (es.length === 1 ? ' Eintrag' : ' Einträge') + '</div></section>';
@@ -3739,7 +3680,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     else if (a === 'yearbook') { saveYearbookPdf(); }
     else if (a === 'photobook') { savePhotoBookPdf(); }
     else if (a === 'profilepdf') { saveProfilePdf(); }
-    else if (a === 'posterpdf') { savePosterPdf(); }
     else if (a === 'pack') { pkOpen(pkNew()); }
     else if (a === 'repack') { var LC = state.games.filter(isCard).sort(cmp); if (LC.length) pkOpen([LC[LC.length - 1]]); }
     else if (a === 'scdel') { if (viewOnly) return; if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = 'Wirklich löschen?'; return; } var sid = b.getAttribute('data-id'); state.scouts = (state.scouts || []).filter(function (x) { return x.id !== sid; }); persist(); render(); }
