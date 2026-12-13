@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '9d2290e4d88233ec') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '220951067d68b43d') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2588,71 +2588,99 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (!l.length) l = (state.squad || []).filter(function (x) { return x.season === sn && String(x.club || '').trim().toLowerCase().indexOf(String(g.club || '').trim().toLowerCase()) === 0 && g.club; });
     return l;
   }
+  function pdfArt(wmm, hmm, draw, bg) {
+    var s = 12, c = document.createElement('canvas'); c.width = Math.round(wmm * s); c.height = Math.round(hmm * s);
+    var x = c.getContext('2d'); x.fillStyle = bg || '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.scale(s, s); draw(x, wmm, hmm);
+    return { d: c.toDataURL('image/jpeg', 0.92), w: c.width, h: c.height };
+  }
+  function rrect(x, a, b, w, hh, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + hh, r); x.arcTo(a + w, b + hh, a, b + hh, r); x.arcTo(a, b + hh, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+  function crestInit(n) { var m = /^(\S+)\s+Auswahl/i.exec(String(n || '')); if (m) return m[1].slice(0, 3).toUpperCase(); return crestInit0(n); }
+  function crestInit0(n) { var w = String(n || '').replace(/\b(FC|SC|SV|FV|SK|TSV|VfB|USV|ASK|AKA|SPG|FFC|SCR|LAZ|VFV)\b/g, '').trim().split(/[\s\-]+/).filter(Boolean); return ((w[0] || n || '?').charAt(0) + (w[1] ? w[1].charAt(0) : '')).toUpperCase(); }
   async function saveMatchSheet(g) {
     var msg = document.getElementById('sb-msg'), say = function (t) { if (msg) msg.textContent = t; };
     if (!dl) { say('Das Speichern ist hier nicht möglich.'); return; }
     try {
       say('Erstelle Spielbericht ...');
-      var RED = '#A3121F', INK = '#1E1213', MUT = '#6F6566', LINE = '#D9CFCF', SOFT = '#F7F1F1', name = state.child || 'Lara';
-      var own = (g.club || state.team || 'Unser Team') + (g.age ? ' ' + g.age : ''), opp = g.opp || 'Gegner', v = venue(g), home = v !== 'away' ? own : opp, away = v !== 'away' ? opp : own;
-      var pl = played(g), hs = pl ? (v !== 'away' ? g.og : g.tg) : '', as = pl ? (v !== 'away' ? g.tg : g.og) : '';
+      var RED = '#A3121F', DRED = '#6E0A16', GOLD = '#E3A008', INK = '#1E1213', MUT = '#6F6566', LINE = '#E3D8D8', SOFT = '#F8F3F3', name = state.child || 'Lara';
+      var own = (g.club || state.team || 'Unser Team') + (g.age ? ' ' + g.age : ''), opp = g.opp || 'Gegner', v = venue(g), ownHome = v !== 'away', home = ownHome ? own : opp, away = ownHome ? opp : own;
+      var pl = played(g), hs = pl ? (ownHome ? g.og : g.tg) : '', as = pl ? (ownHome ? g.tg : g.og) : '', res = pl ? result(g) : '';
       var P = MiniPdf(); P.page('#FFFFFF');
       // Kopf
-      P.rect(0, 0, 210, 30, RED); P.rect(0, 30, 210, 1.5, '#F2B705');
-      P.text('SPIELBERICHT', 14, 13, 16, { bold: true, color: '#FFFFFF' });
-      P.text([g.comp, g.age, g.season || seasonOf(g.date)].filter(Boolean).join('  ·  '), 14, 21, 10, { color: '#F6D5D8' });
-      P.text(fmtD(g.date) + (g.time ? '  ·  ' + g.time + ' Uhr' : ''), 196, 13, 12, { bold: true, align: 'right', color: '#FFFFFF' });
-      P.text([g.stadium, g.place ? pName(String(g.place)) : ''].filter(Boolean).join(', ') || 'Spielort: ______________', 196, 21, 10, { align: 'right', color: '#F6D5D8' });
-      // Ergebnis
-      var y = 40; P.text('HEIM', 52, y, 8, { bold: true, align: 'center', color: MUT }); P.text('GAST', 158, y, 8, { bold: true, align: 'center', color: MUT });
-      P.wrap(home, 15, true, 78).slice(0, 2).forEach(function (l, i) { P.text(l, 52, y + 8 + i * 6.5, 15, { bold: true, align: 'center', color: INK }); });
-      P.wrap(away, 15, true, 78).slice(0, 2).forEach(function (l, i) { P.text(l, 158, y + 8 + i * 6.5, 15, { bold: true, align: 'center', color: INK }); });
-      P.rect(91, y - 2, 12, 15, SOFT, LINE); P.rect(107, y - 2, 12, 15, SOFT, LINE); P.text(':', 105, y + 9, 16, { bold: true, align: 'center', color: INK });
-      if (pl) { P.text(String(hs), 97, y + 9.5, 18, { bold: true, align: 'center', color: INK }); P.text(String(as), 113, y + 9.5, 18, { bold: true, align: 'center', color: INK }); }
-      P.text('Halbzeit  ___ : ___', 105, y + 21, 9, { align: 'center', color: MUT });
-      // Infozeile
-      y = 70; P.rect(14, y, 182, 9, SOFT);
-      var wx = g.wx || (WXI && WXI[g.id] ? wxLabel(WXI[g.id][0]) : ''), info = [['Platz', g.surface || '________'], ['Wetter', (wx || '________') + (g.temp != null ? ', ' + g.temp + ' °C' : '')], ['Spielzeit', g.dur ? g.dur + ' Min.' : '______'], ['Schiedsrichter/in', '______________']];
-      var ix = 17; info.forEach(function (it) { P.text(it[0] + ':', ix, y + 6, 8, { bold: true, color: MUT }); var w0 = P.width(it[0] + ': ', 8, true); P.text(it[1], ix + w0, y + 6, 8.5, { color: INK }); ix += w0 + P.width(it[1], 8.5) + 7; });
+      P.image(pdfArt(210, 42, function (x, W, H) {
+        var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#5A0912'); gr.addColorStop(.55, '#A3121F'); gr.addColorStop(1, '#D02A2A'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
+        x.globalAlpha = .07; x.fillStyle = '#fff'; for (var i = -H; i < W; i += 9) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 4, 0); x.lineTo(i + 4 + H, H); x.lineTo(i + H, H); x.fill(); }
+        x.globalAlpha = .16; x.strokeStyle = '#fff'; x.lineWidth = .5; x.strokeRect(118, 6, 100, 50); x.beginPath(); x.moveTo(168, 6); x.lineTo(168, 56); x.stroke(); x.beginPath(); x.arc(168, 31, 11, 0, Math.PI * 2); x.stroke(); x.strokeRect(118, 18, 14, 26); x.strokeRect(204, 18, 14, 26);
+        x.globalAlpha = 1; var gb = x.createLinearGradient(0, 0, W, 0); gb.addColorStop(0, '#F2B705'); gb.addColorStop(1, '#E3A008'); x.fillStyle = gb; x.fillRect(0, H - 2, W, 2);
+      }), 0, 0, 210, 42);
+      P.text(String(name).toUpperCase() + ' · FUSSBALL-LAUFBAHN', 14, 10, 7.5, { bold: true, color: '#F6C9CD' });
+      P.text('Spielbericht', 14, 22, 26, { bold: true, color: '#FFFFFF' });
+      P.text([g.comp, g.age, g.season || seasonOf(g.date)].filter(Boolean).join('   ·   '), 14, 31, 10, { color: '#FFE3E5' });
+      P.text(fmtD(g.date), 196, 19, 17, { bold: true, align: 'right', color: '#FFFFFF' });
+      P.text(g.time ? g.time + ' Uhr' : 'Anpfiff ____ Uhr', 196, 26, 10, { align: 'right', color: '#FFE3E5' });
+      P.text(P.wrap([g.stadium, g.place ? pName(String(g.place)) : ''].filter(Boolean).join(', ') || 'Spielort ______________', 9, false, 80)[0], 196, 32, 9, { align: 'right', color: '#FFE3E5' });
+      // Anzeigetafel
+      var y = 48, SH = 36;
+      P.image(pdfArt(182, SH, function (x, W, H) {
+        x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, W, H); rrect(x, 0, 0, W, H, 5); var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#24181A'); gr.addColorStop(1, '#3A2226'); x.fillStyle = gr; x.fill();
+        x.save(); rrect(x, 0, 0, W, H, 5); x.clip(); var rg = x.createRadialGradient(W / 2, H / 2, 2, W / 2, H / 2, 60); rg.addColorStop(0, 'rgba(208,42,42,.35)'); rg.addColorStop(1, 'rgba(208,42,42,0)'); x.fillStyle = rg; x.fillRect(0, 0, W, H); x.restore();
+        [[22, home, ownHome], [W - 22, away, !ownHome]].forEach(function (c) { x.beginPath(); x.arc(c[0], 14, 8.5, 0, Math.PI * 2); x.fillStyle = c[2] ? '#C3122B' : '#4A3A3D'; x.fill(); x.lineWidth = .8; x.strokeStyle = c[2] ? '#F2B705' : 'rgba(255,255,255,.5)'; x.stroke(); x.fillStyle = '#fff'; x.font = 'bold ' + (crestInit(c[1]).length > 2 ? 5 : 6.2) + 'px Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(crestInit(c[1]), c[0], 14.3); });
+        [[W / 2 - 15, 0], [W / 2 + 3, 0]].forEach(function (c) { rrect(x, c[0], 7, 12, 15, 2); x.fillStyle = '#FFFFFF'; x.fill(); });
+        x.fillStyle = '#fff'; x.beginPath(); x.arc(W / 2, 12, .9, 0, 7); x.fill(); x.beginPath(); x.arc(W / 2, 17, .9, 0, 7); x.fill();
+      }), 14, y, 182, SH);
+      P.text('HEIM', 36, y + 26, 6, { bold: true, align: 'center', color: '#B9A9AC' }); P.text('GAST', 174, y + 26, 6, { bold: true, align: 'center', color: '#B9A9AC' });
+      [[home, 36], [away, 174]].forEach(function (t) { var ls = P.wrap(t[0], 9.5, true, 46).slice(0, 2); ls.forEach(function (l, i) { P.text(l, t[1], y + 30.2 + i * 3.8, 9.5, { bold: true, align: 'center', color: '#FFFFFF' }); }); });
+      if (pl) { P.text(String(hs), 99, y + 19.5, 22, { bold: true, align: 'center', color: INK }); P.text(String(as), 111, y + 19.5, 22, { bold: true, align: 'center', color: INK }); }
+      P.text(pl ? RL[res].toUpperCase() : 'ENDSTAND', 105, y + 28, 7, { bold: true, align: 'center', color: pl ? (res === 'W' ? '#5FD3A1' : res === 'L' ? '#FF8A8A' : '#F2C94C') : '#B9A9AC' });
+      P.text('Halbzeit  ___ : ___', 105, y + 33, 7.5, { align: 'center', color: '#B9A9AC' });
+      // Info-Chips
+      y = 90; var wx = g.wx || (WXI && WXI[g.id] ? wxLabel(WXI[g.id][0]) : ''), chips = [['PLATZ', g.surface || ''], ['WETTER', (wx || '') + (g.temp != null ? (wx ? ', ' : '') + g.temp + ' °C' : '')], ['SPIELZEIT', g.dur ? g.dur + ' Min.' : ''], ['SCHIRI', '']];
+      var cw = 43.75; P.image(pdfArt(182, 11, function (x) { chips.forEach(function (c, i) { rrect(x, i * (cw + 2.33), 0, cw, 11, 3); x.fillStyle = '#F8F3F3'; x.fill(); x.fillStyle = i === 0 ? '#2F8F5B' : i === 1 ? '#3B7BBF' : i === 2 ? '#E3A008' : '#A3121F'; x.fillRect(i * (cw + 2.33) + 3, 3, 1.2, 5); }); }), 14, y, 182, 11);
+      chips.forEach(function (c, i) { var cx = 14 + i * (cw + 2.33) + 6.5; P.text(c[0], cx, y + 4.4, 6, { bold: true, color: MUT }); if (c[1]) P.text(P.wrap(c[1], 8.5, true, cw - 9)[0], cx, y + 8.6, 8.5, { bold: true, color: INK }); else P.rect(cx, y + 8.8, cw - 11, 0.2, '#C9BCBC'); });
       // Foto
-      y = 84; var ph = (g.photos && g.photos[0]) || '', fh = 52;
-      if (ph) { try { var im = await ybCrop(ph, 182 / fh, 1400); P.image(im, 14, y, 182, fh); } catch (e) { ph = ''; } }
-      if (!ph) { P.rect(14, y, 182, fh, '#FFFFFF', LINE); P.text('Platz für ein Foto vom Spiel', 105, y + fh / 2 + 1.5, 10, { align: 'center', color: '#B9AEAE' }); }
+      y = 105; var ph = (g.photos && g.photos[0]) || '', fh = 50;
+      var fimg = null; if (ph) { try { fimg = await new Promise(function (res2, rej) { fetch('/_blob/' + ph).then(function (r) { if (!r.ok) throw new Error('x'); return r.blob(); }).then(function (b) { var u = URL.createObjectURL(b), im = new Image(); im.onload = function () { res2(im); }; im.onerror = rej; im.src = u; }).catch(rej); }); } catch (e) { fimg = null; } }
+      P.image(pdfArt(182, fh, function (x, W, H) {
+        if (fimg) { x.save(); rrect(x, 0, 0, W, H, 4); x.clip(); var sc = Math.max(W / fimg.width, H / fimg.height), dw = fimg.width * sc, dh = fimg.height * sc; x.drawImage(fimg, (W - dw) / 2, (H - dh) / 2.4, dw, dh); var fd = x.createLinearGradient(0, H * .6, 0, H); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, 'rgba(0,0,0,.35)'); x.fillStyle = fd; x.fillRect(0, 0, W, H); x.restore(); }
+        else { rrect(x, .4, .4, W - .8, H - .8, 4); x.fillStyle = '#FBF8F8'; x.fill(); x.setLineDash([2, 1.5]); x.lineWidth = .35; x.strokeStyle = '#CDBFBF'; x.stroke(); x.setLineDash([]); x.strokeStyle = '#CDBFBF'; x.lineWidth = .6; rrect(x, W / 2 - 7, H / 2 - 9, 14, 10, 1.5); x.stroke(); x.beginPath(); x.arc(W / 2, H / 2 - 4, 2.8, 0, 7); x.stroke(); }
+      }), 14, y, 182, fh);
+      if (fimg) P.text(String(name) + ' · ' + opp, 18, y + fh - 3.5, 7.5, { bold: true, color: '#FFFFFF' }); else P.text('Platz für ein Foto vom Spiel', 105, y + fh / 2 + 7, 8.5, { align: 'center', color: '#B9AEAE' });
       // Aufstellungen
-      y = 144;
-      function col(x0, title, people, rows, coach) {
-        P.text('AUFSTELLUNG', x0, y, 8, { bold: true, color: RED }); P.text(P.wrap(title, 11, true, 88)[0], x0, y + 5.5, 11, { bold: true, color: INK }); P.rect(x0, y + 7.5, 89, 0.5, RED);
-        var yy = y + 12; P.text('Nr.', x0 + 1, yy, 7, { bold: true, color: MUT }); P.text('Name', x0 + 11, yy, 7, { bold: true, color: MUT }); P.text('Pos.', x0 + 62, yy, 7, { bold: true, color: MUT }); P.text('S', x0 + 74, yy, 7, { bold: true, color: MUT, align: 'center' }); P.text('E', x0 + 80, yy, 7, { bold: true, color: MUT, align: 'center' }); P.text('T', x0 + 86, yy, 7, { bold: true, color: MUT, align: 'center' });
-        var rh = Math.min(4.6, 80 / rows), fs = rh < 3.4 ? 7 : 8; yy += 2;
-        for (var i = 0; i < rows; i++) {
-          var p = people[i], ry = yy + i * rh, me = p && (p.self || (p.first && String(p.first).indexOf(name) === 0));
-          if (i % 2 === 0) P.rect(x0, ry, 89, rh, SOFT);
-          if (p) { P.text(String(p.number || ''), x0 + 1, ry + rh - 0.9, fs, { bold: !!me, color: me ? RED : INK }); P.text(P.wrap(p.name || '', fs, !!me, 49)[0], x0 + 11, ry + rh - 0.9, fs, { bold: !!me, color: me ? RED : INK }); P.text(({ Tor: 'TW', Verteidigung: 'VT', Mittelfeld: 'MF', Angriff: 'ST' })[p.pos] || '', x0 + 62, ry + rh - 0.9, fs - 0.5, { color: MUT }); }
-          else { P.rect(x0 + 1, ry + rh - 0.9, 7, 0.2, LINE); P.rect(x0 + 11, ry + rh - 0.9, 48, 0.2, LINE); P.rect(x0 + 62, ry + rh - 0.9, 8, 0.2, LINE); }
-          var bs = Math.min(2.8, rh - 0.6); [74, 80, 86].forEach(function (cx) { P.rect(x0 + cx - bs / 2, ry + (rh - bs) / 2, bs, bs, '#FFFFFF', '#BFB3B3'); });
-        }
-        var cy = yy + rows * rh + 4.5; P.text('Trainer/in:', x0, cy, 8, { bold: true, color: MUT }); if (coach) P.text(coach, x0 + 16, cy, 8.5, { color: INK }); else P.rect(x0 + 16, cy + 0.6, 70, 0.2, LINE);
-      }
+      y = 161;
       var sq = sbSquad(g), pls = sq.filter(function (x) { return (x.role || 'Spielerin') === 'Spielerin'; }).sort(function (a, b) { return (parseInt(a.number, 10) || 999) - (parseInt(b.number, 10) || 999) || String(a.name).localeCompare(String(b.name), 'de'); });
       var coach = sq.filter(function (x) { return x.role === 'Trainer'; }).map(function (x) { return x.name; }).join(', ');
       if (!pls.length) pls = [{ number: g.number || state.number || '', name: name, pos: inGoal(g) ? 'Tor' : g.pos, self: 1 }];
-      var rows = Math.max(16, Math.min(30, pls.length));
-      col(14, own, pls.slice(0, rows), rows, coach); col(107, opp, [], rows, '');
-      P.text('S = Startelf   E = eingewechselt   T = Tor', 196, y + 12 + 2 + rows * Math.min(4.6, 80 / rows) + 9.5, 6.5, { align: 'right', color: MUT });
-      // unten
-      y = 252;
-      P.text('TORE, KARTEN, WECHSEL', 14, y, 8, { bold: true, color: RED }); P.rect(14, y + 1.5, 89, 0.5, RED);
-      P.text('Min.', 15, y + 6, 7, { bold: true, color: MUT }); P.text('Team', 27, y + 6, 7, { bold: true, color: MUT }); P.text('Spielerin / Ereignis', 45, y + 6, 7, { bold: true, color: MUT });
-      for (var r = 0; r < 4; r++) { var ly = y + 11.5 + r * 5; P.rect(15, ly, 8, 0.2, LINE); P.rect(27, ly, 14, 0.2, LINE); P.rect(45, ly, 58, 0.2, LINE); }
-      P.text('LARAS SPIEL'.replace('LARAS', String(name).toUpperCase() + 'S'), 107, y, 8, { bold: true, color: RED }); P.rect(107, y + 1.5, 89, 0.5, RED);
-      var gkm = inGoal(g) || (!g.pos && /tor/i.test(state.role || '')), me = [['Position', g.pos ? g.pos + (g.pos2 ? ' / ' + g.pos2 : '') : ''], ['Minuten', g.min != null ? String(g.min) : ''], [gkm ? 'Gegentore' : 'Tore', gkm ? (pl ? String(gConc(g)) : '') : (g.goals != null ? String(g.goals) : '')], ['Elfer gehalten', g.pens != null ? String(g.pens) : ''], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : '']];
-      me.forEach(function (m, i) { var ly = y + 7 + i * 5.2; P.text(m[0], 108, ly, 8, { color: MUT }); if (m[1]) P.text(m[1], 150, ly, 9, { bold: true, color: INK }); else P.rect(150, ly + 0.6, 40, 0.2, LINE); });
+      var rows = Math.max(16, Math.min(30, pls.length)), rh = Math.min(4.3, 74 / rows), fs = rh < 2.9 ? 6.5 : rh < 3.4 ? 7 : 8;
+      P.image(pdfArt(182, 9, function (x) { rrect(x, 0, 0, 89, 9, 2.5); x.fillStyle = '#A3121F'; x.fill(); rrect(x, 93, 0, 89, 9, 2.5); x.fillStyle = '#2B1E20'; x.fill(); x.fillStyle = '#F2B705'; x.fillRect(0, 7.6, 89, 1.4); x.fillStyle = '#8C7F81'; x.fillRect(93, 7.6, 89, 1.4); }), 14, y, 182, 9);
+      function col(x0, title, people, coachName, mine) {
+        P.text('AUFSTELLUNG', x0 + 3, y + 3.6, 5.5, { bold: true, color: mine ? '#FFD5D9' : '#C7B9BB' }); P.text(P.wrap(title, 9, true, 82)[0], x0 + 3, y + 7, 9, { bold: true, color: '#FFFFFF' });
+        var yy = y + 13.5; P.text('NR.', x0 + 2, yy, 5.5, { bold: true, color: MUT }); P.text('NAME', x0 + 11, yy, 5.5, { bold: true, color: MUT }); P.text('POS.', x0 + 62, yy, 5.5, { bold: true, color: MUT }); ['S', 'E', 'T'].forEach(function (l, i) { P.text(l, x0 + 74 + i * 6, yy, 5.5, { bold: true, color: MUT, align: 'center' }); });
+        yy += 1.6;
+        for (var i = 0; i < rows; i++) {
+          var p = people[i], ry = yy + i * rh, me = p && (p.self || (p.first && String(p.first).indexOf(name) === 0)), ty = ry + rh / 2 + fs * 0.13;
+          if (me) { P.rect(x0, ry, 89, rh, '#FDECEE'); P.rect(x0, ry, 0.9, rh, RED); } else if (i % 2 === 0) P.rect(x0, ry, 89, rh, SOFT);
+          if (p) { P.text(String(p.number || ''), x0 + 6.5, ty, fs, { bold: true, align: 'right', color: mine ? RED : INK }); P.text(P.wrap(p.name || '', fs, !!me, 49)[0], x0 + 11, ty, fs, { bold: !!me, color: me ? RED : INK }); P.text(({ Tor: 'TW', Verteidigung: 'VT', Mittelfeld: 'MF', Angriff: 'ST' })[p.pos] || '', x0 + 62, ty, fs - 0.5, { color: MUT }); }
+          else { P.rect(x0 + 2, ry + rh - 0.7, 5, 0.18, '#D6CACA'); P.rect(x0 + 11, ry + rh - 0.7, 48, 0.18, '#D6CACA'); P.rect(x0 + 62, ry + rh - 0.7, 7, 0.18, '#D6CACA'); }
+          var bs = Math.min(2.6, rh - 0.7); [74, 80, 86].forEach(function (cx) { P.rect(x0 + cx - bs / 2, ry + (rh - bs) / 2, bs, bs, '#FFFFFF', '#C2B5B5'); });
+        }
+        var cy = yy + rows * rh + 4; P.text('TRAINER/IN', x0 + 2, cy, 5.5, { bold: true, color: MUT }); if (coachName) P.text(P.wrap(coachName, 8, true, 68)[0], x0 + 17, cy, 8, { bold: true, color: INK }); else P.rect(x0 + 17, cy + 0.6, 69, 0.2, '#D6CACA');
+        return cy;
+      }
+      var endY = col(14, own, pls.slice(0, rows), coach, true); col(107, opp, [], '', false);
+      P.text('S = Startelf   ·   E = eingewechselt   ·   T = Tor', 196, endY + 4.2, 6, { align: 'right', color: MUT });
+      // Karten unten
+      y = Math.max(endY + 7, 253); var bh = 286 - y;
+      P.image(pdfArt(182, bh, function (x, W, H) { rrect(x, 0, 0, 89, H, 3); x.fillStyle = '#F8F3F3'; x.fill(); rrect(x, 93, 0, 89, H, 3); x.fillStyle = '#FFF7E6'; x.fill(); x.fillStyle = '#E3A008'; x.fillRect(93, 0, 1.4, H); x.fillStyle = '#A3121F'; x.fillRect(0, 0, 1.4, H); }), 14, y, 182, bh);
+      P.text('TORE · KARTEN · WECHSEL', 19, y + 5.5, 7, { bold: true, color: RED });
+      P.text('MIN.', 19, y + 10.5, 5.5, { bold: true, color: MUT }); P.text('TEAM', 31, y + 10.5, 5.5, { bold: true, color: MUT }); P.text('SPIELERIN / EREIGNIS', 50, y + 10.5, 5.5, { bold: true, color: MUT });
+      var nr = Math.max(3, Math.floor((bh - 13) / 4.6)); for (var r = 0; r < nr; r++) { var ly = y + 15.5 + r * 4.6; P.rect(19, ly, 8, 0.2, '#CDBFBF'); P.rect(31, ly, 15, 0.2, '#CDBFBF'); P.rect(50, ly, 49, 0.2, '#CDBFBF'); }
+      P.text((String(name) + 's Spiel').toUpperCase(), 112, y + 5.5, 7, { bold: true, color: '#9A6A00' });
+      var gkm = inGoal(g) || (!g.pos && (/tor/i.test(state.role || '') || state.games.filter(inGoal).length * 2 > state.games.filter(function (x) { return x.pos; }).length)), me = [['Position', g.pos ? g.pos + (g.pos2 ? ' / ' + g.pos2 : '') : ''], ['Minuten', g.min != null ? String(g.min) : ''], [gkm ? 'Gegentore' : 'Tore', gkm ? (pl ? String(gConc(g)) : '') : (g.goals != null ? String(g.goals) : '')], ['Elfer gehalten', g.pens != null ? String(g.pens) : ''], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : '']];
+      var lh = Math.min(5, (bh - 9) / me.length); me.forEach(function (m, i) { var ly = y + 11 + i * lh; P.text(m[0], 112, ly, 7.5, { color: MUT }); if (m[1]) P.text(m[1], 191, ly, 9, { bold: true, align: 'right', color: INK }); else P.rect(160, ly + 0.6, 31, 0.2, '#D9C7A0'); });
       // Notizen
-      var de = (typeof diaryAll === 'function' ? diaryAll() : []).filter(function (e) { return e.g === g.id; })[0], note = g.note || '';
-      y = 287; P.text('NOTIZEN', 14, y - 2, 8, { bold: true, color: RED });
-      if (de || note) { P.wrap(de ? '„' + de.t + '“ – ' + (de.a || name) : note, 8.5, false, 160).slice(0, 2).forEach(function (l, i) { P.text(l, 36, y - 2 + i * 4, 8.5, { color: INK }); }); }
-      else { P.rect(36, y - 1.4, 160, 0.2, LINE); P.rect(36, y + 3.4, 160, 0.2, LINE); }
-      P.text(name + ' · Fußball-Laufbahn', 105, 294.5, 6, { align: 'center', color: '#B9AEAE' });
+      var de = diaryAll().filter(function (e) { return e.g === g.id; })[0], note = g.note || '';
+      y = 290; P.text('NOTIZEN', 14, y, 6, { bold: true, color: RED });
+      if (de || note) P.text(P.wrap(de ? '„' + de.t + '“ – ' + (de.a || name) : note, 8, false, 165)[0], 29, y, 8, { color: INK }); else P.rect(29, y + 0.6, 167, 0.2, '#CDBFBF');
+      P.rect(14, 293.2, 182, 0.3, LINE); P.text(name + ' · Fußball-Laufbahn · Spielbericht vom ' + fmtD(g.date), 105, 295.8, 5.5, { align: 'center', color: '#B9AEAE' });
       await dl.save({ filename: 'spielbericht-' + g.date + '-' + String(opp).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf', data: P.output() });
       say('Spielbericht als PDF gespeichert.');
     } catch (e) { say(e && e.code === 'declined' ? '' : 'Der Spielbericht konnte nicht erstellt werden' + (e && e.message ? ' (' + e.message + ')' : '') + '.'); }
