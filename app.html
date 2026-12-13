@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6c85caa305dbdcba') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '29d5532e4147b1b0') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -194,6 +194,7 @@ textarea { min-height: 76px; resize: vertical; }
 .qgrid .pdf { position: absolute; top: 4px; right: calc(50% - 26px); font-size: 8.5px; font-weight: 800; background: var(--accent); color: var(--accent-fg); border-radius: 5px; padding: 1px 3px; letter-spacing: .03em; }
 .qgrid.q2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .qgrid.q2 button { flex-direction: row; justify-content: flex-start; gap: 10px; padding: 8px 10px; } .qgrid.q2 b { font-size: 14px; text-align: left; }
 #yb-msg:empty, #sb-msg:empty { display: none; }
+.sbpick { display: inline-flex; align-items: stretch; } .sbpick .btn { white-space: nowrap; border-top-right-radius: 0; border-bottom-right-radius: 0; } .sbpick select { border: 1px solid var(--line); border-left: 0; border-radius: 0 14px 14px 0; background: var(--surface); color: var(--fg); font: inherit; font-size: 14px; font-weight: 600; padding: 0 12px; }
 .hubh { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 4px 2px 8px; }
 .dlist { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); border: 1px solid var(--line); overflow: hidden; margin-bottom: 6px; }
 .dlist button { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; padding: 13px 16px; background: none; border: 0; border-top: 1px solid var(--line); font: inherit; color: var(--fg); text-align: left; cursor: pointer; }
@@ -2714,7 +2715,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     P.image(pdfArt(210, 112, function (x, W, H) {
       if (D.img) drawCover(x, D.img, W, H, 2.6); else { var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#2A1A1D'); gr.addColorStop(1, '#6E0A16'); x.fillStyle = gr; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(255,255,255,.12)'; x.lineWidth = .5; x.beginPath(); x.arc(W / 2, H / 2, 26, 0, 7); x.stroke(); x.beginPath(); x.moveTo(W / 2, 0); x.lineTo(W / 2, H); x.stroke(); }
       var fd = x.createLinearGradient(0, 0, 0, H); fd.addColorStop(0, 'rgba(0,0,0,.45)'); fd.addColorStop(.35, 'rgba(0,0,0,.05)'); fd.addColorStop(.6, 'rgba(0,0,0,.25)'); fd.addColorStop(1, 'rgba(0,0,0,.88)'); x.fillStyle = fd; x.fillRect(0, 0, W, H);
-      var F = '"Plus Jakarta Sans", Helvetica, Arial, sans-serif'; x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.font = '800 24px ' + F; x.fillText(D.pl ? D.hs + ':' + D.as : '–:–', W / 2, H - 23);
+      var F = '"Plus Jakarta Sans", Helvetica, Arial, sans-serif'; x.fillStyle = '#FFFFFF'; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; if (D.pl) { x.font = '800 24px ' + F; x.fillText(D.hs + ':' + D.as, W / 2, H - 23); } else { x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = .5; rrect(x, W / 2 - 19, H - 44, 15, 20, 2.5); x.stroke(); rrect(x, W / 2 + 4, H - 44, 15, 20, 2.5); x.stroke(); x.fillStyle = GOLD; x.beginPath(); x.arc(W / 2, H - 37, .9, 0, 7); x.fill(); x.beginPath(); x.arc(W / 2, H - 31, .9, 0, 7); x.fill(); x.fillStyle = '#FFFFFF'; }
       x.fillStyle = GOLD; x.fillRect(W / 2 - 12, H - 18.5, 24, .6);
     }), 0, 0, 210, 112);
     P.text('SPIELBERICHT', 14, 12, 8, { bold: true, color: '#FFFFFF' }); P.text(fmtD(g.date) + (g.time ? '  ·  ' + g.time + ' Uhr' : ''), 196, 12, 8, { bold: true, align: 'right', color: '#FFFFFF' });
@@ -2746,6 +2747,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     P.text('NOTIZEN', 14, 294, 6, { bold: true, color: GOLD }); if (D.note) P.text(P.wrap(D.note, 7.5, false, 165)[0], 30, 294, 7.5, { color: INK }); else P.rect(30, 294.6, 166, .2, '#CCCCCC');
     return { P: P, fn: D.fn };
   }
+  function sbStyle() { var s = ''; try { s = localStorage.getItem('sb-style') || ''; } catch (e) {} return ['magazin', 'stadion', 'klassisch', 'taktik'].indexOf(s) >= 0 ? s : 'magazin'; }
   async function saveMatchSheet(g, style) {
     if (style && style !== 'stadion') {
       var msg0 = document.getElementById('sb-msg'); if (!dl) { if (msg0) msg0.textContent = 'Das Speichern ist hier nicht möglich.'; return; }
@@ -3061,7 +3063,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if ((g.photos && g.photos.length) || (!viewOnly && assets)) h += '<section><h2>Fotos</h2><div class="gallery">' + (g.photos || []).map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + (!viewOnly && assets ? '<label style="margin-top:10px">Foto hinzufügen<input type="file" id="gi-photo" accept="image/*" multiple></label><p class="foot" id="gi-msg" role="status" style="text-align:left"></p>' : '') + '</section>';
     if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
     h += infoArticle(g);
-    h += '<div class="row"><button class="btn" data-act="share">Spielbericht teilen</button><button class="btn" data-act="shareimg">Als Bild teilen</button>' + (isCard(g) ? '<button class="btn keep" data-act="card" data-id="' + esc(g.id) + '">Sammelkarte</button>' : '') + (dl ? '<button class="btn keep" data-act="sheet">Spielbericht A4</button>' : '') + '</div><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
+    h += '<div class="row"><button class="btn" data-act="share">Spielbericht teilen</button><button class="btn" data-act="shareimg">Als Bild teilen</button>' + (isCard(g) ? '<button class="btn keep" data-act="card" data-id="' + esc(g.id) + '">Sammelkarte</button>' : '') + (dl ? '<span class="sbpick"><button class="btn keep" data-act="sheet">Spielbericht A4</button><select id="sb-style" aria-label="Design für den Spielbericht">' + [['magazin', 'Magazin'], ['stadion', 'Stadion'], ['klassisch', 'Klassisch'], ['taktik', 'Taktikbrett']].map(function (o) { return '<option value="' + o[0] + '"' + (sbStyle() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></span>' : '') + '</div><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     if (lightbox) h += lbHtml();
     return h + (viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
   }
@@ -3905,7 +3907,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     else if (a === 'trophies') { view = 'trophies'; render(); window.scrollTo(0, 0); }
     else if (a === 'pcard') { sharePlayerCard(); }
     else if (a === 'shareimg') { shareImage(editId); }
-    else if (a === 'sheet') { var sg = state.games.find(function (x) { return x.id === editId; }); if (sg) saveMatchSheet(sg, b.getAttribute('data-style') || ''); }
+    else if (a === 'sheet') { var sg = state.games.find(function (x) { return x.id === editId; }); if (sg) { var sel = document.getElementById('sb-style'), st = b.getAttribute('data-style') || (sel ? sel.value : sbStyle()); try { localStorage.setItem('sb-style', st); } catch (e) {} saveMatchSheet(sg, st); } }
     else if (a === 'famview') { family = true; famPreview = true; famTab = 'res'; render(); window.scrollTo(0, 0); }
     else if (a === 'famexit') { family = false; famPreview = false; lightbox = null; view = 'games'; render(); window.scrollTo(0, 0); }
     else if (a === 'famtab') { famTab = b.getAttribute('data-v'); render(); }
