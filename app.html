@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'f54151507ef1531b') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'f2a8161b278b3c1f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1465,6 +1465,8 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     yearbook: '<path d="M5 4a2 2 0 0 1 2-2h12v17H7a2 2 0 0 0-2 2z"/><path d="M5 21a2 2 0 0 1 2-2h12v3H7"/><path d="M9 7h6"/>',
     photobook: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
     profilepdf: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a5 5 0 0 1 9 0"/>',
+    share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
+    img: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
   };
@@ -3130,6 +3132,10 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     else if (isT(g.comp)) h += '<div class="mscore" style="grid-template-columns:1fr"><span class="ms num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</span></div><div class="meta2">' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? 'von ' + g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</div>';
     else h += '<div class="mscore"><span class="mt">' + esc(g.club || state.team || 'Wir') + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(g.opp) + '</span></div>' + (g.date < today() ? '<span class="rpill">Ergebnis fehlt</span>' : '');
     h += '<div class="meta2">' + esc([VL[venue(g)], ort, g.surface, g.km != null ? g.km + ' km' : ''].filter(Boolean).join(' · ')) + (g.star ? ' · ★ Wichtiges Spiel' : '') + '</div>' + (g.wx || g.temp != null ? '<div class="meta2">' + esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(' · ')) + '</div>' : '') + '</section>';
+    var acts = [['share', 'Teilen', 'share'], ['shareimg', 'Als Bild', 'img']];
+    if (isCard(g)) acts.push(['card', 'Sammel&shy;karte', 'cards']);
+    if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Spiel&shy;bericht', 'yearbook', 1]);
+    h += '<nav class="qgrid" aria-label="Aktionen zum Spiel" style="grid-template-columns:repeat(' + acts.length + ',minmax(0,1fr));margin-bottom:8px">' + acts.map(function (a) { return '<button type="button" class="keep" data-act="' + a[0] + '"' + (a[0] === 'card' ? ' data-id="' + esc(g.id) + '"' : '') + '><span class="ic">' + hubIc(a[2]) + '</span>' + (a[3] ? '<span class="pdf" aria-hidden="true">PDF</span>' : '') + '<b>' + a[1] + '</b></button>'; }).join('') + '</nav><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     var tiles = [['Tore', g.goals], ['Vorlagen', g.assists], ['Minuten', g.min != null ? g.min + (g.dur != null ? '/' + g.dur : '') : null], ['Gegentore', g.conceded], ['Elfer gehalten', g.pens], ['Elfer vergeben', g.pgiven], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : null], ['Spiele gespielt', g.gp != null ? g.gp + (g.gt != null ? '/' + g.gt : '') : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
     if (tiles.length || g.pos || g.card) {
       h += '<section><h2>' + esc(state.child || 'Lara') + (g.pos ? ' · ' + esc(posText(g)) : '') + '</h2>';
@@ -3149,7 +3155,6 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if ((g.photos && g.photos.length) || (!viewOnly && assets)) h += '<section><h2>Fotos</h2><div class="gallery">' + (g.photos || []).map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + (!viewOnly && assets ? '<label style="margin-top:10px">Foto hinzufügen<input type="file" id="gi-photo" accept="image/*" multiple></label><p class="foot" id="gi-msg" role="status" style="text-align:left"></p>' : '') + '</section>';
     if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
     h += infoArticle(g);
-    h += '<div class="row"><button class="btn" data-act="share">Spielbericht teilen</button><button class="btn" data-act="shareimg">Als Bild teilen</button>' + (isCard(g) ? '<button class="btn keep" data-act="card" data-id="' + esc(g.id) + '">Sammelkarte</button>' : '') + (dl && (g.sheet || g.sbx || SHEETS[g.id]) ? '<button class="btn keep" data-act="sheet">Spielbericht A4</button>' : '') + '</div><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     if (lightbox) h += lbHtml();
     return h + (viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
   }
