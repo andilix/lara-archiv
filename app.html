@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'ae625928c737333a') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '9f4160257a664986') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2817,7 +2817,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       var home = ownHome ? own : opp, away = ownHome ? opp : own, pl = played(g), hs = pl ? (ownHome ? g.og : g.tg) : '', as = pl ? (ownHome ? g.tg : g.og) : '', res = pl ? result(g) : '';
       var crH = X && X.crestHome ? await sbImg(X.crestHome) : null, crA = X && X.crestAway ? await sbImg(X.crestAway) : null;
       function label(t, x0, yy, col) { P.text(t, x0, yy, 6.5, { bold: true, color: col || MUT }); }
-      var P = MiniPdf(); P.page('#FFFFFF'); var CARD = function (x, W, H, r) { rrect(x, .15, .15, W - .3, H - .3, r || 3.5); x.fillStyle = '#FFFFFF'; x.fill(); x.lineWidth = .25; x.strokeStyle = '#E3E5EA'; x.stroke(); };
+      var P = MiniPdf(); P.page('#FFFFFF'); var CARD = function (x, W, H, r) { rrect(x, .15, .15, W - .3, H - .3, r || 3.5); x.fillStyle = '#FFFFFF'; x.fill(); x.lineWidth = .3; x.strokeStyle = '#9CA3AF'; x.stroke(); };
       // Kopf
       P.image(pdfArt(210, 26, function (x, W, H) {
         var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#4A0710'); gr.addColorStop(.5, '#A3121F'); gr.addColorStop(1, '#D02A2A'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
@@ -2879,7 +2879,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
             if (p && p.cap) { x.beginPath(); x.arc(58.5, cy, 1.25, 0, 7); x.fillStyle = GOLD; x.fill(); x.fillStyle = INK; x.font = '800 1.7px ' + FN; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('C', 58.5, cy + .1); }
             if (!p) { x.fillStyle = '#D1D5DB'; x.fillRect(9.5, ry + rh - .55, 45, .18); }
           }
-          if (bi > 0) { var by = 11 + bi * rh + 1; x.fillStyle = '#D1D5DB'; x.fillRect(3, by + 1.2, W - 6, .2); }
+          if (bi > 0) { var by = 11 + bi * rh + 1, gw = P.width('ERSATZBANK', 5, true) / 2 + 2.5; x.fillStyle = '#D1D5DB'; x.fillRect(3, by + 1.2, 44.5 - gw - 3, .2); x.fillRect(44.5 + gw, by + 1.2, W - 3 - 44.5 - gw, .2); }
         }), x0, y, 89, ch);
         P.text('AUFSTELLUNG', x0 + 3.5, y + 3.6, 5.2, { bold: true, color: mine ? '#FFC2CC' : '#AEB4BF' }); P.text(P.wrap(title, 8.5, true, 82)[0], x0 + 3.5, y + 7.2, 8.5, { bold: true, color: '#FFFFFF' });
         if (bi > 0) P.text('ERSATZBANK', x0 + 44.5, y + 11 + bi * rh + 2.9, 5, { bold: true, color: MUT, align: 'center' });
