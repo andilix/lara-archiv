@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '741ecb41f70cc5a3') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'f54151507ef1531b') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -3149,7 +3149,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if ((g.photos && g.photos.length) || (!viewOnly && assets)) h += '<section><h2>Fotos</h2><div class="gallery">' + (g.photos || []).map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + (!viewOnly && assets ? '<label style="margin-top:10px">Foto hinzufügen<input type="file" id="gi-photo" accept="image/*" multiple></label><p class="foot" id="gi-msg" role="status" style="text-align:left"></p>' : '') + '</section>';
     if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
     h += infoArticle(g);
-    h += '<div class="row"><button class="btn" data-act="share">Spielbericht teilen</button><button class="btn" data-act="shareimg">Als Bild teilen</button>' + (isCard(g) ? '<button class="btn keep" data-act="card" data-id="' + esc(g.id) + '">Sammelkarte</button>' : '') + (dl && (g.sheet || g.sbx || SHEETS[g.id]) ? '<span class="sbpick"><button class="btn keep" data-act="sheet">Spielbericht A4</button><select id="sb-style" aria-label="Design für den Spielbericht">' + SBS.map(function (o) { return '<option value="' + o[0] + '"' + (sbStyle() === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></span>' : '') + '</div><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
+    h += '<div class="row"><button class="btn" data-act="share">Spielbericht teilen</button><button class="btn" data-act="shareimg">Als Bild teilen</button>' + (isCard(g) ? '<button class="btn keep" data-act="card" data-id="' + esc(g.id) + '">Sammelkarte</button>' : '') + (dl && (g.sheet || g.sbx || SHEETS[g.id]) ? '<button class="btn keep" data-act="sheet">Spielbericht A4</button>' : '') + '</div><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     if (lightbox) h += lbHtml();
     return h + (viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
   }
@@ -3994,7 +3994,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     else if (a === 'trophies') { view = 'trophies'; render(); window.scrollTo(0, 0); }
     else if (a === 'pcard') { sharePlayerCard(); }
     else if (a === 'shareimg') { shareImage(editId); }
-    else if (a === 'sheet') { var sg = state.games.find(function (x) { return x.id === editId; }); if (sg) { var sel = document.getElementById('sb-style'), st = b.getAttribute('data-style') || (sel ? sel.value : sbStyle()); try { localStorage.setItem('sb-style', st); } catch (e) {} saveMatchSheet(sg, st); } }
+    else if (a === 'sheet') { var sg = state.games.find(function (x) { return x.id === editId; }); if (sg) { saveMatchSheet(sg, 'stadion'); } }
     else if (a === 'famview') { family = true; famPreview = true; famTab = 'res'; render(); window.scrollTo(0, 0); }
     else if (a === 'famexit') { family = false; famPreview = false; lightbox = null; view = 'games'; render(); window.scrollTo(0, 0); }
     else if (a === 'famtab') { famTab = b.getAttribute('data-v'); render(); }
