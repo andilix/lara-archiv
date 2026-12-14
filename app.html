@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '9f4160257a664986') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '997f977f66699190') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2909,7 +2909,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
             x.strokeStyle = mine ? RED : INK; x.lineWidth = .2; x.beginPath(); x.moveTo(xx, ay + (up ? -1 : 1)); x.lineTo(xx, cy + (up ? 1.8 : -1.8)); x.stroke();
             if (ev.t === 'T') icoBall(x, xx, cy, 1.6); else if (ev.t === 'W') icoSwap(x, xx, cy, 1.9); else icoCard(x, xx, cy, 1.6, ev.t === 'G' ? '#F2C94C' : '#DC2626');
             if (o.n > 1) { x.beginPath(); x.arc(xx + 2.2, cy - 1.6, 1.1, 0, 7); x.fillStyle = mine ? RED : INK; x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 1.6px ' + FN; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(o.n), xx + 2.2, cy - 1.5); } }); }
-        [0, 1].forEach(function (ci) { for (var r = 0; r < nr; r++) { var ev = EV ? EV[ci * nr + r] : null, x0 = 4 + ci * 91, cy = 11 + TL + r * rs + rs / 2; if (EV && !ev) continue;
+        [0, 1].forEach(function (ci) { for (var r = 0; r < nr; r++) { var ev = EV ? EV[ci * nr + r] : null, x0 = 4 + ci * 91, cy = 11 + TL + r * rs + rs / 2; if (EV && !ev) continue; if (r % 2 === 1) { x.fillStyle = '#F7F8FA'; x.fillRect(x0 - 1.5, cy - rs / 2, 87.5, rs); }
           rrect(x, x0, cy - 2, 9, 4, 2); x.fillStyle = ev ? INK : '#FFFFFF'; x.fill(); if (!ev) { x.lineWidth = .2; x.strokeStyle = '#C7CBD1'; x.stroke(); }
           if (ev && (ev.t === 'H' || ev.t === 'E')) { rrect(x, x0, cy - 2, 9, 4, 2); x.fillStyle = '#2563EB'; x.fill(); x.fillStyle = '#E5E7EB'; x.fillRect(x0 + 11, cy, 15, .25); continue; }
           if (ev) { if (ev.t === 'T') icoBall(x, x0 + 13.5, cy, 1.6); else if (ev.t === 'W') icoSwap(x, x0 + 13.5, cy, 1.9); else icoCard(x, x0 + 13.5, cy, 1.6, ev.t === 'G' ? '#F2C94C' : '#DC2626'); var mineEv = (ev.team === 'home') === ownHome; x.fillStyle = mineEv ? RED : INK; rrect(x, x0 + 17.5, cy - 1.8, 9, 3.6, 1.2); x.fill(); }
