@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '980b95b777c4e50a') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e343b9b33da8b908') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2825,8 +2825,8 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
         x.globalAlpha = .14; x.strokeStyle = '#fff'; x.lineWidth = .45; x.beginPath(); x.arc(150, 13, 11, 0, Math.PI * 2); x.stroke(); x.beginPath(); x.moveTo(150, -2); x.lineTo(150, 28); x.stroke(); x.beginPath(); x.arc(150, 13, .9, 0, 7); x.fillStyle = '#fff'; x.fill();
         x.globalAlpha = 1; x.fillStyle = GOLD; x.fillRect(0, H - 1.6, W, 1.6);
       }), 0, 0, 210, 26);
-      P.text('Spielbericht', 14, 13.5, 22, { bold: true, color: '#FFFFFF' });
-      P.text(P.wrap([X && X.comp ? X.comp : [g.comp, g.age].filter(Boolean).join(' · '), X && X.round, g.season || seasonOf(g.date)].filter(Boolean).join('   ·   '), 8.5, false, 125)[0], 14, 20.5, 8, { color: '#FFE3E5' });
+      P.text('Spielbericht', 14, 20, 22, { bold: true, color: '#FFFFFF' });
+      P.text(P.wrap([X && X.comp ? X.comp : [g.comp, g.age].filter(Boolean).join(' · '), X && X.round, g.season || seasonOf(g.date)].filter(Boolean).join('   ·   '), 8.5, false, 125)[0], 14, 9, 8, { color: '#FFE3E5' });
       P.text(fmtD(g.date), 196, 11.5, 14, { bold: true, align: 'right', color: '#FFFFFF' });
       P.text(g.time ? 'Anpfiff ' + g.time + ' Uhr' : 'Anpfiff ____ Uhr', 196, 17, 8, { align: 'right', color: '#FFE3E5' });
       P.text(P.wrap((X && X.stadium) || g.stadium || pName(String(g.place || '')) || 'Spielort ______________', 8, false, 60)[0], 196, 21.8, 8, { align: 'right', color: '#FFE3E5' });
