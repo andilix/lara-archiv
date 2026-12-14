@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '57c9784598a61b9c') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '2f935016c726989f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2906,7 +2906,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
         for (var mm = 0; mm <= dur; mm += 5) { var xx = mx(mm); x.fillRect(xx - .15, ay - (mm % 10 ? 1 : 1.8), .3, mm % 10 ? 2 : 3.6); if (mm % 10 === 0) { x.font = '700 2.3px ' + FN; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = MUT; x.fillText(mm + "'", xx, ay + 4.6); x.fillStyle = INK; } }
         x.fillStyle = '#2563EB'; x.fillRect(mx(dur / 2) - .45, ay - 3.2, .9, 6.4);
         if (EV) { var grp = {}; EV.forEach(function (ev) { if (ev.t === 'H' || ev.t === 'E') return; var k = ev.team + '|' + ev.m + '|' + ev.t; (grp[k] = grp[k] || { ev: ev, n: 0 }).n++; });
-          Object.keys(grp).forEach(function (k) { var o = grp[k], ev = o.ev, xx = mx(ev.m), up = ev.team === 'home', cy = up ? ay - 6 : ay + 8.5, mine = (ev.team === 'home') === ownHome;
+          var slot = {}; Object.keys(grp).forEach(function (k) { var o = grp[k], ev = o.ev, sk = ev.team + '|' + ev.m, si = slot[sk] = (slot[sk] == null ? 0 : slot[sk] + 1), xx = mx(ev.m) + si * 4.2, up = ev.team === 'home', cy = up ? ay - 6 : ay + 8.5, mine = (ev.team === 'home') === ownHome;
             x.strokeStyle = mine ? RED : INK; x.lineWidth = .2; x.beginPath(); x.moveTo(xx, ay + (up ? -1 : 1)); x.lineTo(xx, cy + (up ? 1.8 : -1.8)); x.stroke();
             if (ev.t === 'T') icoBall(x, xx, cy, 1.6); else if (ev.t === 'W') icoSwap(x, xx, cy, 1.9); else icoCard(x, xx, cy, 1.6, ev.t === 'G' ? '#F2C94C' : ev.t === 'B' ? '#2563EB' : '#DC2626');
             if (o.n > 1) { x.beginPath(); x.arc(xx + 2.2, cy - 1.6, 1.1, 0, 7); x.fillStyle = mine ? RED : INK; x.fill(); x.fillStyle = '#FFFFFF'; x.font = '800 1.6px ' + FN; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(String(o.n), xx + 2.2, cy - 1.5); } }); }
