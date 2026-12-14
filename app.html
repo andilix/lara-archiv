@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '242928239e7e4060') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'ae625928c737333a') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2817,7 +2817,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       var home = ownHome ? own : opp, away = ownHome ? opp : own, pl = played(g), hs = pl ? (ownHome ? g.og : g.tg) : '', as = pl ? (ownHome ? g.tg : g.og) : '', res = pl ? result(g) : '';
       var crH = X && X.crestHome ? await sbImg(X.crestHome) : null, crA = X && X.crestAway ? await sbImg(X.crestAway) : null;
       function label(t, x0, yy, col) { P.text(t, x0, yy, 6.5, { bold: true, color: col || MUT }); }
-      var P = MiniPdf(); P.page('#F4F5F7'); var CARD = function (x, W, H, r) { rrect(x, .15, .15, W - .3, H - .3, r || 3.5); x.fillStyle = '#FFFFFF'; x.fill(); x.lineWidth = .25; x.strokeStyle = '#E3E5EA'; x.stroke(); };
+      var P = MiniPdf(); P.page('#FFFFFF'); var CARD = function (x, W, H, r) { rrect(x, .15, .15, W - .3, H - .3, r || 3.5); x.fillStyle = '#FFFFFF'; x.fill(); x.lineWidth = .25; x.strokeStyle = '#E3E5EA'; x.stroke(); };
       // Kopf
       P.image(pdfArt(210, 26, function (x, W, H) {
         var gr = x.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#4A0710'); gr.addColorStop(.5, '#A3121F'); gr.addColorStop(1, '#D02A2A'); x.fillStyle = gr; x.fillRect(0, 0, W, H);
@@ -2922,14 +2922,9 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
         if (ev.t === 'H' || ev.t === 'E') { P.text(ev.t === 'H' ? 'HZ' : 'ENDE', x0 + 4.5, cy + .95, ev.t === 'H' ? 6.5 : 5.5, { bold: true, align: 'center', color: '#FFFFFF' }); P.text(ev.txt, x0 + 29, cy + 1.1, 7.2, { bold: true, color: '#1D4ED8' }); continue; }
         P.text(ev.m + "'", x0 + 4.5, cy + 1.1, 7, { bold: true, align: 'center', color: '#FFFFFF' }); P.text(crestInit(ev.team === 'home' ? home : away), x0 + 22, cy + .95, 5.8, { bold: true, align: 'center', color: '#FFFFFF' }); P.text(P.wrap(ev.txt, 7.2, ev.t === 'T', 58)[0], x0 + 29, cy + 1.1, 7.2, { bold: ev.t === 'T', color: INK }); } }); }
       else P.text('Minute · Ereignis · Team · Spielerin', 192, y + 5.6, 6, { align: 'right', color: MUT });
-      // Laras Spiel
-      y = y + th + 3; var gkm = inGoal(g) || (!g.pos && (/tor/i.test(state.role || '') || state.games.filter(inGoal).length * 2 > state.games.filter(function (x) { return x.pos; }).length));
-      var me2 = [['POSITION', g.pos || ''], ['MINUTEN', g.min != null ? String(g.min) : ''], [gkm ? 'GEGENTORE' : 'TORE', gkm ? (pl ? String(gConc(g)) : '') : (g.goals != null ? String(g.goals) : '')], ['ELFER GEHALTEN', g.pens != null ? String(g.pens) : ''], ['NOTE', typeof g.grade === 'number' ? gfmt(g.grade) : '']];
-      P.image(pdfArt(182, 9, function (x, W, H) { rrect(x, 0, 0, W, H, 4.5); var lg2 = x.createLinearGradient(0, 0, W, 0); lg2.addColorStop(0, '#14161B'); lg2.addColorStop(1, '#2E323C'); x.fillStyle = lg2; x.fill(); x.save(); rrect(x, 0, 0, W, H, 4.5); x.clip(); x.fillStyle = GOLD; x.fillRect(0, 0, 1.4, H); x.restore(); for (var i = 0; i < 5; i++) { x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(31 + i * 30.2, 2, .2, H - 4); } }), 14, y, 182, 9);
-      P.text((String(name) + 's Spiel').toUpperCase(), 18, y + 5.8, 7, { bold: true, color: GOLD });
-      me2.forEach(function (m, i) { var x0 = 14 + 34 + i * 30.2; P.text(m[0], x0, y + 5.8, 5.2, { bold: true, color: '#9CA3AF' }); var lw = P.width(m[0], 5.2, true) + 2; if (m[1]) P.text(m[1], x0 + lw, y + 6, 9, { bold: true, color: '#FFFFFF' }); else P.rect(x0 + lw, y + 6.3, Math.max(6, 26 - lw), .2, '#5B606B'); });
+      y = y + th + 4;
       // Fotos und Notizen
-      y += 13; var de = diaryAll().filter(function (e) { return e.g === g.id; })[0], note = de ? '„' + de.t + '“ – ' + (de.a || name) : (g.note || '');
+      var de = diaryAll().filter(function (e) { return e.g === g.id; })[0], note = de ? '„' + de.t + '“ – ' + (de.a || name) : (g.note || '');
       if (ims.length) { var fh = Math.min(60, 285 - y), pw = ims.length === 2 ? 90 : 182; if (fh >= 20) { ims.forEach(function (it, k) { P.image(pdfArt(pw, fh, function (x, W, H) { x.save(); rrect(x, 0, 0, W, H, 4); x.clip(); drawCover(x, it[0], W, H, it[1]); x.restore(); }), 14 + k * (pw + 2), y, pw, fh); }); y += fh + 6; } }
       label('NOTIZEN', 14, y, RED); var nl = Math.max(1, Math.floor((294 - y) / 6) + 1);
       for (var li2 = 0; li2 < nl; li2++) { var ny = y + li2 * 6; if (li2 === 0 && note) P.text(P.wrap(note, 7.5, false, 163)[0], 33, ny, 7.5, { color: INK }); else P.rect(li2 ? 14 : 33, ny + .6, li2 ? 182 : 163, .2, '#C7CBD1'); }
