@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '1892f43fc62565f1') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '8472865b56933922') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -553,6 +553,8 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
   function today() { return ymd(new Date()); }
   function shift(days) { var d = new Date(); d.setDate(d.getDate() + days); return ymd(d); }
   function dt(s) { return new Date(s + 'T12:00:00'); }
+  function awayG(g) { return venue(g) === 'away'; }
+  function scoreHA(g, sep) { sep = sep || ':'; return awayG(g) ? g.tg + sep + g.og : g.og + sep + g.tg; }
   function played(g) { return Number.isInteger(g.og) && Number.isInteger(g.tg); }
   function isOpen(g) { return !played(g) && !g.nogame; }
   function result(g) { return g.og > g.tg ? 'W' : g.og < g.tg ? 'L' : 'D'; }
@@ -634,7 +636,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     h += '<h2>Team</h2><p>' + s.P + ' Spiele: ' + s.W + ' Siege, ' + s.D + ' Unentschieden, ' + s.L + ' Niederlagen. Torverhältnis ' + s.GF + ':' + s.GA + '.</p>';
     h += '<h2>Lara</h2><ul><li>Tore: ' + s.goals + '</li><li>Vorlagen: ' + s.assists + '</li><li>Gegentore: ' + s.conceded + '</li><li>Spielminuten: ' + s.min + '</li><li>Spielminuten Tor: ' + s.minT + '</li><li>Spielminuten Feld: ' + s.minF + '</li><li>Gefahrene Kilometer: ' + fmtN(s.km) + ' km</li><li>Einsatzquote: ' + (s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-') + '</li><li>Karten: ' + s.blue + ' blau, ' + s.yellow + ' gelb, ' + s.red + ' rot</li></ul>';
     var imp = list.filter(function (g) { return g.star; });
-    if (imp.length) h += '<h2>Wichtige Spiele</h2><ul>' + imp.map(function (g) { return '<li>' + dd(g) + ' gegen ' + esc(g.opp) + (played(g) ? ': ' + g.og + ':' + g.tg : '') + '</li>'; }).join('') + '</ul>';
+    if (imp.length) h += '<h2>Wichtige Spiele</h2><ul>' + imp.map(function (g) { return '<li>' + dd(g) + ' gegen ' + esc(g.opp) + (played(g) ? ': ' + scoreHA(g) : '') + '</li>'; }).join('') + '</ul>';
     var rks = list.filter(function (g) { return g.rank > 0; });
     if (rks.length) h += '<h2>Turniere</h2><ul>' + rks.map(function (g) { return '<li>' + dd(g) + ' (' + esc(g.opp) + '): ' + g.rank + '. Platz' + (g.teams ? ' von ' + g.teams + ' Teams' : '') + '</li>'; }).join('') + '</ul>';
     var sp = list.filter(function (g) { return g.event; });
@@ -654,7 +656,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (sfr.length) h += '<h2>Nach Belag</h2><div class="tablewrap"><table><thead><tr><th>Belag</th><th>Spiele</th><th>S-U-N</th><th>Tore</th><th>Gegentore</th><th>Ø Gegentore</th><th>Tore Lara</th></tr></thead><tbody>' +
       sfr.map(function (r) { return '<tr><td>' + r.b + '</td><td>' + r.s.P + '</td><td>' + r.s.W + '-' + r.s.D + '-' + r.s.L + '</td><td>' + r.s.GF + ':' + r.s.GA + '</td><td>' + r.s.conceded + '</td><td>' + cavg(r.s) + '</td><td>' + r.s.goals + '</td></tr>'; }).join('') + '</tbody></table></div>';
     if (pl.length) h += '<h2>Spiele</h2><div class="tablewrap"><table><thead><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th><th>Minuten</th><th>Gegentore</th><th>Tore Lara</th></tr></thead><tbody>' +
-      pl.map(function (g) { return '<tr><td>' + dd(g) + '</td><td>' + esc(g.opp) + '</td><td>' + g.og + ':' + g.tg + '</td><td>' + (g.min != null ? g.min + (g.dur != null ? ' von ' + g.dur : '') : '-') + '</td><td>' + (g.conceded != null ? g.conceded : '-') + '</td><td>' + (g.goals || 0) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      pl.map(function (g) { return '<tr><td>' + dd(g) + '</td><td>' + esc(g.opp) + '</td><td>' + scoreHA(g) + '</td><td>' + (g.min != null ? g.min + (g.dur != null ? ' von ' + g.dur : '') : '-') + '</td><td>' + (g.conceded != null ? g.conceded : '-') + '</td><td>' + (g.goals || 0) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     return h;
   }
   function fdate(g) { return fmtD(g.date); }
@@ -702,7 +704,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     L.push(longDate(g.date) + (g.time ? ', ' + g.time + ' Uhr' : ''));
     if (ort) L.push('Ort: ' + ort);
     if (g.wx || g.temp != null) L.push('Wetter: ' + [g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(', '));
-    if (played(g)) L.push('Ergebnis: ' + g.og + ':' + g.tg + ' (' + RL[result(g)] + ')');
+    if (played(g)) L.push('Ergebnis: ' + scoreHA(g) + ' (' + RL[result(g)] + ')');
     if (g.rank) L.push('Turnier: ' + g.rank + '. Platz' + (g.teams ? ' von ' + g.teams + ' Teams' : ''));
     var me = [];
     if (g.pos) me.push((g.pos2 ? 'Positionen ' : 'Position ') + posText(g));
@@ -1191,7 +1193,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (can) h += '<div class="row">' + '<button class="btn primary" data-act="artlead"' + (paperBusy ? ' disabled' : '') + '>' + (lead ? 'Aufmacher neu schreiben' : 'Aufmacher schreiben lassen') + '</button>' + (miss.length ? '<button class="btn" data-act="artmiss"' + (paperBusy ? ' disabled' : '') + '>Fehlende Artikel schreiben (' + Math.min(12, miss.length) + (miss.length > 12 ? ' von ' + miss.length : '') + ')</button>' : '') + '</div>';
     h += '<p class="foot" id="art-msg" role="status" style="text-align:left">' + (paperBusy ? 'Claude schreibt ...' : '') + '</p>';
     if (!lead && !arts.length) h += '<div class="empty">' + (can ? 'Noch keine Artikel. Lass Claude den Aufmacher und die Spielberichte schreiben.' : sampleFn === null && !viewOnly ? 'Artikel schreiben ist hier gerade nicht möglich.' : 'Noch keine Artikel.') + '</div>';
-    if (arts.length) h += '<div class="npcols">' + arts.map(function (g) { return '<div class="npi"><div class="npd num">' + esc(fdate(g) + ' · ' + (g.opp || '') + (played(g) ? ' · ' + g.og + ':' + g.tg : g.rank ? ' · ' + g.rank + '. Platz' : '')) + '</div>' + articleHtml(g.article) + (viewOnly ? '' : '<div class="row">' + delBtn(g.id) + '</div>') + '</div>'; }).join('') + '</div>';
+    if (arts.length) h += '<div class="npcols">' + arts.map(function (g) { return '<div class="npi"><div class="npd num">' + esc(fdate(g) + ' · ' + (g.opp || '') + (played(g) ? ' · ' + scoreHA(g) : g.rank ? ' · ' + g.rank + '. Platz' : '')) + '</div>' + articleHtml(g.article) + (viewOnly ? '' : '<div class="row">' + delBtn(g.id) + '</div>') + '</div>'; }).join('') + '</div>';
     h += '</div>';
     return h + footer();
   }
@@ -1268,7 +1270,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       var cyy = [y, y], c2 = 0, X = [15, 109], W2 = 86;
       var place = function (hh) { if (cyy[c2] + hh > 278) { if (c2 === 0) { c2 = 1; } else { newPage(); cyy = [y, y]; c2 = 0; } } };
       list.forEach(function (g) {
-        var dl0 = fdate(g) + ' · ' + (g.opp || '') + (played(g) ? ' · ' + g.og + ':' + g.tg : g.rank ? ' · ' + g.rank + '. Platz' : '');
+        var dl0 = fdate(g) + ' · ' + (g.opp || '') + (played(g) ? ' · ' + scoreHA(g) : g.rank ? ' · ' + g.rank + '. Platz' : '');
         var hd = g.article ? g.article.h : played(g) ? (RL[result(g)] + ' gegen ' + g.opp) : (isT(g.comp) ? g.opp : 'Spiel gegen ' + g.opp);
         var tx = g.article ? g.article.t : [g.pos ? 'Lara: ' + posText(g) : '', g.conceded != null ? g.conceded + ' Gegentore' : '', g.pens ? g.pens + ' Elfer gehalten' : '', g.goals ? g.goals + ' Tore' : '', g.moment || ''].filter(Boolean).join(' · ');
         var hl = P.wrap(hd, 11.5, true, W2), bl = tx ? P.wrap(tx, 9, false, W2) : [];
@@ -1397,7 +1399,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (next) {
       var k = String(next.opp || '').trim().toLowerCase(), vs = all.filter(function (g) { return played(g) && String(g.opp || '').trim().toLowerCase() === k; }), bs = stats(vs);
       var lv = vs.slice().sort(cmp).reverse()[0];
-      bil = '<div class="oppbil num">' + (bs.P ? 'Bisher gegen ' + esc(next.opp) + ': ' + bs.W + '-' + bs.D + '-' + bs.L + ' (S-U-N) · ' + bs.GF + ':' + bs.GA + ' Tore' + (lv ? ' · zuletzt ' + lv.og + ':' + lv.tg : '') : 'Erstes Spiel gegen diesen Gegner') + ' · <button class="link" data-act="edit" data-id="' + esc(next.id) + '">Vorschau</button></div>';
+      bil = '<div class="oppbil num">' + (bs.P ? 'Bisher gegen ' + esc(next.opp) + ': ' + bs.W + '-' + bs.D + '-' + bs.L + ' (S-U-N) · ' + bs.GF + ':' + bs.GA + ' Tore' + (lv ? ' · zuletzt ' + scoreHA(lv) : '') : 'Erstes Spiel gegen diesen Gegner') + ' · <button class="link" data-act="edit" data-id="' + esc(next.id) + '">Vorschau</button></div>';
     }
     h += heroNext(next, bil);
     h += pkCall();
@@ -1418,7 +1420,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (n >= 2) ser.push(n + ' Spiele ohne Gegentor in Folge');
     if (ss.P || ss.T || f5.length) {
       h += '<section><h2>Saison ' + esc(sn) + ' bisher</h2>';
-      h += '<div class="strip strip4 num"><div><div class="v">' + ss.P + '</div><div class="l">Spiele</div></div><div><div class="v">' + ss.W + '-' + ss.D + '-' + ss.L + '</div><div class="l">S-U-N</div></div><div><div class="v">' + zn + '</div><div class="l">Zu null</div></div><div><div class="v form5" aria-label="Letzte Ergebnisse">' + (f5.length ? f5.map(function (g) { return '<span class="badge ' + result(g) + '" title="' + esc(fdate(g) + ' ' + g.opp + ' ' + g.og + ':' + g.tg) + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span>'; }).join('') : '-') + '</div><div class="l">Form</div></div></div>';
+      h += '<div class="strip strip4 num"><div><div class="v">' + ss.P + '</div><div class="l">Spiele</div></div><div><div class="v">' + ss.W + '-' + ss.D + '-' + ss.L + '</div><div class="l">S-U-N</div></div><div><div class="v">' + zn + '</div><div class="l">Zu null</div></div><div><div class="v form5" aria-label="Letzte Ergebnisse">' + (f5.length ? f5.map(function (g) { return '<span class="badge ' + result(g) + '" title="' + esc(fdate(g) + ' ' + g.opp + ' ' + scoreHA(g)) + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span>'; }).join('') : '-') + '</div><div class="l">Form</div></div></div>';
       if (ser.length) h += '<div class="row" style="margin-top:8px">' + ser.map(function (x) { return '<span class="pill ok">' + esc(x) + '</span>'; }).join('') + '</div>';
       h += '</section>';
     }
@@ -1509,7 +1511,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
   function famRow(g) {
     var d = dt(g.date), sub = [g.age, g.comp, g.stadium, g.place].filter(Boolean).join(' · '), right = '';
     if (g.nogame) right = '<span class="pill">Kein Spiel</span>';
-    else if (played(g)) right = '<div class="score num"><span>' + g.og + ':' + g.tg + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>';
+    else if (played(g)) right = '<div class="score num"><span>' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>';
     else if (isT(g.comp) && g.date < today()) right = g.rank ? '<span class="score num"><span>' + g.rank + '.</span></span>' : '<span class="pill">Turnier</span>';
     else if (g.date >= today()) right = '<span class="time num">' + esc(g.time || '') + '</span>';
     return '<div class="game"><div class="date"><div class="d num">' + pad(d.getDate()) + '</div><div class="m">' + d.toLocaleDateString('de-AT', { month: 'short' }).replace('.', '') + '</div><div class="y">' + d.getFullYear() + '</div></div>' +
@@ -1557,12 +1559,12 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var sub = [state.team || g.club, g.age, g.comp].filter(Boolean).join(' · ');
     x.fillStyle = 'rgba(255,255,255,.88)'; x.font = '600 32px ' + F; if (sub) x.fillText(wrapLines(x, sub, 960, 1)[0], 60, 225);
     var top = 270, ch = 520; rr(x, 60, top, 960, ch, 40); x.fillStyle = '#fff'; x.fill();
-    x.textAlign = 'center'; x.fillStyle = '#5B6B62'; x.font = '600 30px ' + F; x.fillText('gegen  ·  ' + VL[venue(g)], W / 2, top + 66);
+    x.textAlign = 'center'; x.fillStyle = '#5B6B62'; x.font = '600 30px ' + F; x.fillText(VL[venue(g)], W / 2, top + 66);
     x.fillStyle = '#13231A'; x.font = '800 64px ' + F; var yy = top + 140;
-    wrapLines(x, g.opp, 860, 2).forEach(function (l) { x.fillText(l, W / 2, yy); yy += 72; });
+    wrapLines(x, (function () { var o = state.team || g.club || 'Wir'; return awayG(g) ? g.opp + ' – ' + o : o + ' – ' + g.opp; })(), 860, 2).forEach(function (l) { x.fillText(l, W / 2, yy); yy += 72; });
     if (played(g)) {
       var col = result(g) === 'W' ? '#0E8A5F' : result(g) === 'L' ? '#C2410C' : '#B7791F';
-      x.fillStyle = col; x.font = '800 190px ' + F; x.fillText(g.og + ' : ' + g.tg, W / 2, top + ch - 105);
+      x.fillStyle = col; x.font = '800 190px ' + F; x.fillText(scoreHA(g, ' : '), W / 2, top + ch - 105);
       x.font = '700 38px ' + F; x.fillText(RL[result(g)].toUpperCase(), W / 2, top + ch - 45);
     } else if (g.rank) {
       x.fillStyle = '#A3121F'; x.font = '800 170px ' + F; x.fillText(g.rank + '. Platz', W / 2, top + ch - 100);
@@ -1859,7 +1861,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
           page(); P.rect(15, 14, 1.6, 22, RED);
           P.text((fdate(g) + (g.time ? ' · ' + g.time + ' Uhr' : '') + (cont ? ' · Fortsetzung' : '')).toUpperCase(), 20, 18, 8.5, { bold: true, color: RED });
           P.text(P.wrap(g.opp, 20, true, 170)[0], 20, 28, 20, { bold: true, color: INK });
-          var res = played(g) ? g.og + ':' + g.tg + ' ' + RL[result(g)] : g.rank ? g.rank + '. Platz' + (g.teams ? ' von ' + g.teams : '') : '';
+          var res = played(g) ? scoreHA(g) + ' ' + RL[result(g)] : g.rank ? g.rank + '. Platz' + (g.teams ? ' von ' + g.teams : '') : '';
           P.text([res, g.comp, g.age, g.club, g.place].filter(Boolean).join(' · '), 20, 35, 9.5, { color: MUT });
           var y0 = 44;
           if (!cont && (g.moment || g.note)) { P.wrap((g.moment ? '★ ' + g.moment : '') + (g.moment && g.note ? ' – ' : '') + (g.note || ''), 10.5, !!g.moment, 175).slice(0, 3).forEach(function (l) { P.text(l, 20, y0 + 2, 10.5, { bold: !!g.moment, color: INK }); y0 += 5.5; }); y0 += 3; }
@@ -1946,7 +1948,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
           if (y + 7 > 278) { newPage(); th2(); }
           var opp = P.wrap(g.opp + ' (' + VL[venue(g)].charAt(0) + ')' + (NOPLAY.indexOf(g.pos) >= 0 ? ' · ' + g.pos : ''), 10, false, 90)[0];
           P.text(fdate(g), 17, y, 10); P.text(opp, 45, y, 10);
-          P.text(played(g) ? g.og + ':' + g.tg + ' ' + { W: 'S', D: 'U', L: 'N' }[result(g)] : g.rank ? g.rank + '. Platz' : '-', 140, y, 10, { bold: true });
+          P.text(played(g) ? scoreHA(g) + ' ' + { W: 'S', D: 'U', L: 'N' }[result(g)] : g.rank ? g.rank + '. Platz' : '-', 140, y, 10, { bold: true });
           P.text(g.conceded != null ? String(g.conceded) : '-', 170, y, 10);
           y += 2; P.rect(15, y, 180, 0.2, LINE); y += 5;
         });
@@ -2020,7 +2022,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var mo = list.filter(function (g) { return g.moment; });
     if (mo.length) h += '<section><h2>Wichtige Momente</h2><ul>' + mo.map(function (g) { return '<li><b>' + e(fdate(g)) + ' · ' + e(g.opp) + ':</b> ' + e(g.moment) + '</li>'; }).join('') + '</ul></section>';
     if (list.length) h += '<section><h2>Alle Spiele</h2><table><thead><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th><th>Gegentore</th></tr></thead><tbody>' + list.map(function (g) {
-      return '<tr><td>' + e(fdate(g)) + '</td><td>' + e(g.opp) + ' (' + VL[venue(g)].charAt(0) + ')' + (NOPLAY.indexOf(g.pos) >= 0 ? ' · ' + g.pos : '') + '</td><td>' + (played(g) ? g.og + ':' + g.tg + ' ' + { W: 'S', D: 'U', L: 'N' }[result(g)] : g.rank ? g.rank + '. Platz' : '-') + '</td><td>' + (g.conceded != null ? g.conceded : '-') + '</td></tr>';
+      return '<tr><td>' + e(fdate(g)) + '</td><td>' + e(g.opp) + ' (' + VL[venue(g)].charAt(0) + ')' + (NOPLAY.indexOf(g.pos) >= 0 ? ' · ' + g.pos : '') + '</td><td>' + (played(g) ? scoreHA(g) + ' ' + { W: 'S', D: 'U', L: 'N' }[result(g)] : g.rank ? g.rank + '. Platz' : '-') + '</td><td>' + (g.conceded != null ? g.conceded : '-') + '</td></tr>';
     }).join('') + '</tbody></table></section>';
     var phs = ph.filter(function (p) { return img[p.id]; });
     if (phs.length) h += '<section class="pics"><h2>Fotos</h2><div class="gal">' + phs.map(function (p) { return '<figure><img src="' + img[p.id] + '" alt=""><figcaption>' + e(fdate(p.g) + ' · ' + p.g.opp) + '</figcaption></figure>'; }).join('') + '</div></section>';
@@ -2383,7 +2385,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       '<circle cx="50" cy="34" r="9.5" fill="#fff" stroke="' + c[2] + '" stroke-width="1.4"/><path d="M50 29.5l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="' + c[2] + '"/><path d="M50 24.5v5M54.3 32.6l4.8-1.5M52.7 37.6l2.9 4M47.3 37.6l-2.9 4M45.7 32.6l-4.8-1.5" stroke="' + c[2] + '" stroke-width="1.1"/>' +
       '<path d="M36 22c2 10 5 16 9 20" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.5" stroke-linecap="round"/></svg>';
   }
-  function miniCard(g) { var t = cardTier(g), pid = cardPid(g); return '<button class="mcard t-' + t + ' keep" data-act="card" data-id="' + esc(g.id) + '" aria-label="' + esc(TIERN[t] + '-Karte: ' + g.opp + ', ' + fmtD(g.date) + ', Wertung ' + cardRating(g)) + '">' + trophySvg(t) + '<span class="mr">' + cardRating(g) + '<small>' + cardPos(g) + '</small></span><span class="ms" aria-hidden="true">' + TSTARS[t] + '</span><span class="mb"><span class="mo">' + esc(g.opp) + '</span><span class="md">' + esc(fmtD(g.date)) + ' · ' + g.og + ':' + g.tg + '</span><span class="mw">' + esc(cardWhy(g)[0]) + '</span></span></button>'; }
+  function miniCard(g) { var t = cardTier(g), pid = cardPid(g); return '<button class="mcard t-' + t + ' keep" data-act="card" data-id="' + esc(g.id) + '" aria-label="' + esc(TIERN[t] + '-Karte: ' + g.opp + ', ' + fmtD(g.date) + ', Wertung ' + cardRating(g)) + '">' + trophySvg(t) + '<span class="mr">' + cardRating(g) + '<small>' + cardPos(g) + '</small></span><span class="ms" aria-hidden="true">' + TSTARS[t] + '</span><span class="mb"><span class="mo">' + esc(g.opp) + '</span><span class="md">' + esc(fmtD(g.date)) + ' · ' + scoreHA(g) + '</span><span class="mw">' + esc(cardWhy(g)[0]) + '</span></span></button>'; }
   function renderCards() {
     var L = cardList(), h = header() + tabs(), cnt = { h: 0, g: 0, s: 0, b: 0 };
     L.forEach(function (g) { cnt[cardTier(g)]++; });
@@ -2454,7 +2456,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     x.fillStyle = ink; x.textAlign = 'center'; x.font = '800 50px ' + F; x.fillText(wrapLines(x, 'vs. ' + g.opp, 840, 1)[0], W / 2, 910);
     x.font = '600 32px ' + F; x.globalAlpha = .85; x.fillText([fmtD(g.date), VL[venue(g)], g.club || ''].filter(Boolean).join('  ·  '), W / 2, 958); x.globalAlpha = 1;
     // Werte
-    var cells = [['ERG', g.og + ':' + g.tg], inGoal(g) ? ['GEG', gConc(g)] : ['TOR', g.goals || 0], ['MIN', g.min != null ? g.min : '–'], inGoal(g) ? ['ELF', g.pens || 0] : ['VOR', g.assists || 0], ['NOTE', typeof g.grade === 'number' ? gfmt(g.grade) : '–'], ['NR', g.number || ((state.seasons || {})[g.season || seasonOf(g.date)] || {}).number || state.number || '–']];
+    var cells = [['ERG', scoreHA(g)], inGoal(g) ? ['GEG', gConc(g)] : ['TOR', g.goals || 0], ['MIN', g.min != null ? g.min : '–'], inGoal(g) ? ['ELF', g.pens || 0] : ['VOR', g.assists || 0], ['NOTE', typeof g.grade === 'number' ? gfmt(g.grade) : '–'], ['NR', g.number || ((state.seasons || {})[g.season || seasonOf(g.date)] || {}).number || state.number || '–']];
     x.fillStyle = t === 'g' || t === 's' ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.18)'; rr(x, 90, 990, W - 180, 200, 26); x.fill();
     x.fillStyle = ink; x.globalAlpha = .3; x.fillRect(W / 3 + 30, 1010, 2, 160); x.fillRect(W * 2 / 3 - 30, 1010, 2, 160); x.globalAlpha = 1;
     cells.forEach(function (cl, i) { var cx = [210, 500, 790][i % 3], cy = 1072 + Math.floor(i / 3) * 86; x.textAlign = 'center'; x.fillStyle = ink; x.font = '800 54px ' + F; x.fillText(String(cl[1]), cx, cy); x.font = '700 24px ' + F; x.globalAlpha = .75; x.fillText(cl[0], cx, cy + 30); x.globalAlpha = 1; });
@@ -3107,7 +3109,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var best = vs.slice().sort(function (a, b) { return (b.og - b.tg) - (a.og - a.tg); })[0], worst = vs.slice().sort(function (a, b) { return (a.og - a.tg) - (b.og - b.tg); })[0];
     var last = vs[0], tiles = [['Spiele', s.P], ['S-U-N', s.W + '-' + s.D + '-' + s.L], ['Tore', s.GF + ':' + s.GA], ['Ø Gegentore', String(Math.round(s.GA / s.P * 10) / 10).replace('.', ',')], ['Lara im Tor', gk.length], ['davon zu Null', zn]];
     h += '<div class="stats num">' + tiles.map(function (x) { return '<div class="stat"><div class="v">' + esc(String(x[1])) + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div>';
-    var ln = ['Zuletzt: ' + fmtD(last.date) + ' · ' + last.og + ':' + last.tg + ' ' + RL[result(last)] + ' (' + VL[venue(last)] + ')'];
+    var ln = ['Zuletzt: ' + fmtD(last.date) + ' · ' + scoreHA(last) + ' ' + RL[result(last)] + ' (' + VL[venue(last)] + ')'];
     if (best && best.og > best.tg && vs.length > 1) ln.push('Höchster Sieg: ' + best.og + ':' + best.tg + ' am ' + fmtD(best.date));
     if (worst && worst.og < worst.tg && vs.length > 1) ln.push('Höchste Niederlage: ' + worst.og + ':' + worst.tg + ' am ' + fmtD(worst.date));
     var form = vs.slice(0, 5).map(function (x) { return { W: 'S', D: 'U', L: 'N' }[result(x)]; }).join(' ');
@@ -3123,10 +3125,10 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var h = header() + '<div class="row"><button class="btn sm" data-act="cancel">Zurück</button>' + (viewOnly ? '' : '<button class="btn sm primary" data-act="editform">Bearbeiten</button>') + '</div>';
     h += '<section class="hero match"><div class="eyebrow">' + esc([g.comp, g.age, g.season || seasonOf(g.date)].filter(Boolean).join(' · ')) + '</div>' +
       '<div class="meta2">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</div>';
-    if (g.nogame) h += '<div class="mscore"><span class="mt">' + esc(g.club || state.team || 'Wir') + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(g.opp) + '</span></div><span class="rpill">Kein Spiel</span>';
-    else if (played(g)) h += '<div class="mscore"><span class="mt">' + esc(g.club || state.team || 'Wir') + '</span><span class="ms num">' + g.og + ':' + g.tg + '</span><span class="mt">' + esc(g.opp) + '</span></div><span class="rpill ' + r + '">' + RL[r] + '</span>';
+    if (g.nogame) h += '<div class="mscore"><span class="mt">' + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div><span class="rpill">Kein Spiel</span>';
+    else if (played(g)) h += '<div class="mscore"><span class="mt">' + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms num">' + scoreHA(g) + '</span><span class="mt">' + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div><span class="rpill ' + r + '">' + RL[r] + '</span>';
     else if (isT(g.comp)) h += '<div class="mscore" style="grid-template-columns:1fr"><span class="ms num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</span></div><div class="meta2">' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? 'von ' + g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</div>';
-    else h += '<div class="mscore"><span class="mt">' + esc(g.club || state.team || 'Wir') + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(g.opp) + '</span></div>' + (g.date < today() ? '<span class="rpill">Ergebnis fehlt</span>' : '');
+    else h += '<div class="mscore"><span class="mt">' + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div>' + (g.date < today() ? '<span class="rpill">Ergebnis fehlt</span>' : '');
     h += '<div class="meta2">' + esc([VL[venue(g)], ort, g.surface, g.km != null ? g.km + ' km' : ''].filter(Boolean).join(' · ')) + (g.star ? ' · ★ Wichtiges Spiel' : '') + '</div>' + (g.wx || g.temp != null ? '<div class="meta2">' + esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(' · ')) + '</div>' : '') + '</section>';
     var acts = [['share', 'Teilen', 'share'], ['shareimg', 'Als Bild', 'img']];
     if (isCard(g)) acts.push(['card', 'Sammel&shy;karte', 'cards']);
@@ -3173,7 +3175,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (!gs.length) return h + '<div class="empty">Sobald Spiele mit Ergebnis eingetragen sind, siehst du hier die Bilanz gegen jeden Gegner.</div>' + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
     h += '<section><h2>Bilanz gegen jeden Gegner</h2><div class="ohead"><span>Gegner</span><span>S-U-N</span><span>Tore</span></div><div class="list">' + gs.map(function (o) {
       return '<details class="opp"><summary><span class="oname">' + esc(o.name) + '</span><span class="num oval">' + o.s.W + '-' + o.s.D + '-' + o.s.L + '</span><span class="num oval">' + o.s.GF + ':' + o.s.GA + '</span>' + (o.s.P ? '<span class="record obar" aria-hidden="true">' + ['W', 'D', 'L'].map(function (k) { var n = o.s[k], c = { W: 'win', D: 'draw', L: 'loss' }[k]; return n ? '<i style="width:' + (n / o.s.P * 100) + '%;background:var(--' + c + ')"></i>' : ''; }).join('') + '</span>' : '') + '</summary><div class="olist">' +
-        o.games.slice().sort(cmp).reverse().map(function (g) { return '<div class="orow num"><span>' + fmtD(g.date) + (g.club ? ' <span class="muted">· ' + esc(g.club) + '</span>' : '') + '</span><span>' + VL[venue(g)] + '</span><span class="score">' + g.og + ':' + g.tg + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>'; }).join('') + (function () { var ns = scoutsFor(o.name); return ns.length ? '<div style="padding:8px 0 4px">' + ns.map(function (x) { return scoutRow(x, false); }).join('') + '</div>' : ''; })() + '</div></details>';
+        o.games.slice().sort(cmp).reverse().map(function (g) { return '<div class="orow num"><span>' + fmtD(g.date) + (g.club ? ' <span class="muted">· ' + esc(g.club) + '</span>' : '') + '</span><span>' + VL[venue(g)] + '</span><span class="score">' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>'; }).join('') + (function () { var ns = scoutsFor(o.name); return ns.length ? '<div style="padding:8px 0 4px">' + ns.map(function (x) { return scoutRow(x, false); }).join('') + '</div>' : ''; })() + '</div></details>';
     }).join('') + '</div><p class="foot" style="text-align:left">S-U-N: Siege, Unentschieden, Niederlagen. Tippe auf einen Gegner für die einzelnen Spiele. Es zählen nur Spiele mit Ergebnis, gleiche Gegner werden zusammengefasst.</p></section>';
     return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
   }
@@ -3279,7 +3281,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var sub = [g.age, g.comp, g.stadium, g.place, g.surface, g.card, g.event, typeof g.grade === 'number' ? 'Note ' + gfmt(g.grade) : '', g.rank ? g.rank + '. Platz' + (g.teams ? ' von ' + g.teams + ' Teams' : '') + ' im Turnier' : g.teams ? g.teams + ' Teams im Turnier' : ''].filter(Boolean).join(' · ');
     var right;
     if (g.nogame) right = '<span class="pill">Kein Spiel</span>';
-    else if (played(g)) right = '<div class="score num"><span>' + g.og + ':' + g.tg + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + {W:'S',D:'U',L:'N'}[result(g)] + '</span></div>';
+    else if (played(g)) right = '<div class="score num"><span>' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + {W:'S',D:'U',L:'N'}[result(g)] + '</span></div>';
     else if (isT(g.comp) && g.date < today()) right = g.rank ? '<span class="score num"><span>' + g.rank + '.</span></span>' : '<span class="pill">Turnier</span>';
     else if (g.date < today()) right = '<span class="missing">Ergebnis fehlt</span>';
     else right = '<span class="time num">' + esc(g.time || '') + '</span>';
@@ -3313,7 +3315,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 14.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 15.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="row"><button class="btn sm" data-act="profile">Profil</button>' + (forcedRO ? '' : '<button class="btn sm" data-act="ro">' + (viewOnly ? 'Bearbeiten aktivieren' : 'Nur ansehen') + '</button>') + '<a class="btn sm" style="text-decoration:none" href="sitemap.html">Sitemap</a><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + (viewOnly ? '<button class="btn sm" data-act="repopen">Fehler melden</button>' : '') +
       (dl ? '<button class="btn sm" data-act="bk" data-k="json">Sicherung herunterladen</button><button class="btn sm" data-act="bk" data-k="games">Spiele (CSV)</button><button class="btn sm" data-act="bk" data-k="suc">Erfolge (CSV)</button><button class="btn sm" data-act="bk" data-k="squad">Kader (CSV)</button><button class="btn sm" data-act="bk" data-k="train">Trainings (CSV)</button>' : '') +
       '<button class="btn sm" data-act="rest">Sicherung einlesen</button><button class="btn sm" data-act="imp">Spiele aus Excel importieren</button></div><input type="file" id="restore" accept=".json,application/json" hidden><input type="file" id="imp-file" accept=".xlsx,.xls,.csv,.ods" hidden><p class="foot" id="bk-msg" role="status">Fotos sind nicht in der Sicherung.</p></div>' +
@@ -3783,7 +3785,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var h = header() + '<div class="form"><h2 class="big">Spiele aus Excel</h2><div class="note"><b>' + esc(impName) + '</b><span>Ordne zu, welche Spalte welche Angabe enthält. Datum und Gegner sind nötig, alles andere ist freiwillig. Was fehlt, ergänzt du danach im Spiel.</span></div>' +
       '<fieldset><legend>Spalten zuordnen</legend>' + IMP_FIELDS.map(function (f) { return '<label>' + f[1] + (f[2] ? ' (nötig)' : '') + '<select id="imap-' + f[0] + '">' + cols(impMap[f[0]] == null ? -1 : impMap[f[0]]) + '</select></label>'; }).join('') + '</fieldset>' +
       '<section><h2>Vorschau</h2><p><b class="num">' + res.ok.length + '</b> Spiele werden importiert' + (res.dupes ? ', ' + res.dupes + ' gibt es schon' : '') + (res.skipped ? ', ' + res.skipped + ' ohne Datum oder Gegner werden übersprungen' : '') + '.</p>';
-    if (res.ok.length) h += '<div class="tablewrap"><table><thead><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th></tr></thead><tbody>' + res.ok.slice(0, 5).map(function (g) { return '<tr><td>' + fmtD(g.date) + '</td><td>' + esc(g.opp) + '</td><td>' + (played(g) ? g.og + ':' + g.tg : '-') + '</td></tr>'; }).join('') + '</tbody></table></div>';
+    if (res.ok.length) h += '<div class="tablewrap"><table><thead><tr><th>Datum</th><th>Gegner</th><th>Ergebnis</th></tr></thead><tbody>' + res.ok.slice(0, 5).map(function (g) { return '<tr><td>' + fmtD(g.date) + '</td><td>' + esc(g.opp) + '</td><td>' + (played(g) ? scoreHA(g) : '-') + '</td></tr>'; }).join('') + '</tbody></table></div>';
     h += '<p class="foot" style="text-align:left">Spiele ohne Ergebnis erscheinen danach mit "Ergebnis fehlt". Ohne erkannte Angabe zu Heim oder Auswärts setzt die App "Heim".</p></section>' +
       '<div class="row"><button class="btn primary" data-act="imp-do"' + (res.ok.length ? '' : ' disabled') + '>' + res.ok.length + ' Spiele importieren</button><button class="btn" data-act="imp-cancel">Abbrechen</button></div></div>';
     return h;
