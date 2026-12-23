@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '51ceccfe53cc83e8') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e604ad435c3b9d1f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2491,7 +2491,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     if (mapZ === 'g') return renderGem();
     if (LAND[mapZ]) return renderLand(mapZ);
     var D = mapData(), h = header() + tabs(), B = MAPB[mapZ];
-    var km = D.list.reduce(function (a, g) { return a + (g.km > 0 ? g.km : 0); }, 0), lands = {};
+    var km = D.list.reduce(function (a, g) { return a + (g.km > 0 && g.pos !== 'Verletzung' ? g.km : 0); }, 0), lands = {};
     D.ps.forEach(function (o) { lands[pCountry(o.name)] = 1; });
     h += '<section class="hero"><div class="eyebrow">Karriere-Landkarte</div><div class="opp">' + D.ps.length + ' Orte</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + ' · ' + Object.keys(lands).length + (Object.keys(lands).length === 1 ? ' Land' : ' Länder') + '</div></section>';
     if (!D.ps.length) return h + '<div class="empty">In dieser Auswahl gibt es noch keine Spiele mit Ort.</div>' + footer();
@@ -3432,7 +3432,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
     var s = { km: 0, minT: 0, minF: 0, T: 0, P: 0, W: 0, D: 0, L: 0, GF: 0, GA: 0, goals: 0, conceded: 0, assists: 0, min: 0, blue: 0, yellow: 0, red: 0, gs: 0, gn: 0, qm: 0, qd: 0, cn: 0 };
     list.forEach(function (g) {
       if (g.nogame) return;
-      if (g.km > 0 && g.date <= today()) s.km += g.km;
+      if (g.km > 0 && g.pos !== 'Verletzung' && g.date <= today()) s.km += g.km;
       if (!notSub(g)) return;
       var pl = played(g);
       if (!pl && !(isT(g.comp) && g.date <= today())) return;
@@ -3486,7 +3486,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 22.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 23.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="row"><button class="btn sm" data-act="profile">Profil</button>' + (forcedRO ? '' : '<button class="btn sm" data-act="ro">' + (viewOnly ? 'Bearbeiten aktivieren' : 'Nur ansehen') + '</button>') + '<a class="btn sm" style="text-decoration:none" href="sitemap.html">Sitemap</a><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + (viewOnly ? '<button class="btn sm" data-act="repopen">Fehler melden</button>' : '') +
       (dl ? '<button class="btn sm" data-act="bk" data-k="json">Sicherung herunterladen</button><button class="btn sm" data-act="bk" data-k="games">Spiele (CSV)</button><button class="btn sm" data-act="bk" data-k="suc">Erfolge (CSV)</button><button class="btn sm" data-act="bk" data-k="squad">Kader (CSV)</button><button class="btn sm" data-act="bk" data-k="train">Trainings (CSV)</button>' : '') +
       '<button class="btn sm" data-act="rest">Sicherung einlesen</button><button class="btn sm" data-act="imp">Spiele aus Excel importieren</button></div><input type="file" id="restore" accept=".json,application/json" hidden><input type="file" id="imp-file" accept=".xlsx,.xls,.csv,.ods" hidden><p class="foot" id="bk-msg" role="status">Fotos sind nicht in der Sicherung.</p></div>' +
