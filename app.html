@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '4c351a07db751368') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '75f5757acc5dad1f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -577,6 +577,22 @@ body { padding-top: 0; padding-bottom: calc(160px + env(safe-area-inset-bottom, 
 section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; color: var(--fg) !important; font-size: 18px !important; letter-spacing: -.02em; }
 .game { border-radius: 20px; } .date { border-radius: 16px; } .game .badge { border-radius: 50%; }
 @media print { .tabs { display: none !important; } }
+/* Rückblick: ein Knopf, Menü von unten */
+.rkm-btn { position: fixed; right: max(16px, calc(50vw - 320px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 31; width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(163, 18, 31, .35); }
+.rkm-btn svg { width: 26px; height: 26px; }
+.rkm { position: fixed; inset: 0; z-index: 50; }
+.rkm-dim { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(20, 5, 8, .5); animation: rkmf .18s ease; }
+.rkm-sh { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 640px; max-height: 88vh; overflow-y: auto; background: var(--surface); border-radius: 28px 28px 0 0; padding: 4px 20px calc(18px + env(safe-area-inset-bottom, 0px)); animation: rkmu .24s cubic-bezier(.2, .8, .3, 1); }
+.rkm-x { display: grid; place-items: center; width: 100%; height: 30px; border: 0; background: none; padding: 0; } .rkm-x i { width: 44px; height: 5px; border-radius: 5px; background: var(--line); }
+.rkm-sh h3 { font-size: 13px; font-weight: 700; color: var(--muted); margin: 8px 0 2px; }
+.rkm-sh > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.rkm-it { display: flex; gap: 12px; align-items: center; min-height: 50px; padding: 0 6px 0 0; border: 0; background: none; text-align: left; color: var(--fg); border-radius: 12px; min-width: 0; }
+.rkm-it:active, .rkm-it:hover { background: var(--surface2); }
+.rkm-it .ic { color: var(--accent); flex: none; } .rkm-it svg { width: 23px; height: 23px; display: block; } .rkm-it b { font-size: 15.5px; font-weight: 700; } .rkm-it small { margin-left: auto; font-size: 10px; font-weight: 800; color: var(--accent); }
+#yb-msg:not(:empty) { position: fixed; z-index: 32; left: max(16px, calc(50vw - 320px)); right: calc(max(16px, 50vw - 320px) + 68px); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); margin: 0 !important; min-height: 56px; display: flex; align-items: center; padding: 8px 16px; border-radius: 18px; background: var(--fg); color: var(--bg); font-weight: 600; box-shadow: 0 10px 24px rgba(0, 0, 0, .25); }
+@keyframes rkmf { from { opacity: 0; } } @keyframes rkmu { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .rkm-dim, .rkm-sh { animation: none; } }
+@media print { .rkm, .rkm-btn { display: none !important; } }
 </style>
 
 <div class="wrap" id="app"><div class="sk" style="height:140px"></div><div class="sk" style="height:50px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:90px"></div><p class="foot">Lade Spiele ...</p></div>
@@ -1538,10 +1554,18 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   };
   function hubIc(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + HUBI[k] + '</svg>'; }
   function qMenu(vi, pi) {
-    var it = function (x, pdf) { return '<button type="button" class="qm-it" data-act="' + x[0] + '"><span class="ic">' + hubIc(x[0]) + '</span><b>' + x[1] + '</b>' + (pdf ? '<span class="pdf">PDF</span>' : '<span class="chev" aria-hidden="true">›</span>') + '</button>'; };
-    return '<nav class="qmenu" aria-label="Rückblick"><div class="qm-two"><button type="button" class="qm-btn" data-act="qm" data-m="v" aria-expanded="false" aria-controls="qm-v">Ansehen <span class="car" aria-hidden="true">▾</span></button>' + (pi.length ? '<button type="button" class="qm-btn red" data-act="qm" data-m="p" aria-expanded="false" aria-controls="qm-p">PDF <span class="car" aria-hidden="true">▾</span></button>' : '') + '</div>' +
-      '<div class="qm-sheet" id="qm-v" hidden>' + vi.map(function (x) { return it(x, 0); }).join('') + '</div>' + (pi.length ? '<div class="qm-sheet" id="qm-p" hidden>' + pi.map(function (x) { return it(x, 1); }).join('') + '</div>' : '') + '</nav>';
+    var li = function (x, p) { return '<button type="button" class="rkm-it" data-act="' + x[0] + '"><span class="ic">' + hubIc(x[0]) + '</span><b>' + x[1] + '</b>' + (p ? '<small>PDF</small>' : '') + '</button>'; };
+    return '<button type="button" class="rkm-btn keep" data-act="msopen" aria-label="Ansehen und PDF" aria-expanded="false" aria-controls="rkm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>' +
+      '<div class="rkm" id="rkm" hidden><button type="button" class="rkm-dim" data-act="msclose" aria-label="Schließen" tabindex="-1"></button><div class="rkm-sh" role="dialog" aria-modal="true" aria-label="Rückblick"><button type="button" class="rkm-x" data-act="msclose" aria-label="Schließen"><i></i></button><h3>Ansehen</h3><div>' + vi.map(function (x) { return li(x); }).join('') + '</div>' + (pi.length ? '<h3>Als PDF</h3><div>' + pi.map(function (x) { return li(x, 1); }).join('') + '</div>' : '') + '</div></div>';
   }
+  function msToggle(on) {
+    var m = document.getElementById('rkm'), b = document.querySelector('.rkm-btn'); if (!m || m.hidden === !on) return;
+    m.hidden = !on; if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); document.documentElement.style.overflow = on ? 'hidden' : '';
+    var t = on ? m.querySelector('.rkm-it') : b; if (t) t.focus({ preventScroll: true });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') msToggle(false); });
+  var ybT = 0;
+  function ybWatch() { var m = document.getElementById('yb-msg'); if (!m || !window.MutationObserver) return; new MutationObserver(function () { clearTimeout(ybT); if (m.textContent && !/(…|\.\.\.)$/.test(m.textContent)) ybT = setTimeout(function () { m.textContent = ''; }, 6000); }).observe(m, { childList: true, characterData: true, subtree: true }); }
   function qGrid(items, cls, lab) { return '<nav class="qgrid' + (cls ? ' ' + cls : '') + '" aria-label="' + (lab || 'Rückblick') + '">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[2] ? ' aria-label="' + x[1].replace('&shy;', '') + ' als PDF herunterladen"' : '') + '><span class="ic">' + hubIc(x[2] ? x[0] : x[0]) + '</span>' + (x[2] ? '<span class="pdf" aria-hidden="true">PDF</span>' : '') + '<b>' + x[1] + '</b></button>'; }).join('') + '</nav>'; }
   function hubTiles(items) { return '<div class="hub">' + items.map(function (x) { return '<button type="button" data-act="' + x[0] + '"' + (x[3] ? ' class="wide"' : '') + '><span class="ic">' + hubIc(x[0]) + '</span><b>' + x[1] + '</b><span class="s">' + x[2] + '</span></button>'; }).join('') + '</div>'; }
   function renderTrophies() {
@@ -4143,6 +4167,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   $app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.getAttribute('data-act');
+    if (a === 'msopen') { msToggle(true); return; }
+    if (a === 'msclose') { msToggle(false); return; }
+    if (b.classList.contains('rkm-it')) { msToggle(false); ybWatch(); }
     if (a === 'qm') { var qn = b.closest('.qmenu') || document, m = b.getAttribute('data-m'), sh = document.getElementById('qm-' + m), open = sh && sh.hidden; qn.querySelectorAll('.qm-sheet').forEach(function (o) { o.hidden = true; }); qn.querySelectorAll('[data-act="qm"]').forEach(function (bt) { bt.setAttribute('aria-expanded', 'false'); }); if (sh && open) { sh.hidden = false; b.setAttribute('aria-expanded', 'true'); } return; }
     if (a === 'kpick') { var kv = b.getAttribute('data-v'); if (kv === '__new') { kNew = true; kId = null; confirmDel = false; formErr = ''; view = 'kform'; render(); window.scrollTo(0, 0); var kc2 = document.getElementById('k-club'); if (kc2) kc2.focus(); } else { kTeam = kv; render(); } return; }
     if (a === 'kphpick') { var kpi = document.getElementById('k-photo'); if (kpi) kpi.click(); return; }
