@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6da79a745cf7e576') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e10c617b6a4e4822') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1933,12 +1933,11 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function seasonBlock() {
     if (curSeason === 'alle') return '';
     var si = (state.seasons || {})[curSeason] || {}, ed = !viewOnly && !family;
-    if (!ed && !si.photo && !si.number && !si.avatar) return '';
+    if (!ed && !si.photo && !si.avatar) return '';
     var h = '<section><h2>Saison ' + esc(curSeason) + '</h2>';
     if (si.avatar || ed) h += '<div class="row" style="align-items:center;gap:14px;margin-bottom:12px">' + (si.avatar ? '<img src="/_blob/' + esc(si.avatar) + '" alt="Profilbild Saison ' + esc(curSeason) + '" style="width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow)">' : '') +
       (ed && assets ? '<label style="flex:1 1 180px">' + (si.avatar ? 'Profilbild dieser Saison ändern' : 'Profilbild für diese Saison') + '<input type="file" id="ts-avatar" accept="image/*"></label>' + (si.avatar ? '<button class="btn sm" data-act="tsavdel">Entfernen</button>' : '') : '') + '</div>';
     if (si.photo) h += '<img class="teamph" src="/_blob/' + esc(si.photo) + '" alt="Mannschaftsfoto Saison ' + esc(curSeason) + '">';
-    if (si.number && !ed) h += '<p class="mem"><b>Trikotnummer ' + esc(si.number) + '</b></p>';
     if (ed) h += '<div class="row" style="margin-top:10px;align-items:flex-end">' + (assets ? '<label class="wide" style="flex:1 1 100%">' + (si.photo ? 'Mannschaftsfoto ändern' : 'Mannschaftsfoto hinzufügen') + '<input type="file" id="ts-photo" accept="image/*"></label>' : '<p class="foot" style="text-align:left">Fotos hochladen ist hier gerade nicht möglich.</p>') + (si.photo ? '<button class="btn sm" data-act="tsdel">Foto entfernen</button>' : '') + '</div>' +
       '<div class="row" style="margin-top:10px;align-items:flex-end"><label style="max-width:160px">Trikotnummer<input type="text" inputmode="numeric" id="ts-num" value="' + esc(si.number || '') + '" placeholder="' + esc(state.number || '13') + '"></label><button class="btn sm" data-act="tsnum">Speichern</button></div><p class="foot" id="ts-msg" role="status" style="text-align:left"></p>';
     return h + '</section>';
@@ -3823,7 +3822,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 27.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 28.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="ftl"><button data-act="profile">Profil</button>' + (forcedRO ? '' : '<button data-act="ro">Nur ansehen</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a>' + themeSel + '</div><div class="ftl">' +
