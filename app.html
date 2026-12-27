@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'aa55a7df3a1ad386') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'cad4cbce8216a2f4') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1069,7 +1069,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     MSDEF.forEach(function (m) { c[m[0]] = 0; });
     state.games.slice().sort(cmp).forEach(function (g) {
       if (g.nogame || !notSub(g) || g.date > t) return;
-      var pl = played(g), inc = { sp: pl ? 1 : 0, w: pl && result(g) === 'W' ? 1 : 0, zn: pl && g.pos === 'Tor' && g.tg === 0 ? 1 : 0, go: g.goals || 0, pe: g.pens || 0, tu: isT(g.comp) ? 1 : 0, mi: g.min || 0 };
+      var pl = played(g), inc = { sp: pl ? 1 : 0, w: pl && result(g) === 'W' ? 1 : 0, zn: cleanSheet(g) ? 1 : 0, go: g.goals || 0, pe: g.pens || 0, tu: isT(g.comp) ? 1 : 0, mi: g.min || 0 };
       MSDEF.forEach(function (m) {
         var a = c[m[0]], b = a + (inc[m[0]] || 0); c[m[0]] = b;
         m[1].forEach(function (th) { if (th > a && th <= b) out.push({ key: m[0], n: th, label: m[2](th), g: g }); });
@@ -1113,7 +1113,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (!s.P && !s.T) { out.push({ k: 'Noch leer', big: 'Noch keine Spiele', sub: 'Sobald Spiele eingetragen sind, entsteht hier die Story.' }); return out; }
     out.push({ k: 'Auf dem Platz', big: s.P + (s.P === 1 ? ' Spiel' : ' Spiele'), sub: [fmtN(s.min) + ' Minuten', s.T ? s.T + (s.T === 1 ? ' Turnier' : ' Turniere') : ''].filter(Boolean).join(' · ') });
     if (s.P) out.push({ k: 'Die Bilanz', big: s.W + ' – ' + s.D + ' – ' + s.L, sub: 'Siege · Unentschieden · Niederlagen' });
-    var pensN = list.reduce(function (t, g) { return t + (g.pens || 0); }, 0); var tor = list.filter(function (g) { return played(g) && g.pos === 'Tor'; }), zn = tor.filter(function (g) { return g.tg === 0; }).length;
+    var pensN = list.reduce(function (t, g) { return t + (g.pens || 0); }, 0); var tor = list.filter(function (g) { return played(g) && inGoal(g); }), zn = tor.filter(cleanSheet).length;
     if (tor.length) out.push({ k: 'Im Tor', big: zn + '× zu null', sub: [tor.length + ' Spiele im Tor', s.minT ? fmtN(s.minT) + ' Minuten' : '', pensN ? pensN + (pensN === 1 ? ' Elfer gehalten' : ' Elfer gehalten') : ''].filter(Boolean).join(' · ') });
     else if (pensN) out.push({ k: 'Elfmeter', big: pensN + ' gehalten', sub: 'Elfer pariert' });
     if (s.goals) out.push({ k: 'Torjägerin', big: s.goals + (s.goals === 1 ? ' Tor' : ' Tore'), sub: s.assists ? s.assists + ' Vorlagen' : 'selbst getroffen' });
@@ -1253,7 +1253,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   async function writeLead() {
     var list = state.games.filter(inSeason).filter(function (g) { return g.date <= today(); }).sort(cmp), pl = list.filter(notSub), s = stats(pl);
-    var zn = pl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+    var zn = pl.filter(function (g) { return cleanSheet(g); }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
     var jb = milestones().list.filter(function (m) { return inSeason(m.g); }).map(function (m) { return m.label + ' (' + fdate(m.g) + ')'; });
     var pod = list.filter(function (g) { return g.rank > 0 && g.rank <= 3; }).map(function (g) { return g.rank + '. Platz ' + g.opp; });
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; }).map(function (x) { return x.comp === 'Cup' ? 'Cup ' + (x.name || '') + ': ' + (x.result || '-') : (x.place ? x.place + '. Platz ' + (x.name || x.comp) : ''); }).filter(Boolean);
@@ -1307,7 +1307,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       var P = MiniPdf(), RED = '#A3121F', INK = '#1E1213', MUT = '#6F6566', RULE = '#D8CFCF', pn = 1, y = 0;
       var name = state.child || 'Lara', sn = curSeason === 'alle' ? 'Gesamtausgabe' : 'Saison ' + curSeason, si = curSeason === 'alle' ? {} : ((state.seasons || {})[curSeason] || {});
       var lead = (state.papers || {})[curSeason], list = state.games.filter(inSeason).filter(function (g) { return g.date <= today(); }).sort(cmp), pl = list.filter(notSub), s = stats(pl);
-      var zn = pl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+      var zn = pl.filter(function (g) { return cleanSheet(g); }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
       var team = si.photo ? await ybImgX(si.photo, 1400).catch(function () { return null; }) : null;
       var foot = function () { P.rect(15, 283, 180, 0.3, RULE); P.text(name + 's Fußball-Zeitung · ' + sn + ' · Seite ' + pn, 105, 289, 7.5, { align: 'center', color: MUT }); pn++; };
       var strip = function () { P.rect(15, 12, 180, 0.8, INK); P.text((name + 's Fußball-Zeitung').toUpperCase(), 15, 9, 8, { bold: true, color: RED }); P.text(sn, 195, 9, 8, { align: 'right', color: MUT }); };
@@ -1562,15 +1562,15 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     } else h += '<p class="foot" style="text-align:left">Noch kein Spiel gespielt.</p>';
     h += '</section>';
     var sn = curSeason === 'alle' ? season() : curSeason, sl = all.filter(function (g) { return (g.season || seasonOf(g.date)) === sn && notSub(g); }), ss = stats(sl);
-    var zn = sl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length;
+    var zn = sl.filter(function (g) { return cleanSheet(g); }).length;
     var pl = all.filter(function (g) { return played(g) && notSub(g); });
     var f5 = pl.slice(-5);
     var ser = [], i, n;
     for (n = 0, i = pl.length - 1; i >= 0 && result(pl[i]) === 'W'; i--) n++;
     if (n >= 2) ser.push(n + ' Siege in Folge');
     else { for (n = 0, i = pl.length - 1; i >= 0 && result(pl[i]) !== 'L'; i--) n++; if (n >= 3) ser.push(n + ' Spiele ungeschlagen'); }
-    var tor = pl.filter(function (g) { return g.pos === 'Tor'; });
-    for (n = 0, i = tor.length - 1; i >= 0 && tor[i].tg === 0; i--) n++;
+    var tor = pl.filter(inGoal);
+    for (n = 0, i = tor.length - 1; i >= 0 && cleanSheet(tor[i]); i--) n++;
     if (n >= 2) ser.push(n + ' Spiele ohne Gegentor in Folge');
     if (ss.P || ss.T || f5.length) {
       h += '<section><h2>Saison ' + esc(sn) + ' bisher</h2>';
@@ -1789,7 +1789,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var club = lastClub() || state.team || '';
     if (club) { x.font = '600 40px ' + F; x.fillStyle = 'rgba(255,255,255,.88)'; x.fillText(wrapLines(x, club, 960, 1)[0], cx, 1140); }
     var all = state.games.filter(notSub), st = stats(all);
-    var zn = all.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = all.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+    var zn = all.filter(function (g) { return cleanSheet(g); }).length, pens = all.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
     var chips = [[st.P + st.T, 'Spiele'], [zn, 'Zu null'], [pens, 'Elfer gehalten']];
     var cw = 290, gap = 25, x0 = (W - (3 * cw + 2 * gap)) / 2;
     chips.forEach(function (ch, i) {
@@ -2046,7 +2046,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
         }
       });
       // Schlussseite
-      page(); var s = stats(list), zn = list.filter(function (g) { return played(g) && (g.pos === 'Tor' || g.pos2 === 'Tor') && (typeof g.conceded === 'number' ? g.conceded : g.tg) === 0; }).length;
+      page(); var s = stats(list), zn = list.filter(function (g) { return cleanSheet(g); }).length;
       P.text(sn, 105, 40, 12, { bold: true, align: 'center', color: RED }); P.text('in Zahlen', 105, 52, 24, { bold: true, align: 'center', color: INK });
       var tl = [['Spiele', s.P], ['Siege', s.W], ['Turniere', s.T], ['Spiele zu Null', zn], ['Spielminuten', fmtN(s.min)], ['Kilometer', fmtN(s.km)], ['Fotos', pg.reduce(function (a, g) { return a + g.photos.length; }, 0)], ['Gegentore', s.GA]];
       tl.forEach(function (t, j) { var cx = 22 + (j % 4) * 42, cy = 70 + Math.floor(j / 4) * 32; P.rect(cx, cy, 38, 26, '#FFFFFF', LINE); P.text(String(t[1]), cx + 19, cy + 13, 16, { bold: true, align: 'center', color: RED }); P.text(t[0], cx + 19, cy + 21, 8, { align: 'center', color: MUT }); });
@@ -2139,7 +2139,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       P.text('Lara Fußball Laufbahn', 105, 288, 9, { align: 'center', color: '#F6D5D2' });
       newPage();
       head('Die Saison in Zahlen');
-      var zn = pl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+      var zn = pl.filter(function (g) { return cleanSheet(g); }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
       var tiles = [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Torverhältnis', s.GF + ':' + s.GA], ['Gegentore', s.conceded], ['Zu null', zn], ['Elfer gehalten', pens], ['Turniere', s.T], ['Spielminuten', s.min], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Gefahrene km', fmtN(s.km)]];
       tiles.forEach(function (t, j) { var cx = 15 + (j % 5) * 36.4, cy = y + Math.floor(j / 5) * 23; P.rect(cx, cy, 34, 20, '#FFFFFF', LINE); P.text(String(t[1]), cx + 17, cy + 10, 16, { bold: true, align: 'center' }); P.text(t[0], cx + 17, cy + 16, 7.5, { align: 'center', color: MUT }); });
       y += Math.ceil(tiles.length / 5) * 23 + 4;
@@ -2227,7 +2227,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     for (i = 0; i < ph.length; i++) { say('Bereite Foto ' + (i + 1) + ' von ' + ph.length + ' vor ...'); img[ph[i].id] = await ybImg(ph[i].id, 900); }
     say('Erstelle Jahrbuch ...');
     var e = esc, name = state.child || 'Lara', num = si.number || state.number || '13', role = state.role || 'Torfrau', club = lastClub() || state.team || '';
-    var zn = pl.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
+    var zn = pl.filter(function (g) { return cleanSheet(g); }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
     var h = '<section class="cover">' + (img[state.photo] ? '<img class="av" src="' + img[state.photo] + '" alt="">' : '') + '<div class="eb">Jahrbuch · ' + e(sn) + '</div><h1>' + e(name) + '</h1><p class="sub">' + e([role, '#' + num, club].filter(Boolean).join(' · ')) + '</p>' + (img[si.photo] ? '<img class="team" src="' + img[si.photo] + '" alt="Mannschaftsfoto">' : '') + '</section>';
     h += '<section><h2>Die Saison in Zahlen</h2><div class="grid">' + [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Torverhältnis', s.GF + ':' + s.GA], ['Gegentore', s.conceded], ['Zu null', zn], ['Elfer gehalten', pens], ['Turniere', s.T], ['Spielminuten', s.min], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Gefahrene km', fmtN(s.km)]].map(function (x) { return '<div><b>' + x[1] + '</b><span>' + x[0] + '</span></div>'; }).join('') + '</div></section>';
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -2650,6 +2650,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   // Sammelkarten
   function gConc(g) { return typeof g.conceded === 'number' ? g.conceded : g.tg; }
+  function cleanSheet(g) { return !!g && !g.nogame && played(g) && notSub(g) && inGoal(g) && gConc(g) === 0; }
   function inGoal(g) { return g.pos === 'Tor' || g.pos2 === 'Tor'; }
   function cardRating(g) {
     var r = 64, res = result(g); r += res === 'W' ? 9 : res === 'D' ? 4 : 0;
@@ -3367,8 +3368,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '</div></form>';
   }
   function miniCharts(list) {
-    var pl = list.filter(function (g) { return played(g) && notSub(g); }), tor = pl.filter(function (g) { return g.pos === 'Tor'; }), base = tor.length ? tor : pl;
-    var zn = base.filter(function (g) { return g.tg === 0; }).length, pct = base.length ? Math.round(zn / base.length * 100) : 0;
+    var pl = list.filter(function (g) { return played(g) && notSub(g); }), tor = pl.filter(inGoal), base = tor.length ? tor : pl;
+    var zn = base.filter(function (g) { return tor.length ? cleanSheet(g) : g.tg === 0; }).length, pct = base.length ? Math.round(zn / base.length * 100) : 0;
     var R = 38, C = 2 * Math.PI * R;
     var ring = '<svg width="110" height="110" viewBox="0 0 110 110" role="img" aria-label="Zu-Null-Quote ' + pct + ' Prozent"><circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--line)" stroke-width="12"/>' +
       '<circle cx="55" cy="55" r="' + R + '" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="' + (C * pct / 100).toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 55 55)"/>' +
@@ -3715,7 +3716,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var ranks = list.filter(function (g) { return g.rank > 0; }).map(function (g) { return g.rank; });
     var awards = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; }), injuries = list.filter(function (g) { return g.event === 'Verletzung'; });
     h += '<section><h2>Zahlen</h2><div class="stats num">' +
-      [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Turniere', s.T], ['Spiele bei Turnieren', list.filter(function (g) { return isT(g.comp); }).reduce(function (a, g) { return a + (g.gp || 0); }, 0)], ['Spielminuten', s.min], ['Spielminuten pro Spiel', (function () { var mg = list.filter(function (g) { return typeof g.min === 'number'; }); return mg.length ? String(Math.round(mg.reduce(function (a, g) { return a + g.min; }, 0) / mg.length * 10) / 10).replace('.', ',') : '-'; })()], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Tore', s.goals], ['Vorlagen', s.assists], ['Spiele ohne Gegentor', list.filter(function (g) { return played(g) && g.pos === 'Tor' && g.tg === 0; }).length], ['Elfer gehalten', list.reduce(function (a, g) { return a + (g.pens || 0); }, 0)], ['Elfer vergeben', list.reduce(function (a, g) { return a + (g.pgiven || 0); }, 0)], ['Gegentore', s.conceded], ['Ø Gegentore', (function () { var cg = list.filter(function (g) { return typeof g.conceded === 'number'; }); return cg.length ? String(Math.round(cg.reduce(function (a, g) { return a + g.conceded; }, 0) / cg.length * 100) / 100).replace('.', ',') : '-'; })()], ['Torverhältnis', s.GF + ':' + s.GA], ['Blaue Karten', s.blue, 'blue'], ['Gelbe Karten', s.yellow, 'yellow'], ['Rote Karten', s.red, 'red'],
+      [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Turniere', s.T], ['Spiele bei Turnieren', list.filter(function (g) { return isT(g.comp); }).reduce(function (a, g) { return a + (g.gp || 0); }, 0)], ['Spielminuten', s.min], ['Spielminuten pro Spiel', (function () { var mg = list.filter(function (g) { return typeof g.min === 'number'; }); return mg.length ? String(Math.round(mg.reduce(function (a, g) { return a + g.min; }, 0) / mg.length * 10) / 10).replace('.', ',') : '-'; })()], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Tore', s.goals], ['Vorlagen', s.assists], ['Spiele ohne Gegentor', list.filter(function (g) { return cleanSheet(g); }).length], ['Elfer gehalten', list.reduce(function (a, g) { return a + (g.pens || 0); }, 0)], ['Elfer vergeben', list.reduce(function (a, g) { return a + (g.pgiven || 0); }, 0)], ['Gegentore', s.conceded], ['Ø Gegentore', (function () { var cg = list.filter(function (g) { return typeof g.conceded === 'number'; }); return cg.length ? String(Math.round(cg.reduce(function (a, g) { return a + g.conceded; }, 0) / cg.length * 100) / 100).replace('.', ',') : '-'; })()], ['Torverhältnis', s.GF + ':' + s.GA], ['Blaue Karten', s.blue, 'blue'], ['Gelbe Karten', s.yellow, 'yellow'], ['Rote Karten', s.red, 'red'],
        ['Einsatzquote', s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-'], ['Ø Note', s.gn ? gfmt((s.gs / s.gn).toFixed(2).replace(/0$/, '')) : '-'], ['Gefahrene Kilometer', fmtN(s.km)]].map(function (x) { return '<div class="stat"><div class="v">' + x[1] + '</div><div class="l">' + (x[2] ? '<i class="card ' + x[2] + '"></i>' : '') + x[0] + '</div></div>'; }).join('') + '</div></section>';
     h += gzSection(list);
     h += recordsSection(list);
