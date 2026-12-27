@@ -549,6 +549,54 @@ details.opp summary::-webkit-details-marker { display: none; }
 .seasonsel { width: auto; padding: 3px 8px; font-size: 12px; font-weight: 700; border-radius: 999px; background: var(--surface2); }
 .ro .fab, .ro [data-act="newk"], .ro .bk > .eyebrow, .ro .bk [data-act="bk"], .ro #bk-msg, .ro [data-act="newsuc"], .ro [data-act="newev"], .ro [data-act="ics"], .ro [data-act="imp"], .ro [data-act="rest"], .ro [data-act="copyt"], .ro [data-act="profile"], .ro [data-act="new"], .ro [data-act="newt"], .ro .btn.primary, .ro .btn.danger, .ro .thumb .x { display: none; }
 input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg); }
+
+/* Reversible start-page design, scoped to the new home components. */
+.hd-modern{display:block;position:relative;overflow:hidden;padding:0;border:0;border-radius:26px;background:#78101d;color:white;box-shadow:0 12px 30px #4e0a1229;isolation:isolate}
+.hd-player{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(112px,.85fr);min-height:224px;padding:24px 20px 20px;align-items:center;gap:12px;background:linear-gradient(123deg,#520a16 2%,#9d1126 55%,#ce3440 100%)}
+.hd-player:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(130deg,transparent 0,transparent 35px,#fff 36px,transparent 37px,transparent 78px);opacity:.055}
+.hd-profile-text{position:relative;z-index:1;min-width:0}
+.hd-kicker{font-size:10px;letter-spacing:.15em;font-weight:800;text-transform:uppercase;opacity:.8;margin-bottom:12px}
+.hd-name{color:#fff;font-size:clamp(28px,6.8vw,48px);letter-spacing:-.055em;font-weight:850;line-height:1.04;margin:0 0 10px;overflow-wrap:anywhere}
+.hd-club{font-size:14px;line-height:1.4;font-weight:650;opacity:.94;overflow-wrap:anywhere}
+.hd-role{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:12px;font-size:12px;font-weight:700}
+.hd-role span{border:1px solid #ffffff50;padding:4px 9px;border-radius:20px}
+.hd-photo{position:relative;min-width:0;align-self:stretch;display:grid;place-items:center;overflow:hidden;border:1px solid #ffffff50;border-radius:18px;background:linear-gradient(145deg,#68101d,#ad2431);box-shadow:0 8px 18px #3a071e35;z-index:1}
+.hd-photo img{width:100%;height:100%;max-height:242px;min-height:180px;object-fit:cover;object-position:center 36%;display:block}
+.hd-photo-fallback{font-weight:850;font-size:58px;color:#ffffff99}
+.hd-season{position:relative;display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:16px;padding-top:12px;border-top:1px solid #ffffff35;font-size:11px;font-weight:750;color:#fff;flex-wrap:wrap}
+.hd-season .seasonsel{font-size:12px;font-weight:800;background:#fff2;color:#fff;border:1px solid #ffffff35;max-width:100%}
+.hd-season .seasonsel option{color:#241517;background:#fff}
+.hd-career{background:var(--surface);color:var(--fg);padding:16px 16px 17px}
+.hd-career-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:11px;font-weight:750;margin:0 2px 12px}
+.hd-career-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.hd-career-item{padding:0 10px;text-align:center;min-width:0;border-right:1px solid var(--line)}
+.hd-career-item:last-child{border-right:0}
+.hd-career-num{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:850;letter-spacing:-.045em;font-size:clamp(23px,5.8vw,33px);line-height:1.1;white-space:nowrap}
+.hd-career-label{font-size:11px;line-height:1.25;color:var(--muted);margin-top:5px}
+.hd-switch{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px;min-height:34px}
+.hd-switch>span{font-size:12px;font-weight:700;color:var(--muted)}
+.hd-switch-options{display:flex;gap:2px;align-items:center;background:var(--surface2);padding:3px;border:1px solid var(--line);border-radius:12px}
+.hd-switch-options button{background:transparent;color:var(--muted);border:0;border-radius:9px;padding:7px 12px;font-size:12px;font-weight:750}
+.hd-switch-options button[aria-pressed=true]{color:var(--fg);background:var(--surface);box-shadow:0 1px 5px #00000014}
+.hd-matches{display:grid;gap:12px}
+.hd-matches section{margin:0;min-width:0}
+.hd-matches .hero{background:var(--surface);color:var(--fg);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:18px;padding:18px;gap:9px}
+.hd-matches .hero:after{display:none}
+.hd-matches .hero .eyebrow{display:block;color:var(--accent);font-weight:800}
+.hd-matches .hero .opp{font-size:clamp(23px,5vw,29px);padding-right:0;line-height:1.15;letter-spacing:-.035em;color:var(--fg)}
+.hd-matches .hero .when,.hd-matches .hero .meta{font-size:13px;color:var(--muted);opacity:1}
+.hd-matches .hero .oppbil{font-size:12px;color:var(--muted)}
+.hd-matches .hero .link,.hd-matches .hero .maplink{color:var(--accent)}
+.hd-matches .hero .chip{color:var(--accent);background:var(--tint)}
+.hd-match-last{padding:16px 15px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.hd-match-last h2{color:var(--muted);margin:0 0 11px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.hd-match-last .stats{grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:7px}
+.hd-match-last .stat{padding:9px 5px;min-width:0;box-shadow:none;background:var(--surface2)}
+.hd-match-last .stat .v{font-size:19px}
+.hd-match-last .stat .l{font-size:11px}
+@media(min-width:570px){.hd-matches{grid-template-columns:1fr 1fr}.hd-player{grid-template-columns:minmax(0,1.4fr) minmax(160px,.65fr);padding:26px}.hd-photo img{max-height:260px}}
+@media(max-width:365px){.hd-player{padding:18px 14px;grid-template-columns:minmax(0,1.3fr) minmax(94px,.8fr);gap:10px}.hd-name{font-size:28px}.hd-photo img{min-height:155px}.hd-career{padding:14px 8px}.hd-career-item{padding:0 4px}.hd-switch-options button{padding:7px 9px}}
+
 </style>
 
 <div class="wrap" id="app"><div class="sk" style="height:140px"></div><div class="sk" style="height:50px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:90px"></div><p class="foot">Lade Spiele ...</p></div>
@@ -1418,25 +1466,62 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       var ta2 = document.getElementById('rep-text'); if (ta2) ta2.value = txt;
     }
   }
+  // Changing this preference never changes the archive or its GitHub sync baseline.
+  var homeDesign = 'modern';
+  try { if (localStorage.getItem('lara-home-design-v1') === 'classic') homeDesign = 'classic'; } catch (e) {}
+  function homeSwitch() {
+    return '<div class="hd-switch"><span>Startseite</span><div class="hd-switch-options" role="group" aria-label="Startseiten-Design">' +
+      '<button type="button" data-act="home-design" data-v="modern" aria-pressed="' + (homeDesign === 'modern') + '">Modern</button>' +
+      '<button type="button" data-act="home-design" data-v="classic" aria-pressed="' + (homeDesign === 'classic') + '">Klassisch</button></div></div>';
+  }
+  function homeModernHeader(all, t) {
+    var selected = (state.seasons || {})[curSeason] || {}, profile = selected.avatar || state.photo || '';
+    var name = state.child || 'Lara', club = (curSeason !== 'alle' && all.filter(inSeason).filter(function(g){return g.club;}).slice(-1)[0] || {}).club || lastClub() || state.team || '';
+    var role = state.role || '', number = selected.number || state.number || '';
+    var past = all.filter(function(g){return g.date <= t && !g.nogame && notSub(g);}), playedGames = past.filter(played), performance = stats(past);
+    var first = playedGames[0], clean = playedGames.filter(function(g){return g.pos === 'Tor' && g.tg === 0;}).length;
+    var img = /^[0-9a-f]{32}$/.test(profile) ? '<img src="' + esc(typeof mediaUrl === 'function' ? mediaUrl(profile) : '/_blob/' + profile) + '" alt="Profilbild von ' + esc(name) + '">' : '<span class="hd-photo-fallback" aria-hidden="true">' + esc(name.charAt(0)) + '</span>';
+    return '<header class="hd-modern"><div class="hd-player"><div class="hd-profile-text"><div class="hd-kicker">Fußball-Laufbahn</div><h1 class="hd-name">' + esc(name) + '</h1>' +
+      (club ? '<div class="hd-club">'+esc(club)+'</div>' : '') + '<div class="hd-role">' + (number ? '<span>Nr. '+esc(number)+'</span>' : '') + (role ? '<span>'+esc(role)+'</span>' : '') + '</div>' +
+      '<div class="hd-season"><span>Saison</span>'+seasonSel()+'</div></div><div class="hd-photo">'+img+'</div></div>' +
+      '<div class="hd-career"><div class="hd-career-title"><span>Gesamte Laufbahn</span>'+(first ? '<span>seit '+esc(first.date.slice(0,4))+'</span>' : '')+'</div><div class="hd-career-grid">' +
+      [['Spiele mit Ergebnis',performance.P],['Spielminuten',performance.min],['Zu null',clean]].map(function(k){return '<div class="hd-career-item"><div class="hd-career-num">'+fmtN(k[1])+'</div><div class="hd-career-label">'+k[0]+'</div></div>';}).join('') +
+      '</div></div></header>';
+  }
+
   function renderStart() {
     var t = today(), all = state.games.slice().sort(cmp);
     var next = all.filter(function (g) { return isOpen(g) && g.date >= t; })[0];
     var done = all.filter(function (g) { return g.date <= t && (played(g) || isT(g.comp)); }), last = done[done.length - 1];
-    var h = header() + tabs();
+    var modern = homeDesign === 'modern';
+    var h = (modern ? homeModernHeader(all,t) : header()) + tabs() + homeSwitch();
     if (!all.length) return h + '<div class="empty">Noch keine Spiele eingetragen.</div><div class="row"><button class="btn primary" data-act="new">Erstes Spiel eintragen</button></div>' + footer();
+    function lastGameHome() {
+    var h = '<section' + (modern ? ' class="hd-match-last"' : '') + '><h2>Letztes Spiel</h2>';
+    if (last) {
+      var tiles = [['Tore', last.goals], ['Vorlagen', last.assists], ['Elfer gehalten', last.pens], ['Note', typeof last.grade === 'number' ? gfmt(last.grade) : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
+      h += '<div class="list">' + gameRow(last, false) + '</div>' +
+        (last.moment ? '<p class="mem"><b>★ ' + esc(last.moment) + '</b></p>' : '') +
+        (tiles.length ? '<div class="stats num" style="margin-top:10px">' + tiles.map(function (x) { return '<div class="stat"><div class="v">' + esc(String(x[1])) + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div>' : '');
+    } else h += '<p class="foot" style="text-align:left">Noch kein Spiel gespielt.</p>';
+    h += '</section>';
+    return h;
+    }
+    var notices = "";
     var miss = all.filter(function (g) { return g.date < t && isOpen(g) && !isT(g.comp); });
-    if (miss.length) h += '<div class="note"><b>' + miss.length + (miss.length === 1 ? ' Spiel ohne Ergebnis' : ' Spiele ohne Ergebnis') + '</b><span>Trag die Ergebnisse nach, damit die Statistik stimmt.</span><button class="link" data-act="tab" data-v="games">Zu den Spielen</button></div>';
-    (state.events || []).filter(function (x) { return evOut(x) && x.date <= t && x.until && x.until >= t; }).forEach(function (x) { h += '<div class="note"><b>' + esc(x.type + (x.title ? ': ' + x.title : '')) + '</b><span>Seit ' + esc(fmtD(x.date)) + ', voraussichtlich wieder fit am ' + esc(fmtD(x.until)) + '.</span><button class="link" data-act="tab" data-v="trophies">Ansehen</button></div>'; });
-    var wxp = wxPending(); if (wxp.length) h += '<div class="note"><b>Wetter für ' + wxp.length + (wxp.length === 1 ? ' Spiel' : ' Spiele') + ' gefunden</b><span>Wetter und Temperatur zur Anstoßzeit, nachträglich ermittelt (Daten: Open-Meteo). Nur leere Felder werden gefüllt.</span><button class="link" data-act="wxapply">Übernehmen</button></div>';
+    if (miss.length) notices += '<div class="note"><b>' + miss.length + (miss.length === 1 ? ' Spiel ohne Ergebnis' : ' Spiele ohne Ergebnis') + '</b><span>Trag die Ergebnisse nach, damit die Statistik stimmt.</span><button class="link" data-act="tab" data-v="games">Zu den Spielen</button></div>';
+    (state.events || []).filter(function (x) { return evOut(x) && x.date <= t && x.until && x.until >= t; }).forEach(function (x) { notices += '<div class="note"><b>' + esc(x.type + (x.title ? ': ' + x.title : '')) + '</b><span>Seit ' + esc(fmtD(x.date)) + ', voraussichtlich wieder fit am ' + esc(fmtD(x.until)) + '.</span><button class="link" data-act="tab" data-v="trophies">Ansehen</button></div>'; });
+    var wxp = wxPending(); if (wxp.length) notices += '<div class="note"><b>Wetter für ' + wxp.length + (wxp.length === 1 ? ' Spiel' : ' Spiele') + ' gefunden</b><span>Wetter und Temperatur zur Anstoßzeit, nachträglich ermittelt (Daten: Open-Meteo). Nur leere Felder werden gefüllt.</span><button class="link" data-act="wxapply">Übernehmen</button></div>';
     var gp = gapGames();
-    if (gp.length && !viewOnly) h += '<div class="note"><b>' + gp.length + (gp.length === 1 ? ' Spiel mit fehlenden Angaben' : ' Spiele mit fehlenden Angaben') + '</b><span>Belag, Position oder Verein fehlen. Dadurch fehlen diese Spiele in manchen Auswertungen.</span><button class="link" data-act="tab" data-v="gaps">Liste ansehen</button></div>';
+    if (gp.length && !viewOnly) notices += '<div class="note"><b>' + gp.length + (gp.length === 1 ? ' Spiel mit fehlenden Angaben' : ' Spiele mit fehlenden Angaben') + '</b><span>Belag, Position oder Verein fehlen. Dadurch fehlen diese Spiele in manchen Auswertungen.</span><button class="link" data-act="tab" data-v="gaps">Liste ansehen</button></div>';
     var bil = '';
     if (next) {
       var k = String(next.opp || '').trim().toLowerCase(), vs = all.filter(function (g) { return played(g) && String(g.opp || '').trim().toLowerCase() === k; }), bs = stats(vs);
       var lv = vs.slice().sort(cmp).reverse()[0];
       bil = '<div class="oppbil num">' + (bs.P ? 'Bisher gegen ' + esc(next.opp) + ': ' + bs.W + '-' + bs.D + '-' + bs.L + ' (S-U-N) · ' + bs.GF + ':' + bs.GA + ' Tore' + (lv ? ' · zuletzt ' + scoreHA(lv) : '') : 'Erstes Spiel gegen diesen Gegner') + ' · <button class="link" data-act="edit" data-id="' + esc(next.id) + '">Vorschau</button></div>';
     }
-    h += heroNext(next, bil);
+    if (modern) h += '<div class="hd-matches">' + heroNext(next,bil) + lastGameHome() + '</div>' + notices;
+    else h += notices + heroNext(next, bil);
     h += pkCall();
     if (next) { var rkp = rkPreview(next); if (rkp.length) h += '<section><h2>Rekord-Alarm</h2>' + rkList(rkp, false) + '</section>'; }
     if (last && last.date >= addDays(t, -7)) { var rkh = rkHits(last); if (rkh.length) { h += '<section><h2>🎉 Geschafft im letzten Spiel</h2>' + rkList(rkh, true) + '<div class="row" style="margin-top:8px"><button class="btn sm keep" data-act="edit" data-id="' + esc(last.id) + '">Zum Spiel gegen ' + esc(last.opp) + '</button></div></section>'; rkCelebrate('g:' + last.id); } }
@@ -1459,14 +1544,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       if (ser.length) h += '<div class="row" style="margin-top:8px">' + ser.map(function (x) { return '<span class="pill ok">' + esc(x) + '</span>'; }).join('') + '</div>';
       h += '</section>';
     }
-    h += '<section><h2>Letztes Spiel</h2>';
-    if (last) {
-      var tiles = [['Tore', last.goals], ['Vorlagen', last.assists], ['Elfer gehalten', last.pens], ['Note', typeof last.grade === 'number' ? gfmt(last.grade) : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
-      h += '<div class="list">' + gameRow(last, false) + '</div>' +
-        (last.moment ? '<p class="mem"><b>★ ' + esc(last.moment) + '</b></p>' : '') +
-        (tiles.length ? '<div class="stats num" style="margin-top:10px">' + tiles.map(function (x) { return '<div class="stat"><div class="v">' + esc(String(x[1])) + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div>' : '');
-    } else h += '<p class="foot" style="text-align:left">Noch kein Spiel gespielt.</p>';
-    h += '</section>';
+    if (!modern) h += lastGameHome();
     var MS = milestones(), lim = ymd(new Date(Date.now() - 30 * 86400000)), recent = MS.list.filter(function (m) { return m.g.date >= lim; }).reverse().slice(0, 3);
     var nxt = MS.next.filter(function (m) { return m.key === 'sp' || m.key === 'mi' || (m.key === 'zn' && MS.count.zn > 0); });
     if (recent.length || nxt.length) {
@@ -4115,6 +4193,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
   $app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.getAttribute('data-act');
+    if (a === 'home-design') { homeDesign = b.getAttribute('data-v') === 'classic' ? 'classic' : 'modern'; try { localStorage.setItem('lara-home-design-v1',homeDesign); } catch (e) {} render(); return; }
     if (a === 'qm') { var qn = b.closest('.qmenu') || document, m = b.getAttribute('data-m'), sh = document.getElementById('qm-' + m), open = sh && sh.hidden; qn.querySelectorAll('.qm-sheet').forEach(function (o) { o.hidden = true; }); qn.querySelectorAll('[data-act="qm"]').forEach(function (bt) { bt.setAttribute('aria-expanded', 'false'); }); if (sh && open) { sh.hidden = false; b.setAttribute('aria-expanded', 'true'); } return; }
     if (a === 'kpick') { var kv = b.getAttribute('data-v'); if (kv === '__new') { kNew = true; kId = null; confirmDel = false; formErr = ''; view = 'kform'; render(); window.scrollTo(0, 0); var kc2 = document.getElementById('k-club'); if (kc2) kc2.focus(); } else { kTeam = kv; render(); } return; }
     if (a === 'kphpick') { var kpi = document.getElementById('k-photo'); if (kpi) kpi.click(); return; }
