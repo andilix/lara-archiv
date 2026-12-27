@@ -534,11 +534,13 @@ details.opp summary .obar { grid-column: 1 / -1; height: 6px; margin-top: -4px; 
 .hr { display: flex; flex-direction: column; align-items: flex-end; flex: 0 0 auto; }
 .hrow { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
 .star { color: var(--draw); }
-.ftl { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; column-gap: 16px; font-size: 13px; line-height: 1.4; color: var(--muted); margin-top: -20px; }
-.ftl a, .ftl button { appearance: none; background: none; border: 0; box-shadow: none; margin: 0; padding: 10px 0; min-height: 0; width: auto; font: inherit; color: var(--muted); text-decoration: none; cursor: pointer; }
-.ftl a:hover, .ftl button:hover { color: var(--fg); text-decoration: underline; }
-.themesel, .ftl .themesel { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 4px; margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
-.themesel select { width: auto; field-sizing: content; min-height: 0; background-color: transparent; border: 0; box-shadow: none; padding: 10px 2px; font: inherit; color: var(--muted); }
+.ftl { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px; width: 100%; font-size: 12px; line-height: 1.3; color: var(--muted); margin-top: -12px; }
+.ftl a, .ftl button, .ftl .themesel { flex: 1 1 auto; display: flex; justify-content: center; align-items: center; appearance: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; margin: 0; padding: 0 7px; min-height: 36px; width: auto; font: inherit; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ftl a:active, .ftl button:active { background: var(--surface2); }
+.themesel { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 4px; margin: 0; font-size: 13px; font-weight: 400; color: var(--muted); }
+.themesel select { width: auto; field-sizing: content; min-height: 0; background-color: transparent; border: 0; box-shadow: none; padding: 9px 0; font: inherit; color: var(--fg); }
+@media (max-width: 520px) { .ftl { gap: 5px; } .ftl a, .ftl button, .ftl .themesel { padding: 0 5px; } .ftl .themesel span { display: none; } }
+@media (max-width: 379px) { .ftl { font-size: 11px; gap: 4px; } }
 #rep-ok:empty { display: none; }
 details.opp { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); }
 details.opp summary { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 14px 16px; cursor: pointer; align-items: center; list-style: none; }
@@ -3685,7 +3687,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function footer() {
     var t = !dbReady ? 'Stand: 27.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
-    var themeSel = '<label class="themesel">Design<select id="theme-sel"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
+    var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="sitemap.html">Sitemap</a><a href="index.html#abmelden">Abmelden</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="row"><button class="btn sm" data-act="profile">Profil</button>' + (forcedRO ? '' : '<button class="btn sm" data-act="ro">' + (viewOnly ? 'Bearbeiten aktivieren' : 'Nur ansehen') + '</button>') + '<a class="btn sm" style="text-decoration:none" href="sitemap.html">Sitemap</a><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + (viewOnly ? '<button class="btn sm" data-act="repopen">Fehler melden</button>' : '') +
       (dl ? '<button class="btn sm" data-act="bk" data-k="json">Sicherung herunterladen</button><button class="btn sm" data-act="bk" data-k="games">Spiele (CSV)</button><button class="btn sm" data-act="bk" data-k="suc">Erfolge (CSV)</button><button class="btn sm" data-act="bk" data-k="squad">Kader (CSV)</button><button class="btn sm" data-act="bk" data-k="train">Trainings (CSV)</button>' : '') +
