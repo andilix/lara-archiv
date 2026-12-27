@@ -606,6 +606,53 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .cbf { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 14px; display: flex; flex-direction: column; gap: 10px; } .cbf textarea, .cbf input[type=date] { border: 0; background: var(--surface2); border-radius: 12px; padding: 11px 12px; width: 100%; min-width: 0; } .cbf input[type=date] { flex: 1 1 140px; width: auto; } .cbf .foot:empty { display: none; } .cbf .foot { margin: 0; } .cbprev { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; }
 .cbl { list-style: none; margin: 16px 0 0 7px; padding: 0 0 0 20px; border-left: 3px solid var(--tint); display: flex; flex-direction: column; gap: 18px; } .cbl li { position: relative; } .cbl li::before { content: ""; position: absolute; left: -28px; top: 4px; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--bg); } .cbl .s { font-size: 13px; font-weight: 700; color: var(--muted); } .cbl p { margin: 3px 0 6px; } .cbph { display: block; width: 100%; max-width: 360px; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: none; } .cbph img { display: block; width: 100%; max-height: 360px; object-fit: cover; }
 .mcard.t-c { --cink: #FFFFFF; background: linear-gradient(150deg, #8FF0C6, #1FA678 35%, #12805C 60%, #06281F); } .mcard.t-c .mr { background: #fff; color: #0B5A40; } .mcard.t-c .mw { background: rgba(255,255,255,.22); }
+
+/* === Spieldetails (Dez. 2026) === */
+.mh { margin: 0 calc(50% - 50vw); padding: calc(14px + env(safe-area-inset-top, 0px)) max(16px, calc(50vw - 312px)) 58px; border-radius: 0 0 30px 30px; color: #fff; background: radial-gradient(120% 130% at 85% 0, #D63A2F 0, #A3121F 45%, #5C0B16 100%); text-align: center; }
+.mh-bar { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.mh-bar small { display: block; font-size: 13px; font-weight: 500; opacity: .85; }
+.mh-b { width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; padding: 0; cursor: pointer; }
+.mh-b svg { width: 22px; height: 22px; } .mh-b:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.mh-g { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 10px; align-items: start; margin: 26px 0 20px; }
+.mh-t b { display: block; margin-top: 10px; font-size: 15px; line-height: 1.25; font-weight: 700; overflow-wrap: break-word; hyphens: auto; }
+.mh-c { width: 80px; height: 80px; margin: 0 auto; border-radius: 50%; background: #fff; color: #A3121F; display: grid; place-items: center; box-shadow: 0 8px 20px rgba(40,0,6,.32); }
+.mh-c img { width: 54px; height: 54px; object-fit: contain; display: block; } .mh-c svg { width: 40px; height: 40px; opacity: .55; }
+.mh-s { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 8px; }
+.mh-s strong { font-family: var(--font-display); font-size: clamp(52px, 16vw, 72px); font-weight: 800; line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.mh-s strong.gg { font-size: 30px; line-height: 62px; letter-spacing: 0; }
+.mh-s em { font-style: normal; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 99px; background: #fff; color: #1C1314; white-space: nowrap; }
+.mh-s em.W { color: #08704B; } .mh-s em.D { color: #8A5A0E; } .mh-s em.L { color: #A3121F; }
+.mh-tour { margin: 28px 0 20px; } .mh-tour strong { display: block; font-family: var(--font-display); font-size: 54px; font-weight: 800; line-height: 1.05; } .mh-tour b { display: block; margin-top: 8px; font-size: 16px; }
+.mh-d { margin: 0; font-size: 15px; }
+.mfacts { position: relative; margin: -54px 0 0; background: var(--surface); border-radius: 22px; box-shadow: 0 12px 30px rgba(60,12,16,.13); display: grid; grid-template-columns: 1fr 1fr; padding: 6px 18px; column-gap: 24px; }
+.mfacts div { padding: 12px 0; min-width: 0; } .mfacts div:nth-child(n+3) { border-top: 1px solid var(--line); } .mfacts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.mfacts dt { font-size: 13px; color: var(--muted); } .mfacts dd { margin: 1px 0 0; font-weight: 700; font-size: 16px; line-height: 1.3; overflow-wrap: break-word; }
+.mfacts a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.mlara { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; }
+.ml-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; } .ml-top b { font-size: 18px; } .ml-top span { font-weight: 600; color: var(--muted); font-size: 15px; }
+.ml-bar { height: 10px; border-radius: 9px; background: var(--tint); margin-top: 12px; overflow: hidden; } .ml-bar i { display: block; height: 100%; border-radius: 9px; background: var(--accent); }
+.ml-n { display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 14px 10px; } .ml-top ~ .ml-n { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.ml-n strong { display: block; font-family: var(--font-display); font-size: 32px; font-weight: 800; line-height: 1.1; } .ml-n span { font-size: 13px; color: var(--muted); }
+.ml-k { margin: 14px 0 0; font-weight: 600; }
+.mmom { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.4; }
+.mph.one { grid-template-columns: 1fr; } .mph.one .thumb { aspect-ratio: 4 / 3; border-radius: 22px; }
+.madd { position: relative; display: inline-flex; width: max-content; align-items: center; min-height: 44px; margin-top: 6px; color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; }
+.madd input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .madd:focus-within { outline: 3px solid var(--accent); border-radius: 8px; }
+.macts { display: flex; flex-wrap: wrap; gap: 8px; }
+.macts button { flex: 1 1 auto; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; background: var(--tint); color: var(--accent); font: inherit; font-weight: 700; font-size: 15px; padding: 0 14px; cursor: pointer; }
+.macts svg { width: 20px; height: 20px; flex: none; } .macts button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+#sb-msg:empty, #gi-msg:empty, .ga-m:empty { display: none; }
+.gabox { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
+.gabox .ga { position: relative; display: flex; flex-direction: row; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 18px; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; list-style: none; }
+.ga::-webkit-details-marker { display: none; }
+.ga::after { content: ''; flex: none; width: 9px; height: 9px; margin-right: 3px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(-45deg); }
+.gad > .ga::after { transform: rotate(45deg); } .gad[open] > .ga::after { transform: rotate(-135deg); }
+.gabox > * + .ga.ga, .gabox > .gad:not(:first-child) { border-top: 1px solid var(--line); }
+.ga-i { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; background: var(--tint); color: var(--accent); } .ga-i svg { width: 22px; height: 22px; }
+.ga-t { flex: 1; min-width: 0; } .ga-t b { display: block; font-size: 16px; font-weight: 700; } .ga-t small { display: block; font-size: 13px; color: var(--muted); }
+.ga input[type=file] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ga:active { background: var(--surface2); } .ga:disabled { opacity: .55; } .ga:focus-visible, .ga:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 22px; }
+.ga-m { margin: 0; padding: 0 18px 14px 74px; text-align: left; } .gad form { padding: 0 18px 18px; }
 </style>
 
 <div class="wrap" id="app"><div class="sk" style="height:140px"></div><div class="sk" style="height:50px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:90px"></div><p class="foot">Lade Spiele ...</p></div>
@@ -1270,7 +1317,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function articleHtml(a, big) { return '<article class="np' + (big ? ' lead' : '') + '"><h3>' + esc(a.h) + '</h3>' + (a.s ? '<p class="nps">' + esc(a.s) + '</p>' : '') + String(a.t).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</article>'; }
   function infoArticle(g) {
     var can = !viewOnly && sampleFn && (played(g) || isT(g.comp)) && g.date <= today();
-    if (!g.article && !can) return '';
+    if (!g.article) return '';
     return '<section><h2>Laras Zeitung</h2>' + (g.article ? '<div class="npbox">' + articleHtml(g.article) + '</div>' : '<p class="foot" style="text-align:left">Claude schreibt aus den eingetragenen Daten einen kleinen Zeitungsartikel.</p>') +
       ((can || (g.article && !viewOnly)) ? '<div class="row">' + (can ? '<button class="btn" data-act="artone" data-id="' + esc(g.id) + '"' + (paperBusy ? ' disabled' : '') + '>' + (g.article ? 'Neu schreiben lassen' : 'Artikel schreiben lassen') + '</button>' : '') + (g.article ? delBtn(g.id) : '') + '</div>' : '') + '<p class="foot" id="art-msg" role="status" style="text-align:left"></p></section>';
   }
@@ -2412,7 +2459,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function ic(label) { var k = ICL[label]; return k ? '<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + ICP[k] + '</svg></span>' : ''; }
   function applyRO() {
     Array.prototype.forEach.call($app.querySelectorAll('form:not(#dform) input, form:not(#dform) select, form:not(#dform) textarea'), function (el) { el.disabled = true; });
-    var c = $app.querySelector('[data-act="cancel"]'); if (c) c.textContent = 'Zurück';
+    var c = $app.querySelector('[data-act="cancel"]'); if (c && !c.classList.contains('mh-b')) c.textContent = 'Zurück';
   }
   function mapUrl(p) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p); }
   function gfmt(n) { return String(n).replace('.', ','); }
@@ -2465,20 +2512,29 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function diarySection(g) {
     var es = diaryAll().filter(function (e) { return e.g === g.id; });
-    if (!es.length && !canDiary()) return '';
+    if (!es.length) return '';
     return '<section><h2>Laras Tagebuch</h2>' + es.map(function (e) { return diaryCard(e, false); }).join('') +
-      (canDiary() ? '<div class="row"><button class="btn sm keep" data-act="dnew" data-ref="g:' + esc(g.id) + '">' + (es.length ? 'Noch einen Eintrag schreiben' : 'Eintrag schreiben') + '</button></div>' : '') + '</section>';
+      '</section>';
   }
   function scoutsFor(opp) { var b = oppBase(opp); return b ? (state.scouts || []).concat(diaryAll().filter(function (e) { return e.o && e.g; }).map(function (e) { var g = state.games.find(function (x) { return x.id === e.g; }); return g ? { id: e.id, opp: g.opp, d: g.date, name: (e.a || 'Lara') + ' (Tagebuch)', t: e.o, at: e.at || g.date, dia: 1 } : null; }).filter(Boolean)).filter(function (x) { return oppBase(x.opp) === b; }).sort(function (a, c) { return String(c.at).localeCompare(String(a.at)); }) : []; }
   function scoutRow(x, del) { return '<div class="scn"><div>' + (x.no ? '<b>#' + esc(x.no) + '</b> ' : '') + (x.name ? '<b>' + esc(x.name) + '</b>' : '') + ((x.no || x.name) ? ' · ' : '') + esc(x.t) + '</div><div class="s">' + esc(x.opp) + (x.d ? ' · ' + esc(fmtD(x.d)) : '') + (del && !x.dia ? ' · <button class="link" data-act="scdel" data-id="' + esc(x.id) + '">Löschen</button>' : '') + '</div></div>'; }
   function scoutSection(g) {
     if (!g.opp || isT(g.comp) || g.nogame) return '';
-    var ns = scoutsFor(g.opp), ed = !viewOnly && !forcedRO && !family, dc = !ed && canDiary();
-    if (!ns.length && !ed && !dc) return '';
-    var h = '<section><h2>Notizen zu Gegnerinnen</h2>' + (ns.length ? ns.map(function (x) { return scoutRow(x, ed); }).join('') : '<p class="foot" style="text-align:left">Noch keine Notizen zu ' + esc(g.opp) + '.</p>');
-    if (ed) h += '<details class="fs"><summary>Notiz hinzufügen</summary><form id="scform" data-opp="' + esc(g.opp) + '" data-d="' + esc(g.date) + '" novalidate><div class="scf"><label>Nr.<input type="text" id="sc-no" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Name (optional)<input type="text" id="sc-name" maxlength="40" autocomplete="off"></label><label style="grid-column:1/-1">Notiz<textarea id="sc-t" rows="2" maxlength="300" placeholder="z. B. schießt Elfer immer links unten"></textarea></label></div><div class="err" id="sc-err" role="alert"></div><div class="row"><button class="btn sm primary" type="submit">Notiz speichern</button></div></form></details>';
-    else if (dc) h += '<div class="row"><button class="btn sm keep" data-act="dnew" data-ref="g:' + esc(g.id) + '" data-focus="opp">Notiz hinzufügen</button></div>';
-    return h + '<p class="foot" style="text-align:left">Die Notizen gelten für alle Teams dieses Vereins und erscheinen vor jedem Spiel gegen sie.</p></section>';
+    var ns = scoutsFor(g.opp), ed = !viewOnly && !forcedRO && !family;
+    if (!ns.length) return '';
+    var h = '<section><h2>Notizen zu Gegnerinnen</h2>' + (ns.length ? ns.map(function (x) { return scoutRow(x, ed); }).join('') : '');
+    return h + (!ns.length ? '' : '<p class="foot" style="text-align:left">Die Notizen gelten für alle Teams dieses Vereins und erscheinen vor jedem Spiel gegen sie.</p>') + '</section>';
+  }
+  function addRow(ic, t, sub) { return '<span class="ga-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + '</svg></span><span class="ga-t"><b>' + t + '</b><small>' + sub + '</small></span>'; }
+  function addSection(g) {
+    var ed = !viewOnly && !forcedRO && !family, past = !g.nogame && g.date <= today(), opp = g.opp && !isT(g.comp) && !g.nogame, h = '';
+    if (!viewOnly && assets) h += '<label class="ga">' + addRow('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>', 'Fotos', 'Bilder vom Spiel hinzufügen') + '<input type="file" id="gi-photo" accept="image/*" multiple aria-label="Fotos hinzufügen"></label><p class="foot ga-m" id="gi-msg" role="status"></p>';
+    if (past && canDiary()) h += '<button type="button" class="ga keep" data-act="dnew" data-ref="g:' + esc(g.id) + '">' + addRow('<path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11.500 8H15M11.500 12H15"/>', 'Tagebuch', 'Wie war das Spiel für Lara?') + '</button>';
+    var nt = addRow('<path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM12 9v6M9 12h6"/>', 'Gegnerinnen', 'Notiz zu einer Spielerin festhalten');
+    if (opp && ed) h += '<details class="gad"><summary class="ga">' + nt + '</summary><form id="scform" data-opp="' + esc(g.opp) + '" data-d="' + esc(g.date) + '" novalidate><div class="scf"><label>Nr.<input type="text" id="sc-no" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Name (optional)<input type="text" id="sc-name" maxlength="40" autocomplete="off"></label><label style="grid-column:1/-1">Notiz<textarea id="sc-t" rows="2" maxlength="300" placeholder="z. B. schießt Elfer immer links unten"></textarea></label></div><div class="err" id="sc-err" role="alert"></div><div class="row"><button class="btn sm primary" type="submit">Notiz speichern</button></div></form></details>';
+    else if (opp && canDiary()) h += '<button type="button" class="ga keep" data-act="dnew" data-ref="g:' + esc(g.id) + '" data-focus="opp">' + nt + '</button>';
+    if (!g.article && !viewOnly && sampleFn && (played(g) || isT(g.comp)) && g.date <= today()) h += '<button type="button" class="ga" data-act="artone" data-id="' + esc(g.id) + '"' + (paperBusy ? ' disabled' : '') + '>' + addRow('<path d="M4 5h13v12a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12.500h7M7 16h4"/>', 'Zeitungsartikel', 'Claude schreibt ihn aus den Spieldaten') + '</button><p class="foot ga-m" id="art-msg" role="status"></p>';
+    return h ? '<section><h2>Hinzufügen</h2><div class="gabox">' + h + '</div></section>' : '';
   }
   async function saveProfilePdf() {
     var msg = document.getElementById('yb-msg'), say = function (t) { if (msg) msg.textContent = t; };
@@ -3418,39 +3474,46 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var g = state.games.find(function (x) { return x.id === editId; });
     if (!g) return renderGames();
     var ort = [g.stadium, g.place].filter(Boolean).join(', '), r = played(g) ? result(g) : '';
-    var h = header() + '<div class="row"><button class="btn sm" data-act="cancel">Zurück</button>' + (viewOnly ? '' : '<button class="btn sm primary" data-act="editform">Bearbeiten</button>') + '</div>';
-    h += '<section class="hero match"><div class="eyebrow">' + esc([g.comp, g.age, g.season || seasonOf(g.date)].filter(Boolean).join(' · ')) + '</div>' +
-      '<div class="meta2">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</div>';
-    if (g.nogame) h += '<div class="mscore"><span class="mt">' + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div><span class="rpill">Kein Spiel</span>';
-    else if (played(g)) h += '<div class="mscore"><span class="mt">' + heroCrest(g, 1) + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms num">' + scoreHA(g) + '</span><span class="mt">' + heroCrest(g, 0) + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div><span class="rpill ' + r + '">' + RL[r] + '</span>';
-    else if (isT(g.comp)) h += '<div class="mscore" style="grid-template-columns:1fr"><span class="ms num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</span></div><div class="meta2">' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? 'von ' + g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</div>';
-    else h += '<div class="mscore"><span class="mt">' + esc(awayG(g) ? g.opp : (g.club || state.team || 'Wir')) + '</span><span class="ms" style="font-size:28px">gegen</span><span class="mt">' + esc(awayG(g) ? (g.club || state.team || 'Wir') : g.opp) + '</span></div>' + (g.date < today() ? '<span class="rpill">Ergebnis fehlt</span>' : '');
-    h += '<div class="meta2">' + esc([VL[venue(g)], ort, g.surface, g.km != null ? g.km + ' km' : ''].filter(Boolean).join(' · ')) + (g.star ? ' · ★ Wichtiges Spiel' : '') + '</div>' + (g.wx || g.temp != null ? '<div class="meta2">' + esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(' · ')) + '</div>' : '') + '</section>';
-    var acts = [['share', 'Teilen', 'share'], ['shareimg', 'Als Bild', 'img']];
-    if (isCard(g)) acts.push(['card', 'Sammel&shy;karte', 'cards']);
-    if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Spiel&shy;bericht', 'yearbook', 1]);
-    h += '<nav class="qgrid" aria-label="Aktionen zum Spiel" style="grid-template-columns:repeat(' + acts.length + ',minmax(0,1fr));margin-bottom:8px">' + acts.map(function (a) { return '<button type="button" class="keep" data-act="' + a[0] + '"' + (a[0] === 'card' ? ' data-id="' + esc(g.id) + '"' : '') + '><span class="ic">' + hubIc(a[2]) + '</span>' + (a[3] ? '<span class="pdf" aria-hidden="true">PDF</span>' : '') + '<b>' + a[1] + '</b></button>'; }).join('') + '</nav><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
-    var tiles = [['Tore', g.goals], ['Vorlagen', g.assists], ['Minuten', g.min != null ? g.min + (g.dur != null ? '/' + g.dur : '') : null], ['Gegentore', g.conceded], ['Elfer gehalten', g.pens], ['Elfer vergeben', g.pgiven], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : null], ['Spiele gespielt', g.gp != null ? g.gp + (g.gt != null ? '/' + g.gt : '') : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
-    if (tiles.length || g.pos || g.card) {
-      h += '<section><h2>' + esc(state.child || 'Lara') + (g.pos ? ' · ' + esc(posText(g)) : '') + '</h2>';
-      if (tiles.length) h += '<div class="stats num">' + tiles.map(function (x) { return '<div class="stat"><div class="v">' + esc(String(x[1])) + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div>';
-      if (g.card) h += '<p class="mem"><i class="card ' + ({ 'Blaue Karte': 'blue', 'Gelbe Karte': 'yellow', 'Rote Karte': 'red' }[g.card] || '') + '"></i> ' + esc(g.card) + '</p>';
-      h += '</section>';
+    var own = g.club || state.team || 'Wir', tour = isT(g.comp) && !played(g) && !g.nogame, cr = crestIds(g);
+    var side = function (left) {
+      var me = left ? !awayG(g) : awayG(g), nm = me ? own : g.opp, id = me ? cr.own : cr.opp;
+      return '<div class="mh-t"><span class="mh-c">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z"/></svg>') + '</span><b>' + esc(nm) + '</b></div>';
+    };
+    var h = '<section class="mh"><div class="mh-bar"><button class="mh-b" data-act="cancel" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + (g.star ? '★ ' : '') + esc([g.comp, g.age].filter(Boolean).join(' · ')) + '<small>Saison ' + esc(g.season || seasonOf(g.date)) + '</small></span>' +
+      (viewOnly ? '<i class="mh-b" style="visibility:hidden"></i>' : '<button class="mh-b" data-act="editform" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>') + '</div>';
+    if (tour) h += '<div class="mh-tour"><strong class="num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</strong><b>' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</b></div>';
+    else h += '<div class="mh-g">' + side(true) + '<div class="mh-s">' + (played(g) && !g.nogame ? '<strong class="num">' + scoreHA(g) + '</strong><em class="' + r + '">' + RL[r] + '</em>' : '<strong class="gg">' + (!g.nogame && g.time ? esc(g.time) : 'gegen') + '</strong>' + (g.nogame ? '<em>Kein Spiel</em>' : g.date < today() ? '<em>Ergebnis fehlt</em>' : '')) + '</div>' + side(false) + '</div>';
+    h += '<p class="mh-d">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</p></section>';
+    var facts = [[VL[venue(g)] || 'Ort', ort ? '<a href="' + esc(mapUrl(ort)) + '" target="_blank" rel="noopener" aria-label="' + esc(ort) + ' auf der Karte öffnen">' + esc(ort) + '</a>' : ''], ['Belag', esc(g.surface || '')], ['Wetter', esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(', '))], ['Anfahrt', g.km != null ? esc(g.km + ' km') : '']].filter(function (x) { return x[1]; });
+    if (facts.length) h += '<dl class="mfacts">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
+    var tiles = [['Tore', g.goals], ['Vorlagen', g.assists], ['Gegentore', g.conceded], ['Elfer gehalten', g.pens], ['Elfer vergeben', g.pgiven], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : null], ['Spiele gespielt', g.gp != null ? g.gp + (g.gt != null ? '/' + g.gt : '') : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
+    if (tiles.length || g.pos || g.card || g.min != null) {
+      h += '<section><h2>' + esc(state.child || 'Lara') + '</h2><div class="mlara">';
+      if (g.pos || g.min != null) h += '<div class="ml-top"><b>' + esc(g.pos ? posText(g) : 'Spielzeit') + '</b>' + (g.min != null ? '<span class="num">' + g.min + (g.dur ? ' von ' + g.dur : '') + ' Min.</span>' : '') + '</div>';
+      if (g.min != null && g.dur) h += '<div class="ml-bar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, g.min / g.dur * 100)) + '%"></i></div>';
+      if (tiles.length) h += '<div class="ml-n num">' + tiles.map(function (x) { return '<div><strong>' + esc(String(x[1])) + '</strong><span>' + x[0] + '</span></div>'; }).join('') + '</div>';
+      if (g.card) h += '<p class="ml-k"><i class="card ' + ({ 'Blaue Karte': 'blue', 'Gelbe Karte': 'yellow', 'Rote Karte': 'red' }[g.card] || '') + '"></i> ' + esc(g.card) + '</p>';
+      h += '</div></section>';
     }
+    if (g.moment) h += '<section><h2>Wichtiger Moment</h2><p class="mmom">' + esc(g.moment) + '</p></section>';
+    var nph = (g.photos || []).length;
+    if (nph) h += '<section><h2>Fotos</h2><div class="gallery mph' + (nph === 1 ? ' one' : '') + '">' + g.photos.map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + '</section>';
+    if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
+    var rows = [['Verein', tour ? own : ''], ['Besonderes', g.event], ['Details', g.eventText], ['Notiz', g.note]].filter(function (x) { return x[1] !== '' && x[1] != null; });
+    if (rows.length) h += '<dl class="info">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>';
+    var acts = [['share', 'Teilen', 'share'], ['shareimg', 'Als Bild', 'img']];
+    if (isCard(g)) acts.push(['card', 'Karte', 'cards']);
+    if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Bericht', 'yearbook']);
+    h += '<nav class="macts" aria-label="Aktionen zum Spiel">' + acts.map(function (a) { return '<button type="button" class="keep" data-act="' + a[0] + '"' + (a[0] === 'card' ? ' data-id="' + esc(g.id) + '" aria-label="Sammelkarte"' : a[0] === 'sheet' ? ' aria-label="Spielbericht als PDF"' : '') + '>' + hubIc(a[2]) + a[1] + '</button>'; }).join('') + '</nav><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     h += rkSection(g);
     if (!played(g) && !g.nogame) h += oppPreview(g);
-    h += scoutSection(g);
-    if (!g.nogame && g.date <= today()) h += diarySection(g);
     if (Array.isArray(g.gz) && gzSum(g.gz)) h += gzSection([g], 'Wo die Gegentore reingingen');
-    if (g.moment) h += '<section><h2>Wichtiger Moment</h2><p class="mem"><b>★ ' + esc(g.moment) + '</b></p></section>';
-    var rows = [['Aktueller Verein', g.club], ['Besonderes', g.event], ['Details', g.eventText], ['Notiz', g.note]].filter(function (x) { return x[1] !== '' && x[1] != null; });
-    if (rows.length || ort) h += '<dl class="info">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') +
-      (ort ? '<div><dt>Ort</dt><dd>' + esc(ort) + '<br><a class="link" href="' + esc(mapUrl(ort)) + '" target="_blank" rel="noopener">Auf der Karte öffnen</a></dd></div>' : '') + '</dl>';
-    if ((g.photos && g.photos.length) || (!viewOnly && assets)) h += '<section><h2>Fotos</h2><div class="gallery">' + (g.photos || []).map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + (!viewOnly && assets ? '<label style="margin-top:10px">Foto hinzufügen<input type="file" id="gi-photo" accept="image/*" multiple></label><p class="foot" id="gi-msg" role="status" style="text-align:left"></p>' : '') + '</section>';
-    if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
+    if (!g.nogame && g.date <= today()) h += diarySection(g);
+    h += scoutSection(g);
     h += infoArticle(g);
+    h += addSection(g);
     if (lightbox) h += lbHtml();
-    return h + (viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
+    return h + (forcedRO ? '<p class="foot">Nur ansehen</p>' : viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
   }
 
   function oppGroups(list) {
