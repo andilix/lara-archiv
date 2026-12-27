@@ -638,9 +638,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mph.one { grid-template-columns: 1fr; } .mph.one .thumb { aspect-ratio: 4 / 3; border-radius: 22px; }
 .madd { position: relative; display: inline-flex; width: max-content; align-items: center; min-height: 44px; margin-top: 6px; color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; }
 .madd input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .madd:focus-within { outline: 3px solid var(--accent); border-radius: 8px; }
-.macts { display: flex; flex-wrap: wrap; gap: 8px; }
-.macts button { flex: 1 1 auto; min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 16px; background: var(--tint); color: var(--accent); font: inherit; font-weight: 700; font-size: 15px; padding: 0 14px; cursor: pointer; }
-.macts svg { width: 20px; height: 20px; flex: none; } .macts button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.macts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; }
+.macts button { min-height: 44px; display: flex; align-items: center; gap: 7px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 14px; padding: 0 12px; cursor: pointer; } .macts button:active { background: var(--tint); }
+.macts svg { width: 17px; height: 17px; flex: none; } .macts button:focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
 #sb-msg:empty, #gi-msg:empty, .ga-m:empty { display: none; }
 .gabox { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); overflow: hidden; }
 .gabox .ga { position: relative; display: flex; flex-direction: row; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 12px 18px; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; list-style: none; }
@@ -3504,7 +3504,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var acts = [['share', 'Teilen', 'share'], ['shareimg', 'Als Bild', 'img']];
     if (isCard(g)) acts.push(['card', 'Karte', 'cards']);
     if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Bericht', 'yearbook']);
-    h += '<nav class="macts" aria-label="Aktionen zum Spiel">' + acts.map(function (a) { return '<button type="button" class="keep" data-act="' + a[0] + '"' + (a[0] === 'card' ? ' data-id="' + esc(g.id) + '" aria-label="Sammelkarte"' : a[0] === 'sheet' ? ' aria-label="Spielbericht als PDF"' : '') + '>' + hubIc(a[2]) + a[1] + '</button>'; }).join('') + '</nav><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     h += rkSection(g);
     if (!played(g) && !g.nogame) h += oppPreview(g);
     if (Array.isArray(g.gz) && gzSum(g.gz)) h += gzSection([g], 'Wo die Gegentore reingingen');
@@ -3512,6 +3511,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += scoutSection(g);
     h += infoArticle(g);
     h += addSection(g);
+    h += '<nav class="macts" aria-label="Aktionen zum Spiel">' + acts.map(function (a) { return '<button type="button" class="keep" data-act="' + a[0] + '"' + (a[0] === 'card' ? ' data-id="' + esc(g.id) + '" aria-label="Sammelkarte"' : a[0] === 'sheet' ? ' aria-label="Spielbericht als PDF"' : '') + '>' + hubIc(a[2]) + a[1] + '</button>'; }).join('') + '</nav><p class="foot" id="sb-msg" role="status" style="text-align:left"></p>';
     if (lightbox) h += lbHtml();
     return h + (forcedRO ? '<p class="foot">Nur ansehen</p>' : viewOnly ? '<p class="foot">Nur ansehen. Zum Ändern unten auf „Bearbeiten aktivieren" tippen.</p>' : '');
   }
