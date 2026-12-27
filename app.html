@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '75f5757acc5dad1f') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '501314ebafa7bf0a') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1531,7 +1531,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var wp = all.filter(function (g) { return g.photos && g.photos.length && g.date <= t; }).pop();
     if (wp) h += '<section><h2>Neuestes Foto</h2><button class="bigph" data-act="lightbox" data-id="' + esc(wp.photos[wp.photos.length - 1]) + '"><img loading="lazy" src="/_blob/' + esc(wp.photos[wp.photos.length - 1]) + '" alt="Foto vom Spiel gegen ' + esc(wp.opp) + '"></button><p class="foot" style="text-align:left">' + esc(fdate(wp) + ' · ' + wp.opp) + ' · <button class="link" data-act="tab" data-v="photos">Zum Fotoalbum</button></p></section>';
     if (lightbox) h += lbHtml();
-    return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
+    return h + footer();
   }
   var HUBI = {
     story: '<path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M10 9l5 3-5 3z"/>',
@@ -3395,12 +3395,12 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var gs = oppGroups(isEx ? examples() : state.games.filter(inSeason));
     var h = header() + tabs();
     if (isEx) h += '<div class="note"><b>Beispieldaten</b><span>Die Zahlen stammen aus Beispielspielen.</span></div>';
-    if (!gs.length) return h + '<div class="empty">Sobald Spiele mit Ergebnis eingetragen sind, siehst du hier die Bilanz gegen jeden Gegner.</div>' + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
+    if (!gs.length) return h + '<div class="empty">Sobald Spiele mit Ergebnis eingetragen sind, siehst du hier die Bilanz gegen jeden Gegner.</div>' + footer();
     h += '<section><h2>Bilanz gegen jeden Gegner</h2><div class="ohead"><span>Gegner</span><span>S-U-N</span><span>Tore</span></div><div class="list">' + gs.map(function (o) {
       return '<details class="opp"><summary><span class="oname">' + esc(o.name) + '</span><span class="num oval">' + o.s.W + '-' + o.s.D + '-' + o.s.L + '</span><span class="num oval">' + o.s.GF + ':' + o.s.GA + '</span>' + (o.s.P ? '<span class="record obar" aria-hidden="true">' + ['W', 'D', 'L'].map(function (k) { var n = o.s[k], c = { W: 'win', D: 'draw', L: 'loss' }[k]; return n ? '<i style="width:' + (n / o.s.P * 100) + '%;background:var(--' + c + ')"></i>' : ''; }).join('') + '</span>' : '') + '</summary><div class="olist">' +
         o.games.slice().sort(cmp).reverse().map(function (g) { return '<div class="orow num"><span>' + fmtD(g.date) + (g.club ? ' <span class="muted">· ' + esc(g.club) + '</span>' : '') + '</span><span>' + VL[venue(g)] + '</span><span class="score">' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span></div>'; }).join('') + (function () { var ns = scoutsFor(o.name); return ns.length ? '<div style="padding:8px 0 4px">' + ns.map(function (x) { return scoutRow(x, false); }).join('') + '</div>' : ''; })() + '</div></details>';
     }).join('') + '</div><p class="foot" style="text-align:left">S-U-N: Siege, Unentschieden, Niederlagen. Tippe auf einen Gegner für die einzelnen Spiele. Es zählen nur Spiele mit Ergebnis, gleiche Gegner werden zusammengefasst.</p></section>';
-    return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
+    return h + footer();
   }
   function renderPhotos() {
     var list = state.games.filter(function (g) { return g.photos && g.photos.length && inSeason(g); }).sort(cmp).reverse();
@@ -3636,7 +3636,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var s = stats(list);
     var h = header() + tabs() + '<nav class="qm-two" aria-label="Statistik" style="margin:0 0 16px">' + [['compare', 'Saisonvergleich'], ['map', 'Landkarte']].map(function (x) { return '<button type="button" class="qm-btn" data-act="' + x[0] + '" style="justify-content:flex-start;gap:10px"><span class="qm-ico" style="width:20px;height:20px;color:var(--accent);display:grid">' + hubIc(x[0]) + '</span>' + x[1] + '</button>'; }).join('') + '</nav>';
     if (isEx) h += '<div class="note"><b>Beispieldaten</b><span>Die Zahlen stammen aus Beispielspielen.</span></div>';
-    if (!s.P && !s.T) { return h + '<div class="empty">Sobald ein Ergebnis eingetragen ist, erscheint hier die Saison.</div>' + seasonsSection() + footer() + '<button class="fab" data-act="new">+ Spiel</button>'; }
+    if (!s.P && !s.T) { return h + '<div class="empty">Sobald ein Ergebnis eingetragen ist, erscheint hier die Saison.</div>' + seasonsSection() + footer(); }
     function seg(n, c) { return n ? '<i style="width:' + (n / s.P * 100) + '%;background:var(--' + c + ')"></i>' : ''; }
     h += '<section><h2>Bilanz des Teams</h2><div class="record" role="img" aria-label="' + s.W + ' Siege, ' + s.D + ' Unentschieden, ' + s.L + ' Niederlagen">' + seg(s.W, 'win') + seg(s.D, 'draw') + seg(s.L, 'loss') + '</div>' +
       '<div class="legend num"><span><b>' + s.W + '</b> Siege</span><span><b>' + s.D + '</b> Unentschieden</span><span><b>' + s.L + '</b> Niederlagen</span></div></section>';
@@ -3670,7 +3670,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (sf.length) h += '<section><h2>Nach Belag</h2><div class="tablewrap"><table class="num"><thead><tr><th>Belag</th><th>Spiele</th><th>S-U-N</th><th>Tore</th><th>Gegentore</th><th>Ø Gegentore</th><th>Tore Lara</th></tr></thead><tbody>' +
       sf.map(function (r) { return '<tr><th scope="row">' + r.b + '</th><td>' + r.s.P + '</td><td>' + r.s.W + '-' + r.s.D + '-' + r.s.L + '</td><td>' + r.s.GF + ':' + r.s.GA + '</td><td>' + r.s.conceded + '</td><td>' + cavg(r.s) + '</td><td>' + r.s.goals + '</td></tr>'; }).join('') +
       '</tbody></table></div><p class="foot" style="text-align:left">Es zählen nur Spiele mit Ergebnis und eingetragenem Belag.</p></section>';
-    return h + footer() + '<button class="fab" data-act="new">+ Spiel</button>';
+    return h + footer();
   }
 
   function renderForm() {
