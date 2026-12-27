@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'e10c617b6a4e4822') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '5a4908f94d776bce') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1664,7 +1664,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       if (ser.length) h += '<div class="row" style="margin-top:8px">' + ser.map(function (x) { return '<span class="pill ok">' + esc(x) + '</span>'; }).join('') + '</div>';
       h += '</section>';
     }
-    h += memoryHtml();
     h += pkCall();
     if (next) { var rkp = rkPreview(next); if (rkp.length) h += '<section><h2>Rekord-Alarm</h2>' + rkList(rkp, false) + '</section>'; }
     if (last && last.date >= addDays(t, -7)) { var rkh = rkHits(last); if (rkh.length) { h += '<section><h2>🎉 Geschafft im letzten Spiel</h2>' + rkList(rkh, true) + '<div class="row" style="margin-top:8px"><button class="btn sm keep" data-act="edit" data-id="' + esc(last.id) + '">Zum Spiel gegen ' + esc(last.opp) + '</button></div></section>'; rkCelebrate('g:' + last.id); } }
@@ -1678,6 +1677,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       h += '</section>';
     }
     var wp = all.filter(function (g) { return g.photos && g.photos.length && g.date <= t; }).pop();
+    h += memoryHtml();
     if (wp) h += '<section><h2>Neuestes Foto</h2><button class="bigph" data-act="lightbox" data-id="' + esc(wp.photos[wp.photos.length - 1]) + '"><img loading="lazy" src="/_blob/' + esc(wp.photos[wp.photos.length - 1]) + '" alt="Foto vom Spiel gegen ' + esc(wp.opp) + '"></button><p class="foot" style="text-align:left">' + esc(fdate(wp) + ' · ' + wp.opp) + ' · <button class="link" data-act="tab" data-v="photos">Zum Fotoalbum</button></p></section>';
     if (lightbox) h += lbHtml();
     return h + footer();
