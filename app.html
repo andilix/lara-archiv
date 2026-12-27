@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'e604ad435c3b9d1f') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'bdb3840db34bd0c1') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -3486,7 +3486,7 @@ input:disabled, select:disabled, textarea:disabled { opacity: 1; color: var(--fg
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 23.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 27.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="row"><button class="btn sm" data-act="profile">Profil</button>' + (forcedRO ? '' : '<button class="btn sm" data-act="ro">' + (viewOnly ? 'Bearbeiten aktivieren' : 'Nur ansehen') + '</button>') + '<a class="btn sm" style="text-decoration:none" href="sitemap.html">Sitemap</a><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + (viewOnly ? '<button class="btn sm" data-act="repopen">Fehler melden</button>' : '') +
       (dl ? '<button class="btn sm" data-act="bk" data-k="json">Sicherung herunterladen</button><button class="btn sm" data-act="bk" data-k="games">Spiele (CSV)</button><button class="btn sm" data-act="bk" data-k="suc">Erfolge (CSV)</button><button class="btn sm" data-act="bk" data-k="squad">Kader (CSV)</button><button class="btn sm" data-act="bk" data-k="train">Trainings (CSV)</button>' : '') +
       '<button class="btn sm" data-act="rest">Sicherung einlesen</button><button class="btn sm" data-act="imp">Spiele aus Excel importieren</button></div><input type="file" id="restore" accept=".json,application/json" hidden><input type="file" id="imp-file" accept=".xlsx,.xls,.csv,.ods" hidden><p class="foot" id="bk-msg" role="status">Fotos sind nicht in der Sicherung.</p></div>' +
