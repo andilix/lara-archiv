@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'f8a6c55356d98eb9') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '586f528cb21117f4') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2880,7 +2880,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var x = c.getContext('2d'), F = '"Plus Jakarta Sans", system-ui, -apple-system, sans-serif', t = cardTier(g), ed = cardEd(g), C = EDC[ed], M = METAL[t], R0 = rnd(String(g.id)), rating = cardRating(g), ser = cardSerial(g);
     var pid = cardPid(g), cut = CUTS[pid], cr = crestIds(g), own = g.club || state.team || '', solo = tWin(g) && !played(g);
     var im = await Promise.all([cut ? loadImg('/_blob/' + cut[0]) : null, pid ? loadImg('/_blob/' + pid) : null, cr.own ? loadImg('/_blob/' + cr.own) : null, cr.opp && !solo ? loadImg('/_blob/' + cr.opp) : null]);
-    var fig = im[0], pic = im[1], AC = C[4], fx = 80, fy = 120, fw = W - 160, fh = 690;
+    var fig = im[0], pic = im[1], AC = C[4], fx = 80, fy = 120, fw = W - 160, fh = 762;
     function txt(s, px, py, size, wt, col, al) { x.font = wt + ' ' + size + 'px ' + F; x.fillStyle = col; x.textAlign = al || 'center'; x.fillText(s, px, py); }
     function fit(s, max, size, wt) { do { x.font = wt + ' ' + size + 'px ' + F; } while (x.measureText(s).width > max && (size -= 2) > 22); return size; }
     // Metallrahmen je Stufe
@@ -2907,8 +2907,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (fig) {
       // Freigestellt: die Figur steht vor dem Rahmen
       x.save(); rr(x, fx, fy, fw, fh, 30); x.fillStyle = 'rgba(0,0,0,.16)'; x.fill(); x.restore(); win();
-      var dw = cut[1], dh = fig.height * dw / fig.width, top = cut[2] ? fy + 4 : 62, o = document.createElement('canvas'); o.width = W; o.height = 900; var ox = o.getContext('2d');
-      ox.drawImage(fig, (W - dw) / 2, top, dw, dh); var fd = ox.createLinearGradient(0, 735, 0, 850); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, '#000'); ox.globalCompositeOperation = 'destination-out'; ox.fillStyle = fd; ox.fillRect(0, 735, W, 165);
+      var dw = cut[1] * 1.1, dh = fig.height * dw / fig.width, top = cut[2] ? fy + 4 : 62, o = document.createElement('canvas'); o.width = W; o.height = 900; var ox = o.getContext('2d');
+      ox.drawImage(fig, (W - dw) / 2, top, dw, dh); var fe = Math.min(895, top + dh), fd = ox.createLinearGradient(0, fe - 95, 0, fe); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(1, '#000'); ox.globalCompositeOperation = 'destination-out'; ox.fillStyle = fd; ox.fillRect(0, fe - 95, W, 995 - fe);
       x.save(); if (cut[2]) { x.beginPath(); x.rect(0, fy + 4, W, 900); x.clip(); } x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 34; x.shadowOffsetY = 8; x.drawImage(o, 0, 0); x.restore();
     } else {
       x.save(); rr(x, fx, fy, fw, fh, 30); x.clip();
@@ -2917,7 +2917,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       x.restore(); win();
     }
     // Dunkles Feld unten: Schrift hebt sich auf jeder Karte ab
-    var dg = x.createLinearGradient(0, 640, 0, 850); dg.addColorStop(0, C[3] + '00'); dg.addColorStop(.75, C[3] + 'E6'); dg.addColorStop(1, C[3]); x.fillStyle = dg; x.fillRect(0, 640, W, H - 640);
+    var dg = x.createLinearGradient(0, 740, 0, 905); dg.addColorStop(0, C[3] + '00'); dg.addColorStop(.75, C[3] + 'E6'); dg.addColorStop(1, C[3]); x.fillStyle = dg; x.fillRect(0, 740, W, H - 740);
     x.save(); x.globalAlpha = .09; x.strokeStyle = AC; x.lineWidth = 2; for (var hy = 880, hr = 0; hy < H; hy += 52, hr++) for (var hx = (hr % 2) * 30; hx < W + 60; hx += 60) { x.beginPath(); for (var q = 0; q < 6; q++) { var an = Math.PI / 3 * q + Math.PI / 6; x.lineTo(hx + 30 * Math.cos(an), hy + 30 * Math.sin(an)); } x.closePath(); x.stroke(); } x.restore();
     x.restore();
     rr(x, 32, 32, W - 64, H - 64, 42); x.lineWidth = 3; x.strokeStyle = 'rgba(0,0,0,.35)'; x.stroke();
@@ -2927,8 +2927,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     // Anlass und Stufe
     var lab = EDN[ed].toUpperCase(), lsz = fit(lab, 270, 30, 800), lw = x.measureText(lab).width + 40; rr(x, W - 76 - lw, 62, lw, 52, 26); x.fillStyle = C[3]; x.fill(); x.lineWidth = 3; x.strokeStyle = mg; x.stroke(); txt(lab, W - 76 - lw / 2, 62 + 26 + lsz * .36, lsz, 800, AC);
     x.save(); x.shadowColor = 'rgba(0,0,0,.7)'; x.shadowBlur = 12; txt(TSTARS[t], W - 104, 168, 34, 700, '#FFFFFF', 'right'); x.restore();
-    // Gegner oder Turnier
-    var nm = solo ? g.opp : 'gegen ' + g.opp, ns = fit(nm, 850, 84, 800), ng = x.createLinearGradient(0, 760, 0, 880); ng.addColorStop(0, '#FFFFFF'); ng.addColorStop(1, AC); x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 18; x.shadowOffsetY = 5; txt(nm, W / 2, 866, ns, 800, ng); x.restore();
     // Wappen und Ergebnis
     function crest(img, nme, cx) {
       rr(x, cx - 66, 912, 132, 132, 30); x.fillStyle = '#FFFFFF'; x.fill();
@@ -2936,7 +2934,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     }
     crest(im[2], own, solo ? 250 : 190); if (!solo) crest(im[3], g.opp, 810);
     if (solo) txt('1. PLATZ', 590, 1016, 104, 800, '#FFFFFF'); else txt(cardScore(g), W / 2, 1022, fit(cardScore(g), 440, 124, 800), 800, '#FFFFFF');
-    var inf = [fmtD(g.date), VL[venue(g)], own].filter(Boolean).join('  ·  '); txt(inf, W / 2, 1112, fit(inf, 840, 32, 600), 600, '#FFFFFF');
+    var vs = solo ? g.opp : 'gegen ' + g.opp; txt(vs, W / 2, 1096, fit(vs, 840, 40, 800), 800, AC);
+    var inf = [fmtD(g.date), VL[venue(g)], own].filter(Boolean).join('  ·  '); txt(inf, W / 2, 1136, fit(inf, 840, 28, 600), 600, '#FFFFFF');
     // Werte: nur, was eingetragen ist
     var num = g.number || ((state.seasons || {})[g.season || seasonOf(g.date)] || {}).number || state.number, cells = [];
     if (inGoal(g) && gConc(g) != null) cells.push(['geg', gConc(g), 'Gegentore']); if (g.pens) cells.push(['elf', g.pens, 'Elfer gehalten']); if (g.goals) cells.push(['tor', g.goals, g.goals === 1 ? 'Tor' : 'Tore']); if (g.assists) cells.push(['vor', g.assists, 'Vorlagen']);
