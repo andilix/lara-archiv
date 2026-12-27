@@ -645,6 +645,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mph.one { grid-template-columns: 1fr; } .mph.one .thumb { aspect-ratio: 4 / 3; border-radius: 22px; }
 .madd { position: relative; display: inline-flex; width: max-content; align-items: center; min-height: 44px; margin-top: 6px; color: var(--accent); font-weight: 700; font-size: 15px; cursor: pointer; }
 .madd input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; } .madd:focus-within { outline: 3px solid var(--accent); border-radius: 8px; }
+.kbtn { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 84px; padding: 12px 18px; border: 0; border-radius: 22px; background: linear-gradient(110deg, #A3121F 0, #C3122B 55%, #D63A2F 100%); color: #fff; font: inherit; text-align: left; box-shadow: var(--shadow); cursor: pointer; overflow: hidden; }
+.kbtn:active { filter: brightness(.93); } .kbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.kbtn .kc { flex: none; width: 46px; height: 62px; border-radius: 8px; transform: rotate(-7deg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border: 2px solid rgba(255,255,255,.85); box-shadow: 0 6px 14px rgba(40,0,6,.4); font-family: var(--font-display); font-size: 21px; font-weight: 800; line-height: 1; color: #2A1A08; background: linear-gradient(150deg, #F3D2B0, #C98A55); }
+.kbtn .kc svg { width: 14px; height: 14px; }
+.kbtn .kc.k-g { background: linear-gradient(150deg, #FFF0B8, #E3B23C); } .kbtn .kc.k-s { background: linear-gradient(150deg, #FFFFFF, #B9C0C9); } .kbtn .kc.k-h, .kbtn .kc.k-c { color: #fff; background: linear-gradient(150deg, #4A3A6B, #17121F); }
+.kbtn .kt { flex: 1; min-width: 0; } .kbtn b { display: block; font-size: 17px; font-weight: 800; line-height: 1.25; } .kbtn small { display: block; margin-top: 3px; font-size: 14px; line-height: 1.3; }
+.kbtn .kp { flex: none; width: 20px; height: 20px; }
 .macts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; }
 .macts button { min-height: 44px; display: flex; align-items: center; gap: 7px; border: 0; border-radius: 12px; background: none; color: var(--muted); font: inherit; font-weight: 600; font-size: 14px; padding: 0 12px; cursor: pointer; } .macts button:active { background: var(--tint); }
 .macts svg { width: 17px; height: 17px; flex: none; } .macts button:focus-visible { outline: 3px solid var(--accent); outline-offset: -2px; }
@@ -3497,6 +3504,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += '<p class="mh-d">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</p></section>';
     var facts = [[VL[venue(g)] || 'Ort', ort ? '<a href="' + esc(mapUrl(ort)) + '" target="_blank" rel="noopener" aria-label="' + esc(ort) + ' auf der Karte öffnen">' + esc(ort) + '</a>' : ''], ['Belag', esc(g.surface || '')], ['Wetter', esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(', '))], ['Anfahrt', g.km != null ? esc(g.km + ' km') : '']].filter(function (x) { return x[1]; });
     if (facts.length) h += '<dl class="mfacts">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
+    if (isCard(g)) { var kt = cardTier(g); h += '<button type="button" class="kbtn keep" data-act="card" data-id="' + esc(g.id) + '"><span class="kc num k-' + kt + '" aria-hidden="true">' + cardRating(g) + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z"/></svg></span><span class="kt"><b>' + esc((state.child || 'Lara') + 's Sammelkarte') + '</b><small>' + TIERN[kt] + ' · Wertung ' + cardRating(g) + '</small></span><svg class="kp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>'; }
     var tiles = [['Tore', g.goals], ['Vorlagen', g.assists], ['Gegentore', g.conceded], ['Elfer gehalten', g.pens], ['Elfer vergeben', g.pgiven], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : null], ['Spiele gespielt', g.gp != null ? g.gp + (g.gt != null ? '/' + g.gt : '') : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
     if (tiles.length || g.pos || g.card || g.min != null) {
       h += '<section><h2>' + esc(state.child || 'Lara') + '</h2><div class="mlara">';
@@ -3513,7 +3521,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var rows = [['Verein', tour ? own : ''], ['Besonderes', g.event], ['Details', g.eventText], ['Notiz', g.note]].filter(function (x) { return x[1] !== '' && x[1] != null; });
     if (rows.length) h += '<dl class="info">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>';
     var acts = [];
-    if (isCard(g)) acts.push(['card', 'Karte', 'cards']);
     if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Bericht', 'yearbook']);
     h += rkSection(g);
     if (!played(g) && !g.nogame) h += oppPreview(g);
