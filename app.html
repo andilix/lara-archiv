@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'e9d555d78f86855e') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '9eb2aea05fcf8c5f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -4121,7 +4121,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       return '<div><div class="lu-t">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '') + '<span>' + esc(nm) + '</span></div><ul>' + st.map(li).join('') + '</ul>' + (er.length ? '<h3>Ersatz</h3><ul>' + er.map(li).join('') + '</ul>' : '') + (T.coach ? '<h3>Trainer</h3><ul><li style="grid-template-columns:1fr;min-height:0">' + esc(T.coach) + '</li></ul>' : '') + '</div>';
     };
     var f = [X.round || '', X.stadium || '', X.ref ? 'Schiedsrichter ' + X.ref : '', X.spect ? X.spect + ' Zuschauer' : ''].filter(Boolean);
-    return '<section><details class="lu"><summary><b>Aufstellung</b><span>Beide Teams</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || (aw ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || (aw ? cr.own : cr.opp)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</details></section>';
+    return '<section><details class="lu"><summary><b>Aufstellung</b><span>Beide Teams</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || ((X.homeName ? X.homeName === g.opp : aw) ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || ((X.awayName ? X.awayName === g.opp : !aw) ? cr.opp : cr.own)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</details></section>';
   }
   function renderInfo() {
     var g = state.games.find(function (x) { return x.id === editId; });
