@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'b46f4bfce97beb26') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e9d555d78f86855e') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -882,7 +882,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function awayG(g) { return venue(g) === 'away'; }
   function scoreHA(g, sep) { sep = sep || ':'; return awayG(g) ? g.tg + sep + g.og : g.og + sep + g.tg; }
   function played(g) { return Number.isInteger(g.og) && Number.isInteger(g.tg); }
-  function isOpen(g) { return !played(g) && !g.nogame; }
+  // Vergangenes Spiel ohne Ergebnis, bei dem Lara verletzt war: kein offenes Spiel
+  function isHurt(g) { return g.pos === 'Verletzung' && !played(g) && !g.nogame && !isT(g.comp) && g.date < today(); }
+  function isOpen(g) { return !played(g) && !g.nogame && !isHurt(g); }
   function result(g) { return g.og > g.tg ? 'W' : g.og < g.tg ? 'L' : 'D'; }
   var RL = { W: 'Sieg', D: 'Unentschieden', L: 'Niederlage' };
   function cmp(a, b) { return (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')); }
@@ -924,7 +926,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = all.filter(fgame);
     var missing = list.filter(function (g) { return isOpen(g) && !isT(g.comp) && g.date < t; });
     var upcoming = list.filter(function (g) { return isOpen(g) && g.date >= t; });
-    var done = list.filter(function (g) { return played(g) || g.nogame || (isT(g.comp) && g.date < t); }).reverse();
+    var done = list.filter(function (g) { return played(g) || g.nogame || isHurt(g) || (isT(g.comp) && g.date < t); }).reverse();
     var row = function (g) { return gameRow(g, isEx); };
     var mrows = function (arr) { var lm = '', o = ''; arr.forEach(function (g) { var m = g.date.slice(0, 7); if (m !== lm) { lm = m; o += '<div class="mdiv">' + dt(g.date).toLocaleDateString('de-AT', { month: 'long', year: 'numeric' }) + '</div>'; } o += row(g); }); return o; };
     var h = '';
@@ -2240,7 +2242,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       });
       if (lightbox) h += lbHtml();
     } else {
-      var up = list.filter(function (g) { return isOpen(g) && g.date >= t; }), done = list.filter(function (g) { return played(g) || (isT(g.comp) && g.date < t); }).reverse();
+      var up = list.filter(function (g) { return isOpen(g) && g.date >= t; }), done = list.filter(function (g) { return played(g) || isHurt(g) || (isT(g.comp) && g.date < t); }).reverse();
       if (!up.length && !done.length) h += '<div class="empty">Noch keine Spiele eingetragen.</div>';
       if (up.length) h += '<section><h2>Nächste Spiele</h2><div class="list">' + up.map(famRow).join('') + '</div></section>';
       if (done.length) h += '<section><h2>Ergebnisse</h2><div class="list">' + done.map(famRow).join('') + '</div></section>';
@@ -4133,7 +4135,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var h = '<section class="mh"><div class="mh-bar"><button class="mh-b" data-act="cancel" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + (g.star ? '★ ' : '') + esc([g.comp, g.age].filter(Boolean).join(' · ')) + '<small>Saison ' + esc(g.season || seasonOf(g.date)) + '</small></span>' +
       '<div class="mh-r"><button type="button" class="mh-b keep" data-act="share" aria-label="Teilen" title="Teilen">' + hubIc('share') + '</button><button type="button" class="mh-b keep" data-act="shareimg" aria-label="Als Bild" title="Als Bild">' + hubIc('img') + '</button>' + (viewOnly ? '' : '<button class="mh-b" data-act="editform" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>') + '</div></div>';
     if (tour) h += '<div class="mh-tour"><strong class="num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</strong><b>' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</b></div>';
-    else h += '<div class="mh-g">' + side(true) + '<div class="mh-s">' + (played(g) && !g.nogame ? '<strong class="num">' + scoreHA(g) + '</strong><em class="' + r + '">' + RL[r] + '</em>' : '<strong class="gg">' + (!g.nogame && g.time ? esc(g.time) : 'gegen') + '</strong>' + (g.nogame ? '<em>Kein Spiel</em>' : g.date < today() ? '<em>Ergebnis fehlt</em>' : '')) + '</div>' + side(false) + '</div>';
+    else h += '<div class="mh-g">' + side(true) + '<div class="mh-s">' + (played(g) && !g.nogame ? '<strong class="num">' + scoreHA(g) + '</strong><em class="' + r + '">' + RL[r] + '</em>' : '<strong class="gg">' + (!g.nogame && g.time ? esc(g.time) : 'gegen') + '</strong>' + (g.nogame ? '<em>Kein Spiel</em>' : isHurt(g) ? '<em>Lara verletzt</em>' : g.date < today() ? '<em>Ergebnis fehlt</em>' : '')) + '</div>' + side(false) + '</div>';
     h += '<p class="mh-d">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</p></section>';
     var facts = [[VL[venue(g)] || 'Ort', ort ? '<a href="' + esc(mapUrl(ort)) + '" target="_blank" rel="noopener" aria-label="' + esc(ort) + ' auf der Karte öffnen">' + esc(ort) + '</a>' : ''], ['Belag', esc(g.surface || '')], ['Wetter', esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(', '))], ['Anfahrt', g.km != null ? esc(g.km + ' km') : '']].filter(function (x) { return x[1]; });
     if (facts.length) h += '<dl class="mfacts">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
@@ -4159,7 +4161,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var acts = [];
     if (dl && (g.sheet || g.sbx || SHEETS[g.id])) acts.push(['sheet', 'Bericht', 'yearbook']);
     h += rkSection(g);
-    if (!played(g) && !g.nogame) h += oppPreview(g);
+    if (!played(g) && !g.nogame && !isHurt(g)) h += oppPreview(g);
     if (Array.isArray(g.gz) && gzSum(g.gz)) h += gzSection([g], 'Wo die Gegentore reingingen');
     if (!g.nogame && g.date <= today()) h += diarySection(g);
     h += scoutSection(g);
@@ -4407,6 +4409,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (g.nogame) right = '<span class="pill">Kein Spiel</span>';
     else if (played(g)) right = '<div class="score num"><span>' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + {W:'S',D:'U',L:'N'}[result(g)] + '</span></div>';
     else if (isT(g.comp) && g.date < today()) right = g.rank ? '<span class="score num"><span>' + g.rank + '.</span></span>' : '<span class="pill">Turnier</span>';
+    else if (isHurt(g)) right = '<span class="pill">Verletzt</span>';
     else if (g.date < today()) right = '<span class="missing">Ergebnis fehlt</span>';
     else right = '<span class="time num">' + esc(g.time || '') + '</span>';
     var inner = '<div class="date"><div class="d num">' + pad(d.getDate()) + '</div><div class="m">' + d.toLocaleDateString('de-AT', { month: 'short' }).replace('.', '') + '</div><div class="y">' + d.getFullYear() + '</div></div>' +
