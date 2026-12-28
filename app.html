@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'f8ca6d0f97cc0032') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '93256d12a8f37d71') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -50,7 +50,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
 <style>
 /* Layout: one calm column built for the phone. Soft rounded cards on a cool off-white ground, a segmented tab control, a green-to-teal match hero with a faint centre circle, heavy rounded numerals. */
 :root {
@@ -276,9 +276,9 @@ tr.cur th, tr.cur td { background: var(--tint); }
 .mast { border-bottom: 3px double var(--fg); padding-bottom: 10px; margin-bottom: 14px; text-align: center; }
 .mt1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: clamp(26px, 8vw, 38px); line-height: 1.05; letter-spacing: -.01em; }
 .mt2 { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 6px; }
-.np h3 { font-family: Georgia, "Times New Roman", serif; font-size: 20px; line-height: 1.15; margin: 0 0 6px; }
+.np h3 { font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; font-size: 20px; line-height: 1.15; margin: 0 0 6px; }
 .np.lead h3 { font-size: clamp(24px, 7vw, 32px); }
-.np p { margin: 0 0 8px; font-family: Georgia, "Times New Roman", serif; font-size: 16px; line-height: 1.55; }
+.np p { margin: 0 0 8px; font-size: 16px; line-height: 1.55; }
 .np .nps { font-family: inherit; font-weight: 600; color: var(--muted); font-size: 15px; }
 .np.lead { border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 12px; }
 .npcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px 22px; margin-top: 8px; }
@@ -676,23 +676,23 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mg-nav { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; margin-top: 6px; } .mg-nav .mdy-b { min-height: 54px; } .mg-pr { display: flex; gap: 4px; } .mg-pr i { flex: 1; height: 3px; border-radius: 3px; background: var(--line); } .mg-pr i.on { background: var(--accent); }
 @media (min-width: 600px) { .mg-hero { min-height: 290px; } .mg-hero > img { right: 0; } .mg-hero > span { width: 47%; padding-left: 28px; } .mg-hero small { max-width: none; } .mg-hero em { display: block; max-width: 270px; margin-top: 12px; font-size: 14.5px; line-height: 1.45; } .mg-hero::before { clip-path: polygon(0 0, 60% 0, 46% 100%, 0 100%); } .mg-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mg-c { grid-template-columns: minmax(0, 1fr); align-content: start; } .mg-c > img { height: 108px; min-height: 0; } .mg-c > span { align-content: start; } .mg-m { grid-template-columns: 1fr 1fr; align-items: start; } }
 /* Fußballzeitung */
-.zt { display: grid; gap: 18px; --zf: "Source Serif 4", Georgia, "Times New Roman", serif; }
-.zt-s { position: relative; margin: 6px 3px 8px; padding: 16px 16px 12px; background: #FBF8F1; color: #191516; box-shadow: 0 1px 3px rgba(40, 20, 10, .25), 0 16px 34px rgba(60, 30, 20, .16); display: grid; gap: 14px; container-type: inline-size; }
+.zt { display: grid; gap: 18px; --zf: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif; }
+.zt-s { position: relative; margin: 6px 3px 8px; padding: 16px 16px 12px; background: #FBF8F1; color: #191516; box-shadow: 0 1px 3px rgba(40, 20, 10, .25), 0 16px 34px rgba(60, 30, 20, .16); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; container-type: inline-size; }
 .zt-s::before, .zt-s::after { content: ""; position: absolute; z-index: -1; inset: 0; background: #F0EADD; box-shadow: 0 1px 3px rgba(40, 20, 10, .3); } .zt-s::before { transform: rotate(.12deg) translate(4px, 3px); } .zt-s::after { transform: rotate(-.12deg) translate(-4px, 5px); background: #F5F0E5; } .zt { isolation: isolate; }
-.zt-m { margin: 0; font-family: var(--zf); font-weight: 700; font-size: 10.6cqw; line-height: 1; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: #191516; }
-.zt-d { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0 5px; border-top: 1px solid #C3122B; border-bottom: 3px solid #B3182B; font-family: var(--zf); font-size: clamp(11.5px, 3.75cqw, 14.5px); white-space: nowrap; line-height: 1.3; margin-top: -4px; }
-.zt-l { display: grid; gap: 8px; } .zt-l h2, .zt-s h2.zt-h { margin: 0; padding: 0 !important; border: 0 !important; font-family: var(--zf) !important; font-weight: 700 !important; font-size: clamp(29px, 9cqw, 48px) !important; line-height: 1.06; letter-spacing: -.02em !important; color: #191516 !important; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; } .zt-l .su { margin: 0; font-family: var(--zf); font-size: 17.5px; line-height: 1.35; }
+.zt-m { margin: 0; font-family: var(--zf); font-weight: 800; font-size: 11.9cqw; line-height: 1; letter-spacing: -.02em; text-align: center; white-space: nowrap; color: #191516; }
+.zt-d { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0 5px; border-top: 1px solid #C3122B; border-bottom: 3px solid #B3182B; font-weight: 600; font-size: clamp(10.5px, 3.5cqw, 14.5px); white-space: nowrap; line-height: 1.3; margin-top: -4px; }
+.zt-l { display: grid; gap: 8px; } .zt-l h2, .zt-s h2.zt-h { margin: 0; padding: 0 !important; border: 0 !important; font-family: var(--zf) !important; font-weight: 800 !important; font-size: clamp(29px, 9cqw, 48px) !important; line-height: 1.06; letter-spacing: -.02em !important; color: #191516 !important; text-wrap: balance; overflow-wrap: break-word; hyphens: auto; } .zt-l .su { margin: 0; font-family: inherit; font-size: 16px; line-height: 1.35; }
 .zt-g { display: grid; gap: 12px; } .zt-ph { margin: 0; } .zt-ph button { display: block; width: 100%; padding: 0; border: 0; background: none; } .zt-ph img { display: block; width: 100%; aspect-ratio: 7/4; object-fit: cover; } .zt-ph figcaption { font-size: 12px; color: #6B6160; margin-top: 4px; }
-.zt-b { border: 1px solid #E4DACB; background: #FDFBF6; padding: 7px; } .zt-b > b { display: block; background: #B3182B; color: #fff; text-align: center; font-size: 14px; font-weight: 700; padding: 6px 8px; } .zt-b > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; text-align: center; padding: 10px 2px 5px; font-weight: 700; font-size: 14.5px; line-height: 1.2; } .zt-b strong { font-family: var(--zf); font-size: 33px; line-height: 1; white-space: nowrap; } .zt-b span { overflow-wrap: break-word; hyphens: auto; } .zt-b.t > div { grid-template-columns: 1fr; gap: 4px; }
-.zt-x { font-family: var(--zf); font-size: 17px; line-height: 1.5; } .zt-x p { margin: 0 0 10px; } .zt-x p:last-child { margin: 0; } .zt-x.dc p:first-child::first-letter { font-size: 3.1em; line-height: .84; float: left; padding: 3px 7px 0 0; font-weight: 700; color: #B3182B; }
+.zt-b { border: 1px solid #E4DACB; background: #FDFBF6; padding: 7px; } .zt-b > b { display: block; background: #B3182B; color: #fff; text-align: center; font-size: 14px; font-weight: 700; padding: 6px 8px; } .zt-b > div { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; text-align: center; padding: 10px 2px 5px; font-weight: 700; font-size: 14.5px; line-height: 1.2; } .zt-b strong { font-family: var(--zf); font-weight: 800; font-size: 33px; line-height: 1; white-space: nowrap; } .zt-b span { overflow-wrap: break-word; hyphens: auto; } .zt-b.t > div { grid-template-columns: 1fr; gap: 4px; }
+.zt-x { font-family: inherit; font-size: 16px; line-height: 1.55; } .zt-x p { margin: 0 0 10px; } .zt-x p:last-child { margin: 0; } .zt-x.dc p:first-child::first-letter { font-size: 3.1em; line-height: .84; float: left; padding: 3px 7px 0 0; font-family: var(--zf); font-weight: 800; color: #B3182B; }
 .zt .zt-a { border: 0; background: none; padding: 0; min-height: 40px; color: #B3182B; font-weight: 700; font-size: 15px; justify-self: start; }
 .zt-w { border-top: 3px solid #B3182B; padding-top: 10px; } .zt-w h3 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; color: #191516; }
 .zt-w > button { display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; padding: 9px 0; border: 0; border-bottom: 1px solid #E4DACB; background: none; color: #191516; text-align: left; } .zt-w > button:last-of-type { border-bottom: 0; } .zt-w > button.n { grid-template-columns: 56px minmax(0, 1fr) auto; } .zt-w img { width: 84px; height: 56px; object-fit: cover; border-radius: 5px; display: block; } .zt-w b { display: block; font-size: 15.5px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; } .zt-w small { display: block; font-size: 13.5px; line-height: 1.35; color: #5B5251; margin-top: 2px; } .zt-w i { font-style: normal; font-size: 13.5px; white-space: nowrap; color: #3C3433; } .zt-w i em { font-style: normal; color: #B3182B; font-weight: 800; padding-left: 4px; }
-.zt-f { display: flex; justify-content: space-between; border-top: 1px solid #C3122B; padding-top: 7px; font-family: var(--zf); font-size: 12.5px; } .zt-f b { letter-spacing: -.01em; }
-.zt-k { margin: 0; font-size: 13.5px; font-weight: 700; color: #B3182B; } .zt-ft { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; border-top: 1px solid #E4DACB; border-bottom: 1px solid #E4DACB; padding: 10px 0; } .zt-ft div { display: flex; flex-direction: column-reverse; } .zt-ft dd { margin: 0; font-family: var(--zf); font-weight: 700; font-size: 21px; line-height: 1.15; } .zt-ft dt { font-size: 12.5px; color: #6B6160; }
+.zt-f { display: flex; justify-content: space-between; border-top: 1px solid #C3122B; padding-top: 7px; font-size: 12.5px; } .zt-f b { letter-spacing: -.01em; }
+.zt-k { margin: 0; font-size: 13.5px; font-weight: 700; color: #B3182B; } .zt-ft { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; border-top: 1px solid #E4DACB; border-bottom: 1px solid #E4DACB; padding: 10px 0; } .zt-ft div { display: flex; flex-direction: column-reverse; } .zt-ft dd { margin: 0; font-family: var(--zf); font-weight: 800; font-size: 21px; line-height: 1.15; } .zt-ft dt { font-size: 12.5px; color: #6B6160; }
 .zt-p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .zt-p button { padding: 0; border: 0; background: none; } .zt-p img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
 .zt-r { display: grid; gap: 10px; } .zt-r p { margin: 0; } .zt-r .btn { width: 100%; }
-@container (min-width: 520px) { .zt-m { font-size: 10.8cqw; } .zt-g.two { grid-template-columns: 1.5fr 1fr; align-items: start; } .zt-g.two .zt-x { font-size: 15.5px; line-height: 1.42; } }
+@container (min-width: 520px) {  .zt-g.two { grid-template-columns: 1.5fr 1fr; align-items: start; } .zt-g.two .zt-x { font-size: 15.5px; line-height: 1.42; } }
 /* Rückblick: ein Knopf, Menü von unten */
 .rkm-btn { position: fixed; right: max(16px, calc(50vw - 320px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 31; width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(163, 18, 31, .35); }
 .rkm-btn svg { width: 26px; height: 26px; }
@@ -1708,6 +1708,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (lightbox) h += lbHtml();
     return h + '</div>';
   }
+  async function zMast(bg, ink) { var F = '800 200px "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif', T = 'FUSSBALLZEITUNG'; try { await document.fonts.load('800 200px "Bricolage Grotesque"'); } catch (e) {} var c = document.createElement('canvas'), x = c.getContext('2d'); x.font = F; if ('letterSpacing' in x) x.letterSpacing = '-4px'; var m = x.measureText(T), k = 1800 / m.width; c.width = 1800; c.height = 215; x.fillStyle = bg; x.fillRect(0, 0, 1800, 215); x.scale(k, k); x.font = F; if ('letterSpacing' in x) x.letterSpacing = '-4px'; x.fillStyle = ink; x.textBaseline = 'alphabetic'; x.fillText(T, 0, 190 / k); return { d: c.toDataURL('image/jpeg', .92), w: 1800, h: 215 }; }
   async function zImg(src, ratio, max) { var im = await loadImg(src); if (!im) return null; var sw = im.naturalWidth || im.width, sh = im.naturalHeight || im.height, w0 = sw, h0 = sh; if (sw / sh > ratio) sw = sh * ratio; else sh = sw / ratio; var c = document.createElement('canvas'); c.width = Math.min(max, Math.round(sw)); c.height = Math.round(c.width / ratio); var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, (w0 - sw) / 2, (h0 - sh) / 2, sw, sh, 0, 0, c.width, c.height); return { d: c.toDataURL('image/jpeg', .86), w: c.width, h: c.height }; }
   async function runArticles(kind, id) {
     if (paperBusy || !sampleFn) return;
@@ -1742,24 +1743,24 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       P = MiniPdf(); pn = 1; y = 0;
       // Titelseite
       P.page(PAP); var g0 = I.lead, own0 = g0.club || state.team || 'Wir', ms = 100; ms = 100 * 180 / P.width('FUSSBALLZEITUNG', 100, 'TB');
-      P.text('FUSSBALLZEITUNG', 105, 31, ms, { font: 'TB', align: 'center', color: INK });
+      if (!ic.mast) ic.mast = await zMast(PAP, INK); P.image(ic.mast, 15, 13.2, 180, 180 * ic.mast.h / ic.mast.w);
       P.rect(15, 36, 180, 0.4, RED); P.text('Die Saisonzeitung', 15, 41.3, 10, { font: 'TR' }); P.text('Ausgabe ' + g0.date.slice(5, 7) + '/' + g0.date.slice(0, 4), 105, 41.3, 10, { font: 'TR', align: 'center' }); P.text(sn, 195, 41.3, 10, { font: 'TR', align: 'right' }); P.rect(15, 43.6, 180, 1.1, RED);
-      y = 58; var hz = 34, hh0 = zHead(g0), hw = P.wrap(hh0, hz, 'TB', 180); if (hw.length > 2) { hz = 27; hw = P.wrap(hh0, hz, 'TB', 180); }
+      y = 58; var hz = 31, hh0 = zHead(g0), hw = P.wrap(hh0, hz, 'TB', 180); if (hw.length > 2) { hz = 25; hw = P.wrap(hh0, hz, 'TB', 180); }
       hw.forEach(function (l) { P.text(l, 15, y, hz, TB); y += hz * 0.4; }); y -= hz * 0.4; y += 8; P.text(zSub(g0), 15, y, 13, { font: 'TR' }); y += 6;
       var gp = (g0.photos || [])[0], im0 = await pic(gp ? '/_blob/' + gp : ZTIMG, 1.6, 1400), top = y, iw = 110, ih = iw / 1.6; if (im0) P.image(im0, 15, top, iw, ih); P.text(gp ? fmtD(g0.date) + ' · ' + g0.opp : 'Symbolbild', 15, top + ih + 4, 7.5, { color: MUT });
       P.rect(130, top, 65, 31, '#FFFFFF', RULE); P.rect(132, top + 2, 61, 7.5, RED); P.text(P.wrap(own0 + ' – ' + (g0.comp || 'Spiel'), 9, true, 58)[0], 162.5, top + 7.1, 9, { bold: true, align: 'center', color: '#FFFFFF' });
       if (played(g0)) { P.text(scoreHA(g0), 162.5, top + 22.5, 24, { font: 'TB', align: 'center' }); [[awayG(g0) ? g0.opp : own0, 142], [awayG(g0) ? own0 : g0.opp, 183]].forEach(function (q) { var l = P.wrap(q[0], 8.5, true, 20).slice(0, 4); l.forEach(function (t, k) { P.text(t, q[1], top + 20.5 - (l.length - 1) * 1.9 + k * 3.8, 8.5, { bold: true, align: 'center' }); }); }); }
       else { P.text(g0.rank ? g0.rank + '. Platz' : 'Turnier', 162.5, top + 20, 22, { font: 'TB', align: 'center' }); if (g0.teams) P.text('von ' + g0.teams + ' Teams', 162.5, top + 26, 9, { align: 'center', color: MUT }); }
-      var ty = top + 37.5, wl = P.wrap(zText(g0).replace(/\s+/g, ' '), 10.8, 'TR', 65), nr = Math.max(0, Math.floor((top + ih + 3 - ty) / 4.9) + 1), rest = wl.slice(nr).join(' '); wl.slice(0, nr).forEach(function (l) { P.text(l, 130, ty, 10.8, { font: 'TR' }); ty += 4.9; }); y = top + ih + 11;
-      if (rest) { var rl = P.wrap(rest, 10.8, 'TR', 86), hf = Math.ceil(rl.length / 2); rl.forEach(function (l, k) { P.text(l, k < hf ? 15 : 109, y + (k < hf ? k : k - hf) * 4.9, 10.8, { font: 'TR' }); }); y += hf * 4.9 + 3; }
+      var ty = top + 37.5, wl = P.wrap(zText(g0).replace(/\s+/g, ' '), 9.8, 'TR', 65), nr = Math.max(0, Math.floor((top + ih + 3 - ty) / 4.9) + 1), rest = wl.slice(nr).join(' '); wl.slice(0, nr).forEach(function (l) { P.text(l, 130, ty, 9.8, { font: 'TR' }); ty += 4.9; }); y = top + ih + 11;
+      if (rest) { var rl = P.wrap(rest, 9.8, 'TR', 86), hf = Math.ceil(rl.length / 2); rl.forEach(function (l, k) { P.text(l, k < hf ? 15 : 109, y + (k < hf ? k : k - hf) * 4.9, 9.8, { font: 'TR' }); }); y += hf * 4.9 + 3; }
       P.rect(15, y, 180, 1, RED); y += 8; P.text('Weitere Artikel in dieser Ausgabe', 15, y, 13, { bold: true }); y += 5;
       var wa = I.pages.slice(1).filter(function (p) { return p[0] !== 'all'; }).map(function (p) { return p[1] ? [zHead(p[1]), zSub(p[1]), pgs[p[1].id], (p[1].photos || [])[0]] : [lead.h, lead.s || 'Der Leitartikel zur Saison', 2, null]; }); wa.push(['Alle Spielberichte', I.L.length + ' Spiele und Turniere', pgs.all, null]);
       for (var wi = 0; wi < wa.length; wi++) { if (y + 19 > 279) break; var ti = await pic(wa[wi][3] ? '/_blob/' + wa[wi][3] : MGIMG[1 + wi % 3], 1.8, 420); if (ti) P.image(ti, 15, y, 28.8, 16); P.text(P.wrap(wa[wi][0], 12, true, 122)[0], 48, y + 6.8, 12, { bold: true }); P.text(P.wrap(wa[wi][1], 10, 'TR', 122)[0], 48, y + 12, 10, { font: 'TR' }); if (wa[wi][2]) P.text('Seite ' + wa[wi][2], 195, y + 9, 10, { align: 'right', color: RED, bold: true }); P.rect(48, y + 17.4, 147, 0.2, RULE); y += 19; }
       newPage();
       if (lead) {
         P.wrap(lead.h, 25, 'TB', 180).forEach(function (l) { y += 4; P.text(l, 15, y, 25, TB); y += 6.5; }); if (lead.s) P.wrap(lead.s, 12.5, 'TR', 180).forEach(function (l) { P.text(l, 15, y, 12.5, { font: 'TR' }); y += 5.6; }); y += 3;
-        var ls = []; String(lead.t).split(/\n\s*\n/).forEach(function (p, pi) { if (pi) ls.push(''); P.wrap(p, 10.8, 'TR', 86).forEach(function (l) { ls.push(l); }); });
-        while (ls.length) { var mxl = Math.floor((276 - y) / 4.9), hl2 = Math.min(mxl, Math.ceil(ls.length / 2)), pt = ls.splice(0, hl2 * 2); pt.forEach(function (l, k) { if (l) P.text(l, k < hl2 ? 15 : 109, y + (k < hl2 ? k : k - hl2) * 4.9, 10.8, { font: 'TR' }); }); y += hl2 * 4.9 + 4; if (ls.length) newPage(); }
+        var ls = []; String(lead.t).split(/\n\s*\n/).forEach(function (p, pi) { if (pi) ls.push(''); P.wrap(p, 9.8, 'TR', 86).forEach(function (l) { ls.push(l); }); });
+        while (ls.length) { var mxl = Math.floor((276 - y) / 4.9), hl2 = Math.min(mxl, Math.ceil(ls.length / 2)), pt = ls.splice(0, hl2 * 2); pt.forEach(function (l, k) { if (l) P.text(l, k < hl2 ? 15 : 109, y + (k < hl2 ? k : k - hl2) * 4.9, 9.8, { font: 'TR' }); }); y += hl2 * 4.9 + 4; if (ls.length) newPage(); }
       }
       if (team) { var tw = 180, tth = tw * team.h / team.w; if (tth > 110) { tth = 110; tw = tth * team.w / team.h; } ensure(tth + 10); P.image(team, 105 - tw / 2, y, tw, tth); y += tth + 4; P.text('Das Team der ' + sn, 15, y, 7.5, { color: MUT }); y += 5; }
       // Zahlen
@@ -1786,12 +1787,12 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
         var dl0 = fdate(g) + ' · ' + (g.opp || '') + (played(g) ? ' · ' + scoreHA(g) : g.rank ? ' · ' + g.rank + '. Platz' : '');
         var hd = zHead(g);
         var tx = NOPLAY.indexOf(g.pos) >= 0 && !g.article ? 'Lara: ' + g.pos : zText(g).replace(/\s+/g, ' ');
-        var hl = P.wrap(hd, 13, 'TB', W2), bl = tx ? P.wrap(tx, 9.8, 'TR', W2) : [];
+        var hl = P.wrap(hd, 12, 'TB', W2), bl = tx ? P.wrap(tx, 9, 'TR', W2) : [];
         place(8 + hl.length * 5 + Math.min(bl.length, 4) * 4);
         pgs[g.id] = pn; P.text(dl0, X[c2], cyy[c2], 7.5, { bold: true, color: RED }); cyy[c2] += 4.5;
-        hl.forEach(function (l) { place(5); P.text(l, X[c2], cyy[c2], 13, TB); cyy[c2] += 5.3; });
+        hl.forEach(function (l) { place(5); P.text(l, X[c2], cyy[c2], 12, TB); cyy[c2] += 5.3; });
         cyy[c2] += 0.5;
-        bl.forEach(function (l) { place(4); P.text(l, X[c2], cyy[c2], 9.8, { font: 'TR' }); cyy[c2] += 4.4; });
+        bl.forEach(function (l) { place(4); P.text(l, X[c2], cyy[c2], 9, { font: 'TR' }); cyy[c2] += 4.4; });
         cyy[c2] += 2; P.rect(X[c2], cyy[c2] - 1, W2, 0.25, RULE); cyy[c2] += 4;
       });
       y = Math.max(cyy[0], cyy[1]);
@@ -2333,7 +2334,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function MiniPdf(o) {
     o = o || {}; var k = 72 / 25.4, PW = o.w || 210, PH = o.h || 297, W = PW * k, H = PH * k, pages = [], imgs = [], cur = null, mc = document.createElement('canvas').getContext('2d');
-    var TW = { TB: [250,333,555,500,500,1000,833,278,333,333,500,570,250,333,250,278,500,500,500,500,500,500,500,500,500,500,333,333,570,570,570,500,930,722,667,722,722,667,611,778,778,389,500,778,667,944,722,778,611,778,722,556,667,722,722,1000,722,722,667,333,278,333,581,500,333,500,556,444,556,444,333,500,556,278,333,556,278,833,556,500,556,556,444,389,333,556,500,722,500,500,444,394,220,394,520,350,500,350,333,500,500,1000,500,500,333,1000,556,333,1000,350,667,350,350,333,333,500,500,350,500,1000,333,1000,389,333,722,350,444,722,250,333,500,500,500,500,220,500,333,747,300,500,570,333,747,333,400,570,300,300,333,556,540,250,333,300,330,500,750,750,750,500,722,722,722,722,722,722,1000,722,667,667,667,667,389,389,389,389,722,722,778,778,778,778,778,570,778,722,722,722,722,722,611,556,500,500,500,500,500,500,722,444,444,444,444,444,278,278,278,278,500,556,500,500,500,500,500,570,500,556,556,556,556,500,556,500], TR: [250,333,408,500,500,833,778,180,333,333,500,564,250,333,250,278,500,500,500,500,500,500,500,500,500,500,278,278,564,564,564,444,921,722,667,667,722,611,556,722,722,333,389,722,611,889,722,722,556,722,667,556,611,722,722,944,722,722,611,333,278,333,469,500,333,444,500,444,500,444,333,500,500,278,278,500,278,778,500,500,500,500,333,389,278,500,500,722,500,500,444,480,200,480,541,350,500,350,333,500,444,1000,500,500,333,1000,556,333,889,350,611,350,350,333,333,444,444,350,500,1000,333,980,389,333,722,350,444,722,250,333,500,500,500,500,200,500,333,760,276,500,564,333,760,333,400,564,300,300,333,500,453,250,333,300,310,500,750,750,750,444,722,722,722,722,722,722,889,667,611,611,611,611,333,333,333,333,722,722,722,722,722,722,722,564,722,722,722,722,722,722,556,500,444,444,444,444,444,444,667,444,444,444,444,444,278,278,278,278,500,500,500,500,500,500,500,564,500,500,500,500,500,500,500,500] };
+    var TW = { TB: [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584,350,556,350,278,556,500,1000,556,556,333,1000,667,333,1000,350,611,350,350,278,278,500,500,350,556,1000,333,1000,556,333,944,350,500,667,278,333,556,556,556,556,280,556,333,737,370,556,584,333,737,333,400,584,333,333,333,611,556,278,333,333,365,556,834,834,834,611,722,722,722,722,722,722,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,556,556,556,556,556,278,278,278,278,611,611,611,611,611,611,611,584,611,611,611,611,611,556,611,556], TR: [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584,350,556,350,222,556,333,1000,556,556,333,1000,667,333,1000,350,611,350,350,222,222,333,333,350,556,1000,333,1000,500,333,944,350,500,667,278,333,556,556,556,556,260,556,333,737,370,556,584,333,737,333,400,584,333,333,333,556,537,278,333,333,365,556,834,834,834,611,667,667,667,667,667,667,1000,722,667,667,667,667,278,278,278,278,722,722,778,778,778,778,778,584,778,722,722,722,722,667,667,611,556,556,556,556,556,556,889,500,556,556,556,556,278,278,278,278,556,556,556,556,556,556,556,584,611,556,556,556,556,500,556,500] };
     var CP = { 8364: 128, 8218: 130, 8222: 132, 8230: 133, 8211: 150, 8212: 151, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149 };
     function enc(t) { var o = ''; t = String(t == null ? '' : t); for (var i = 0; i < t.length; i++) { var c = t.charCodeAt(i), m = c < 256 ? c : CP[c]; if (c === 9733) { o += '*'; continue; } m = m == null ? 63 : m; var ch = String.fromCharCode(m); o += (ch === '(' || ch === ')' || ch === '\\') ? '\\' + ch : ch; } return o; }
     function col(c, op) { var n = parseInt(c.slice(1), 16); return ((n >> 16 & 255) / 255).toFixed(3) + ' ' + ((n >> 8 & 255) / 255).toFixed(3) + ' ' + ((n & 255) / 255).toFixed(3) + ' ' + op + '\n'; }
@@ -2345,7 +2346,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       wrap: function (t, size, bold, maxW) { var ws = String(t).split(/\s+/), ls = [], c = ''; ws.forEach(function (w) { var tt = c ? c + ' ' + w : w; if (c && api.width(tt, size, bold) > maxW) { ls.push(c); c = w; } else c = tt; }); if (c) ls.push(c); return ls; },
       text: function (t, x, y, size, o) {
         o = o || {}; var w = api.width(t, size, o.font || o.bold, o.serif), xx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
-        cur.c += 'BT\n' + col(o.color || '#1C1314', 'rg') + '/' + (o.font === 'TB' ? 'F3' : o.font === 'TR' ? 'F4' : o.serif || o.bold ? 'F2' : 'F1') + ' ' + f(size) + ' Tf\n' + f(xx * k) + ' ' + f(H - y * k) + ' Td\n(' + enc(t) + ') Tj\nET\n';
+        cur.c += 'BT\n' + col(o.color || '#1C1314', 'rg') + '/' + (o.font === 'TB' ? 'F2' : o.font === 'TR' ? 'F1' : o.serif || o.bold ? 'F2' : 'F1') + ' ' + f(size) + ' Tf\n' + f(xx * k) + ' ' + f(H - y * k) + ' Td\n(' + enc(t) + ') Tj\nET\n';
       },
       rect: function (x, y, w, h, fill, stroke) { cur.c += (fill ? col(fill, 'rg') : '') + (stroke ? col(stroke, 'RG') + '0.6 w\n' : '') + f(x * k) + ' ' + f(H - (y + h) * k) + ' ' + f(w * k) + ' ' + f(h * k) + ' re ' + (fill && stroke ? 'B' : fill ? 'f' : 'S') + '\n'; },
       image: function (im, x, y, w, h) {
