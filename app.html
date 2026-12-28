@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '9d7c8fa499120289') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '6daa1a556657c90e') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -4179,11 +4179,11 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')], 1]]); }
   function vCanAdd() { return !viewOnly && !forcedRO && !family && !!assets; }
   function renderVideos() {
-    var all = vids().filter(function (v) { return curSeason === 'alle' || (vDate(v) ? (vGame(v) || {}).season || seasonOf(vDate(v)) : '') === curSeason; }), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
+    var all = vids(), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
     L = L.slice().sort(function (a, b) { return vSort === 'titel' ? a.t.localeCompare(b.t, 'de') : (vSort === 'alt' ? 1 : -1) * ((vDate(a) + (a.at || '')).localeCompare(vDate(b) + (b.at || ''))); });
     var h = header() + tabs() + photoSwitch() + '<div class="va"><div class="va-h"><h1>Videoarchiv</h1><p>Paraden, Elfmeter und Highlights von ' + esc(state.child || 'Lara') + ' an einem Ort.</p></div>';
     if (vCanAdd()) h += '<button type="button" class="mdy-b big" style="max-width:none" data-act="vnew">' + mgIc('play') + 'Video hinzufügen</button>';
-    if (!all.length) h += '<div class="va-e"><img src="' + ZTIMG + '" alt=""><b>' + (vids().length ? 'Keine Videos in dieser Saison' : 'Noch keine Videos') + '</b><p>' + (vids().length ? 'Wähle oben eine andere Saison oder „Alle Saisons“.' : vCanAdd() ? 'Kurze Clips bis 1 Minute. Längere Videos kannst du beim Hinzufügen zuschneiden.' : 'Sobald ein Clip da ist, erscheint er hier.') + '</p></div>';
+    if (!all.length) h += '<div class="va-e"><img src="' + ZTIMG + '" alt=""><b>' + 'Noch keine Videos' + '</b><p>' + (vCanAdd() ? 'Kurze Clips bis 1 Minute. Längere Videos kannst du beim Hinzufügen zuschneiden.' : 'Sobald ein Clip da ist, erscheint er hier.') + '</p></div>';
     else {
       h += '<div class="va-f" role="group" aria-label="Kategorie">' + ['Alle'].concat(VCAT).map(function (c) { return '<button type="button" class="keep" data-act="vcat" data-v="' + c + '" aria-pressed="' + (vCat === c) + '">' + c + '</button>'; }).join('') + '</div>';
       h += '<div class="va-n"><span class="num">' + L.length + (L.length === 1 ? ' Video' : ' Videos') + '</span><select id="v-sort" aria-label="Sortierung"><option value="neu"' + (vSort === 'neu' ? ' selected' : '') + '>Neueste zuerst</option><option value="alt"' + (vSort === 'alt' ? ' selected' : '') + '>Älteste zuerst</option><option value="titel"' + (vSort === 'titel' ? ' selected' : '') + '>Nach Titel</option></select></div>';
@@ -4271,7 +4271,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       var r = await assets.upload(blob, { type: (blob.type || 'video/mp4').split(';')[0] }); up.push(r.id); var pr = null; if (po) { try { pr = await assets.upload(po, { type: 'image/jpeg' }); up.push(pr.id); } catch (e) {} }
       var g = state.games.find(function (x) { return x.id === gid; }), d = g ? g.date : ymd(new Date(f.file.lastModified || Date.now()));
       state.videos = vids().concat([{ id: 'v' + Date.now().toString(36), a: r.id, poster: pr ? pr.id : '', m: (blob.type || 'video/mp4').split(';')[0], t: t || (cat === 'Paraden' ? 'Parade' : cat === 'Elfmeter' ? 'Elfmeter' : 'Highlight') + (g ? ' gegen ' + g.opp : ''), c: cat, g: gid, d: d, dur: Math.round(f.len * 10) / 10, size: blob.size, at: new Date().toISOString() }]);
-      persist(); URL.revokeObjectURL(f.url); vF = null; vBusy = false; vCat = 'Alle'; if (curSeason !== 'alle') curSeason = g ? g.season || seasonOf(g.date) : seasonOf(d); view = 'videos'; render(); window.scrollTo(0, 0);
+      persist(); URL.revokeObjectURL(f.url); vF = null; vBusy = false; vCat = 'Alle'; view = 'videos'; render(); window.scrollTo(0, 0);
     } catch (e) {
       dropAssets(up); vBusy = false; document.querySelectorAll('.vf input, .vf select, .vf button').forEach(function (el) { el.disabled = false; });
       vSay(e && e.code === 'too_large' ? 'Der Clip ist zu groß. Bitte kürzer schneiden.' : e && e.code === 'quota_or_state' ? 'Der Speicher der App ist voll.' : e && e.code ? 'Speichern hat nicht geklappt. Bitte noch einmal versuchen. (' + e.code + ')' : ((e && e.message) || 'Das hat nicht geklappt') + '.');
