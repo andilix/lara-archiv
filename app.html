@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'ada2e332ff554e70') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'b46f4bfce97beb26') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -4111,7 +4111,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var X = sheetOf(g); if (!X || !X.home || !X.away || !((X.home.players || []).length + (X.away.players || []).length)) return '';
     var ch = String(state.child || 'Lara'), cr = crestIds(g), aw = awayG(g);
     var li = function (p) {
-      var s = [p.pos ? esc(p.pos) : '', p.goals ? (p.goals > 1 ? p.goals + ' Tore' : '1 Tor') : '', p.cap ? 'Kapitänin' : '', p.in != null ? 'ab ' + p.in + '. Min.' : '', p.out != null ? 'bis ' + p.out + '. Min.' : ''].filter(Boolean).join(' · ');
+      var s = [p.pos ? esc(p.pos) : '', p.goals ? (p.goals > 1 ? p.goals + ' Tore' : '1 Tor') : '', p.cap ? 'Kapitänin' : '', p.in != null ? 'ab ' + p.in + '. Min.' : '', p.out != null ? 'bis ' + p.out + '. Min.' : '', p.sw ? (p.start ? 'ausgewechselt' : 'eingewechselt') : ''].filter(Boolean).join(' · ');
       return '<li' + (String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name) ? ' class="me"' : '') + '><i class="num">' + esc(String(p.n || '')) + '</i><span>' + esc(p.name || '') + (s ? '<small>' + s + '</small>' : '') + '</span></li>';
     };
     var col = function (T, nm, id) {
