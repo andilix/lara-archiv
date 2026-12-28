@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'e64fce3d93d0a5e1') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'ada2e332ff554e70') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -803,6 +803,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mfacts dt { font-size: 13px; color: var(--muted); } .mfacts dd { margin: 1px 0 0; font-weight: 700; font-size: 16px; line-height: 1.3; overflow-wrap: break-word; }
 .mfacts a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .lu { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 14px 14px; }
+.lu { padding: 0 14px; } .lu[open] { padding-bottom: 14px; } .lu summary { list-style: none; display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 0 4px; cursor: pointer; } .lu summary::-webkit-details-marker { display: none; }
+.lu summary b { font-size: 18px; font-weight: 800; letter-spacing: -.02em; flex: 1; } .lu summary span { color: var(--muted); font-size: 14px; } .lu summary svg { width: 22px; height: 22px; color: var(--accent); transition: transform .2s; } .lu[open] summary svg { transform: rotate(180deg); } .lu[open] .lu-g { padding-top: 12px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { .lu summary svg { transition: none; } }
 .lu-g { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .lu-g > div { min-width: 0; } .lu-g > div + div { border-left: 1px solid var(--line); padding-left: 14px; }
 .lu-t { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 6px; font-weight: 800; font-size: 15px; line-height: 1.2; } .lu-t span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } .lu-t img { width: 30px; height: 30px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; }
 .lu ul { list-style: none; margin: 0; padding: 0; } .lu li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; padding: 5px 0; min-height: 42px; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
@@ -4116,7 +4119,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       return '<div><div class="lu-t">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '') + '<span>' + esc(nm) + '</span></div><ul>' + st.map(li).join('') + '</ul>' + (er.length ? '<h3>Ersatz</h3><ul>' + er.map(li).join('') + '</ul>' : '') + (T.coach ? '<h3>Trainer</h3><ul><li style="grid-template-columns:1fr;min-height:0">' + esc(T.coach) + '</li></ul>' : '') + '</div>';
     };
     var f = [X.round || '', X.stadium || '', X.ref ? 'Schiedsrichter ' + X.ref : '', X.spect ? X.spect + ' Zuschauer' : ''].filter(Boolean);
-    return '<section><h2>Aufstellung</h2><div class="lu"><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || (aw ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || (aw ? cr.own : cr.opp)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</div></section>';
+    return '<section><details class="lu"><summary><b>Aufstellung</b><span>Beide Teams</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || (aw ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || (aw ? cr.own : cr.opp)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</details></section>';
   }
   function renderInfo() {
     var g = state.games.find(function (x) { return x.id === editId; });
