@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '93256d12a8f37d71') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '7e7cce3c41994ee8') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -693,6 +693,19 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .zt-p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .zt-p button { padding: 0; border: 0; background: none; } .zt-p img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
 .zt-r { display: grid; gap: 10px; } .zt-r p { margin: 0; } .zt-r .btn { width: 100%; }
 @container (min-width: 520px) {  .zt-g.two { grid-template-columns: 1.5fr 1fr; align-items: start; } .zt-g.two .zt-x { font-size: 15.5px; line-height: 1.42; } }
+/* Videoarchiv */
+.va-sw { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: var(--surface2); } .va-sw button { border: 0; background: none; min-height: 44px; border-radius: 12px; font-weight: 700; font-size: 15px; color: var(--muted); } .va-sw button[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px rgba(40, 12, 14, .12); }
+.va { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; } .va-h h1 { margin: 0; font-family: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif; font-weight: 800; font-size: 31px; line-height: 1.1; letter-spacing: -.02em; color: var(--accent); } .va-h p { margin: 6px 0 0; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.va-f { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px; scrollbar-width: none; } .va-f::-webkit-scrollbar { display: none; } .va-f button { flex: none; min-height: 42px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); font-weight: 700; font-size: 14.5px; } .va-f button[aria-pressed="true"] { background: linear-gradient(120deg, #7A0D1A, #A3121F); border-color: transparent; color: #fff; }
+.va-n { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14.5px; } .va-n span { white-space: nowrap; } .va-n select { width: auto; font: inherit; font-weight: 700; font-size: 14px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--fg); }
+.va-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .va-c { display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--surface); color: var(--fg); text-align: left; box-shadow: var(--shadow); } .va-p { position: relative; display: block; width: 100%; aspect-ratio: 16/9.6; background: #2A1114; } .va-p img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.va-p i { position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%; background: rgba(20, 14, 14, .78); display: grid; place-items: center; } .va-p i::after { content: ""; border-left: 14px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-left: 4px; } .va-p em { position: absolute; right: 7px; bottom: 7px; padding: 2px 7px; border-radius: 7px; background: rgba(20, 14, 14, .82); color: #fff; font-style: normal; font-size: 12.5px; font-weight: 700; }
+.va-t { padding: 10px 11px 12px; display: grid; gap: 4px; justify-items: start; } .va-t b { font-size: 14.5px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em; overflow-wrap: break-word; hyphens: auto; } .va-t small { font-size: 12.5px; line-height: 1.35; color: var(--muted); } .va-t span { margin-top: 3px; padding: 3px 10px; border-radius: 99px; background: var(--tint); color: var(--accent); font-size: 12px; font-weight: 700; }
+.va-e { position: relative; overflow: hidden; border-radius: 22px; min-height: 230px; display: grid; align-content: end; padding: 20px; color: #fff; background: #3A0A12; isolation: isolate; } .va-e > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; } .va-e::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(60, 4, 12, .1), rgba(60, 4, 12, .9)); } .va-e b { font-size: 20px; line-height: 1.2; } .va-e p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.45; }
+.vf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; } .vf video { width: 100%; max-height: 46vh; border-radius: 16px; background: #000; display: block; } .vf label { display: grid; gap: 6px; font-weight: 700; font-size: 14.5px; } .vf input[type=text], .vf select { font: inherit; font-size: 16px; font-weight: 500; width: 100%; min-height: 48px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); } .vf input[type=range] { width: 100%; height: 32px; accent-color: var(--accent); }
+.vf-pick { display: grid; place-items: center; gap: 6px; min-height: 170px; border: 2px dashed var(--line); border-radius: 20px; background: var(--surface); text-align: center; padding: 16px; cursor: pointer; } .vf-pick svg { width: 38px; height: 38px; color: var(--accent); } .vf-pick small { font-weight: 500; color: var(--muted); font-size: 13.5px; } .vf-pick input { position: absolute; opacity: 0; width: 1px; height: 1px; } .vf-tr { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: var(--surface); } .vf-tr output { font-weight: 800; color: var(--accent); margin-left: 6px; } .vf-pg { height: 10px; border-radius: 9px; background: var(--surface2); overflow: hidden; } .vf-pg i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s; }
+.vp { position: fixed; inset: 0; z-index: 70; background: rgba(10, 4, 5, .96); color: #fff; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(18px + env(safe-area-inset-bottom, 0px)); } .vp-t { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 800; font-size: 17px; line-height: 1.25; } .vp-v { display: grid; place-items: center; min-height: 0; } .vp video { max-width: 100%; max-height: 100%; border-radius: 12px; background: #000; } .vp p { margin: 0; font-size: 14.5px; opacity: .9; } .vp .row { justify-content: center; } .vp .btn { color: #fff; background: rgba(255, 255, 255, .14); border-color: transparent; }
+@media (min-width: 600px) { .va-g { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Rückblick: ein Knopf, Menü von unten */
 .rkm-btn { position: fixed; right: max(16px, calc(50vw - 320px)); bottom: calc(80px + env(safe-area-inset-bottom, 0px)); z-index: 31; width: 56px; height: 56px; border-radius: 18px; border: 0; background: var(--accent); color: var(--accent-fg); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(163, 18, 31, .35); }
 .rkm-btn svg { width: 26px; height: 26px; }
@@ -1881,7 +1894,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Zum Beispiel ein falsches Ergebnis oder ein Tippfehler.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
       '<p class="rmsg" role="status">' + esc(repMsg) + '</p><div class="row"><button class="btn rsend" type="button" data-act="repsend">Senden</button><button class="btn" type="button" data-act="repclose">Abbrechen</button></div></div></div>';
   }
-  var VIEWNAMES = { start: 'Startseite', games: 'Spiele', ginfo: 'Spielansicht', trophies: 'Rückblick', stats: 'Statistik', opp: 'Gegner', photos: 'Fotos', squad: 'Kader', compare: 'Saisonvergleich', diary: 'Laras Tagebuch', comeback: 'Laras Comeback', map: 'Karriere-Landkarte', cards: 'Sammelkarten', card: 'Sammelkarte', timeline: 'Zeitstrahl', paper: 'Zeitung', recap: 'Saisonrückblick', report: 'Saisonbericht' };
+  var VIEWNAMES = { start: 'Startseite', games: 'Spiele', ginfo: 'Spielansicht', trophies: 'Rückblick', stats: 'Statistik', opp: 'Gegner', photos: 'Fotos', videos: 'Videoarchiv', squad: 'Kader', compare: 'Saisonvergleich', diary: 'Laras Tagebuch', comeback: 'Laras Comeback', map: 'Karriere-Landkarte', cards: 'Sammelkarten', card: 'Sammelkarte', timeline: 'Zeitstrahl', paper: 'Zeitung', recap: 'Saisonrückblick', report: 'Saisonbericht' };
   async function sendReport() {
     var ta = document.getElementById('rep-text'), txt = ta ? ta.value.trim() : '';
     if (!txt) { repMsg = 'Bitte zuerst beschreiben, was nicht stimmt.'; render(); return; }
@@ -2746,7 +2759,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function applyRestore(replace) {
     var p = pendingRestore; if (!p) return;
-    if (replace) state = { photo: state.photo || '', child: p.child, team: p.team, number: state.number || '', role: state.role || '', games: p.games, trainings: p.trainings, successes: p.successes || [], events: p.events || [], seasons: p.seasons || state.seasons || {}, squad: p.squad || [] };
+    if (replace) state = { videos: state.videos || [], diary: state.diary || [], scouts: state.scouts || [], papers: state.papers || {}, photo: state.photo || '', child: p.child, team: p.team, number: state.number || '', role: state.role || '', games: p.games, trainings: p.trainings, successes: p.successes || [], events: p.events || [], seasons: p.seasons || state.seasons || {}, squad: p.squad || [] };
     else {
       var gi = {}, ti = {};
       state.games.forEach(function (g) { gi[g.id] = 1; }); state.trainings.forEach(function (t) { ti[t.id] = 1; });
@@ -2909,7 +2922,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function addRow(ic, t, sub) { return '<span class="ga-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ic + '</svg></span><span class="ga-t"><b>' + t + '</b><small>' + sub + '</small></span>'; }
   function addSection(g) {
     var ed = !viewOnly && !forcedRO && !family, past = !g.nogame && g.date <= today(), opp = g.opp && !isT(g.comp) && !g.nogame, h = '';
-    if (!viewOnly && assets) h += '<label class="ga">' + addRow('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>', 'Fotos', 'Bilder vom Spiel hinzufügen') + '<input type="file" id="gi-photo" accept="image/*" multiple aria-label="Fotos hinzufügen"></label><p class="foot ga-m" id="gi-msg" role="status"></p>';
+    if (!viewOnly && assets) h += '<label class="ga">' + addRow('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.500" cy="10" r="1.500"/><path d="M4 17l5-4 3 2 4-4 5 5"/>', 'Fotos', 'Bilder vom Spiel hinzufügen') + '<input type="file" id="gi-photo" accept="image/*" multiple aria-label="Fotos hinzufügen"></label><p class="foot ga-m" id="gi-msg" role="status"></p>' + (past ? '<button type="button" class="ga" data-act="vnew" data-id="' + esc(g.id) + '">' + addRow('<rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 11l5-3v8l-5-3"/>', 'Video', 'Kurzen Clip hinzufügen') + '</button>' : '');
     if (past && canDiary()) h += '<button type="button" class="ga keep" data-act="dnew" data-ref="g:' + esc(g.id) + '">' + addRow('<path d="M6 3h12v18H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 3v18M11.500 8H15M11.500 12H15"/>', 'Tagebuch', 'Wie war das Spiel für Lara?') + '</button>';
     var nt = addRow('<path d="M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6zM12 9v6M9 12h6"/>', 'Gegnerinnen', 'Notiz zu einer Spielerin festhalten');
     if (opp && ed) h += '<details class="gad"><summary class="ga">' + nt + '</summary><form id="scform" data-opp="' + esc(g.opp) + '" data-d="' + esc(g.date) + '" novalidate><div class="scf"><label>Nr.<input type="text" id="sc-no" inputmode="numeric" maxlength="3" autocomplete="off"></label><label>Name (optional)<input type="text" id="sc-name" maxlength="40" autocomplete="off"></label><label style="grid-column:1/-1">Notiz<textarea id="sc-t" rows="2" maxlength="300" placeholder="z. B. schießt Elfer immer links unten"></textarea></label></div><div class="err" id="sc-err" role="alert"></div><div class="row"><button class="btn sm primary" type="submit">Notiz speichern</button></div></form></details>';
@@ -3985,6 +3998,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (g.moment) h += '<section><h2>Wichtiger Moment</h2><p class="mmom">' + esc(g.moment) + '</p></section>';
     var nph = (g.photos || []).length;
     if (nph) h += '<section><h2>Fotos</h2><div class="gallery mph' + (nph === 1 ? ' one' : '') + '">' + g.photos.map(function (id) { return '<button class="thumb" data-act="lightbox" data-id="' + id + '"><img loading="lazy" src="/_blob/' + id + '" alt="Foto vom Spiel gegen ' + esc(g.opp) + '"></button>'; }).join('') + '</div>' + '</section>';
+    h += vSection(g);
     if (g.video) h += '<div class="row"><a class="btn primary" href="' + esc(g.video) + '" target="_blank" rel="noopener noreferrer">Video ansehen</a></div>';
     var rows = [['Verein', tour ? own : ''], ['Besonderes', g.event], ['Details', g.eventText], ['Notiz', g.note]].filter(function (x) { return x[1] !== '' && x[1] != null; });
     if (rows.length) h += '<dl class="info">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>';
@@ -4025,9 +4039,119 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     }).join('') + '</div><p class="foot" style="text-align:left">S-U-N: Siege, Unentschieden, Niederlagen. Tippe auf einen Gegner für die einzelnen Spiele. Es zählen nur Spiele mit Ergebnis, gleiche Gegner werden zusammengefasst.</p></section>';
     return h + footer();
   }
+  // Videoarchiv: kurze Clips als Asset (Video + Vorschaubild), Daten in state.videos
+  var VCAT = ['Paraden', 'Elfmeter', 'Highlights'], VMAX = 19.5 * 1048576, VLEN = 60, vCat = 'Alle', vSort = 'neu', vF = null, vBusy = false;
+  function vids() { return Array.isArray(state.videos) ? state.videos : []; }
+  function vGame(v) { return v.g ? state.games.find(function (g) { return g.id === v.g; }) : null; }
+  function vDate(v) { var g = vGame(v); return g ? g.date : v.d || ''; }
+  function vTime(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+  function vVs(v) { var g = vGame(v); if (!g) return ''; var own = g.club || state.team || ''; return isT(g.comp) ? g.opp : awayG(g) ? g.opp + ' – ' + own : own + ' – ' + g.opp; }
+  function vMB(n) { return String(Math.round(n / 1048576 * 10) / 10).replace('.', ',') + ' MB'; }
+  function vCard(v) { return '<button type="button" class="va-c keep" data-act="vplay" data-id="' + esc(v.id) + '"><span class="va-p">' + (v.poster ? '<img loading="lazy" src="/_blob/' + esc(v.poster) + '" alt="">' : '') + '<i aria-hidden="true"></i>' + (v.dur ? '<em class="num">' + vTime(v.dur) + '</em>' : '') + '</span><span class="va-t" style="margin:0;background:none;border-radius:0;color:inherit;font-weight:400"><b>' + esc(v.t) + '</b><small class="num">' + esc([vDate(v) ? fmtD(vDate(v)) : '', vVs(v)].filter(Boolean).join(' · ')) + '</small><span>' + esc(v.c) + '</span></span></button>'; }
+  function photoSwitch() { return '<div class="va-sw" role="group" aria-label="Fotos oder Videos"><button type="button" class="keep" data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos') + '">Fotos</button><button type="button" class="keep" data-act="tab" data-v="videos" aria-pressed="' + (view === 'videos') + '">Videos</button></div>'; }
+  function vCanAdd() { return !viewOnly && !forcedRO && !family && !!assets; }
+  function renderVideos() {
+    var all = vids().filter(function (v) { return curSeason === 'alle' || (vDate(v) ? (vGame(v) || {}).season || seasonOf(vDate(v)) : '') === curSeason; }), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
+    L = L.slice().sort(function (a, b) { return vSort === 'titel' ? a.t.localeCompare(b.t, 'de') : (vSort === 'alt' ? 1 : -1) * ((vDate(a) + (a.at || '')).localeCompare(vDate(b) + (b.at || ''))); });
+    var h = header() + tabs() + photoSwitch() + '<div class="va"><div class="va-h"><h1>Videoarchiv</h1><p>Paraden, Elfmeter und Highlights von ' + esc(state.child || 'Lara') + ' an einem Ort.</p></div>';
+    if (vCanAdd()) h += '<button type="button" class="mdy-b big" style="max-width:none" data-act="vnew">' + mgIc('play') + 'Video hinzufügen</button>';
+    if (!all.length) h += '<div class="va-e"><img src="' + ZTIMG + '" alt=""><b>' + (vids().length ? 'Keine Videos in dieser Saison' : 'Noch keine Videos') + '</b><p>' + (vids().length ? 'Wähle oben eine andere Saison oder „Alle Saisons“.' : vCanAdd() ? 'Kurze Clips bis 1 Minute. Längere Videos kannst du beim Hinzufügen zuschneiden.' : 'Sobald ein Clip da ist, erscheint er hier.') + '</p></div>';
+    else {
+      h += '<div class="va-f" role="group" aria-label="Kategorie">' + ['Alle'].concat(VCAT).map(function (c) { return '<button type="button" class="keep" data-act="vcat" data-v="' + c + '" aria-pressed="' + (vCat === c) + '">' + c + '</button>'; }).join('') + '</div>';
+      h += '<div class="va-n"><span class="num">' + L.length + (L.length === 1 ? ' Video' : ' Videos') + '</span><select id="v-sort" aria-label="Sortierung"><option value="neu"' + (vSort === 'neu' ? ' selected' : '') + '>Neueste zuerst</option><option value="alt"' + (vSort === 'alt' ? ' selected' : '') + '>Älteste zuerst</option><option value="titel"' + (vSort === 'titel' ? ' selected' : '') + '>Nach Titel</option></select></div>';
+      h += L.length ? '<div class="va-g">' + L.map(vCard).join('') + '</div>' : '<div class="empty">Keine Videos in dieser Kategorie.</div>';
+    }
+    if (vCanAdd() && vids().length) h += '<p class="foot" style="text-align:left">Alle Videos zusammen: ' + vMB(vids().reduce(function (a, v) { return a + (v.size || 0); }, 0)) + '. In der App ist 1 GB Platz für Fotos und Videos.</p>';
+    return h + '</div>' + footer();
+  }
+  function vSection(g) { var L = vids().filter(function (v) { return v.g === g.id; }); return L.length ? '<section><h2>Videos</h2><div class="va-g">' + L.map(vCard).join('') + '</div></section>' : ''; }
+  function vPlay(id) {
+    var v = vids().find(function (x) { return x.id === id; }); if (!v) return; var g = vGame(v), old = document.getElementById('vp'); if (old) old.remove();
+    var o = document.createElement('div'), url = ''; o.id = 'vp'; o.className = 'vp'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', v.t);
+    o.innerHTML = '<div class="vp-t"><span>' + esc(v.t) + '</span><button type="button" class="btn sm" data-x="close">Schließen</button></div><div class="vp-v"><p>Video wird geladen …</p></div><div style="display:grid;gap:10px;text-align:center"><p class="num">' + esc([v.c, vDate(v) ? fmtD(vDate(v)) : '', vVs(v)].filter(Boolean).join(' · ')) + '</p><div class="row">' + (g ? '<button type="button" class="btn sm" data-x="game">Zum Spiel</button>' : '') + (vCanAdd() ? '<button type="button" class="btn sm" data-x="edit">Bearbeiten</button>' : '') + '</div></div>';
+    var back = document.activeElement, done = function () { document.removeEventListener('keydown', key); o.remove(); if (url) URL.revokeObjectURL(url); document.documentElement.style.overflow = ''; if (back && back.isConnected) back.focus({ preventScroll: true }); }, key = function (e) { if (e.key === 'Escape') done(); };
+    o.addEventListener('click', function (e) { var b = e.target.closest('[data-x]'); if (!b) return; var x = b.getAttribute('data-x'); done(); if (x === 'game') { editId = g.id; view = 'ginfo'; render(); window.scrollTo(0, 0); } if (x === 'edit') { vF = { id: v.id, t: v.t, c: v.c, g: v.g || '', d: v.d || '' }; view = 'vform'; render(); window.scrollTo(0, 0); } });
+    document.addEventListener('keydown', key); document.body.appendChild(o); document.documentElement.style.overflow = 'hidden'; o.querySelector('[data-x=close]').focus();
+    var box = o.querySelector('.vp-v'), show = function (src) { var el = document.createElement('video'); el.controls = true; el.playsInline = true; el.setAttribute('playsinline', ''); el.src = src; el.onerror = function () { box.innerHTML = '<p>Das Video kann auf diesem Gerät nicht abgespielt werden.</p>'; }; box.innerHTML = ''; box.appendChild(el); var p = el.play(); if (p && p.catch) p.catch(function () {}); };
+    // Familien-Webseite: das Video liegt verschlüsselt und wird erst ganz geladen
+    if (forcedRO) fetch('/_blob/' + v.a).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (bl) { if (!o.isConnected) return; url = URL.createObjectURL(new Blob([bl], { type: v.m || 'video/mp4' })); show(url); }).catch(function () { box.innerHTML = '<p>Das Video konnte nicht geladen werden.</p>'; });
+    else show('/_blob/' + v.a);
+  }
+  function renderVForm() {
+    var f = vF || (vF = { t: '', c: 'Paraden', g: '' }), G = state.games.filter(function (g) { return !g.nogame && g.date <= today(); }).sort(cmp).reverse();
+    var h = '<div class="vf">' + mgTop(f.id ? 'Video bearbeiten' : 'Video hinzufügen').replace(/<select[\s\S]*<\/select>/, '<span></span>').replace('data-act="mgback"', 'data-act="vcancel"');
+    if (!f.id) h += '<label class="vf-pick" id="v-pick">' + mgIc('play') + '<span>Video vom Handy wählen</span><small>Am besten ein kurzer Clip. Längere Videos schneidest du gleich hier auf höchstens 1 Minute zu.</small><input type="file" id="v-file" accept="video/*"></label><div id="v-prev" hidden></div>';
+    h += '<label>Titel<input type="text" id="v-t" maxlength="80" value="' + esc(f.t) + '" placeholder="z. B. Starke Parade aus kurzer Distanz" autocomplete="off"></label><label>Kategorie<select id="v-c">' + VCAT.map(function (c) { return '<option' + (f.c === c ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select></label><label>Spiel<select id="v-g"><option value="">Kein bestimmtes Spiel</option>' + G.map(function (g) { return '<option value="' + esc(g.id) + '"' + (f.g === g.id ? ' selected' : '') + '>' + esc(fmtD(g.date) + ' · ' + g.opp) + '</option>'; }).join('') + '</select></label>';
+    h += '<div id="v-pgb" hidden><div class="vf-pg"><i id="v-pg"></i></div></div><p class="foot" id="v-msg" role="status" style="text-align:left;margin:0"></p><button type="button" class="mdy-b big" style="max-width:none" id="v-go" data-act="vsave"' + (f.id ? '' : ' disabled') + '>' + (f.id ? 'Speichern' : 'Video speichern') + '</button>';
+    if (f.id) h += '<button type="button" class="btn danger" data-act="vdel">Video löschen</button>';
+    return h + '</div>';
+  }
+  function vSay(t, p) { var m = document.getElementById('v-msg'), b = document.getElementById('v-pgb'), i = document.getElementById('v-pg'); if (m) m.textContent = t; if (b) b.hidden = p == null; if (i && p != null) i.style.width = Math.round(p * 100) + '%'; }
+  async function vHevc(file) { try { var q = 2097152, u = [file.slice(0, q), file.slice(Math.max(0, file.size - q))], d = new TextDecoder('latin1'); for (var i = 0; i < 2; i++) { var t = d.decode(await u[i].arrayBuffer()); if (/hvc1|hev1|dvh1/.test(t)) return true; } } catch (e) {} return false; }
+  function vPick(file) {
+    var f = vF, box = document.getElementById('v-prev'), pick = document.getElementById('v-pick'), go = document.getElementById('v-go'); if (!f || !box) return;
+    if (f.url) URL.revokeObjectURL(f.url); f.file = file; f.url = URL.createObjectURL(file); f.dur = 0; go.disabled = true; vSay('Video wird geöffnet …');
+    var v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.controls = true; v.preload = 'auto'; box.innerHTML = ''; box.appendChild(v); box.hidden = false;
+    v.onerror = function () { vSay('Dieses Video kann der Browser nicht öffnen. Oft hilft es, die Handykamera auf das Format H.264 zu stellen („Höchste Kompatibilität“).'); box.hidden = true; pick.hidden = false; };
+    v.onloadedmetadata = async function () {
+      if (vF !== f) return; if (!v.videoWidth) { v.onerror(); return; }
+      if (!isFinite(v.duration)) { await new Promise(function (r) { v.ondurationchange = function () { if (isFinite(v.duration)) r(); }; v.currentTime = 1e7; setTimeout(r, 4000); }); v.currentTime = 0; }
+      if (!isFinite(v.duration) || !v.duration) { v.onerror(); return; }
+      f.dur = v.duration; f.a = 0; f.len = Math.min(VLEN, f.dur); f.hevc = await vHevc(file); pick.hidden = true; go.disabled = false;
+      var tr = document.createElement('div'); tr.className = 'vf-tr'; tr.innerHTML = '<label><span>Anfang<output id="v-ao" class="num"></output></span><input type="range" id="v-a" min="0" step="0.1" value="0" max="' + Math.max(0, f.dur - 1).toFixed(1) + '"></label><label><span>Länge<output id="v-lo" class="num"></output></span><input type="range" id="v-l" min="1" step="0.5" max="' + Math.min(VLEN, f.dur).toFixed(1) + '" value="' + f.len.toFixed(1) + '"></label>'; tr.style.marginTop = '12px'; if (f.dur > 2) box.appendChild(tr);
+      var other = document.createElement('button'); other.type = 'button'; other.className = 'link'; other.textContent = 'Anderes Video wählen'; other.onclick = function () { document.getElementById('v-file').click(); }; box.appendChild(other);
+      var out = function () { var a = document.getElementById('v-ao'), l = document.getElementById('v-lo'); if (a) a.textContent = vTime(f.a); if (l) l.textContent = vTime(f.len); vSay(vDirect(f) ? 'Kann direkt gespeichert werden (' + vMB(file.size) + ').' : 'Wird beim Speichern verkleinert. Das dauert ungefähr so lange wie der Clip (' + vTime(f.len) + ').'); };
+      if (f.dur > 2) { var A = document.getElementById('v-a'), Le = document.getElementById('v-l'); A.oninput = function () { f.a = +A.value; if (f.a + f.len > f.dur) { f.len = Math.max(1, f.dur - f.a); Le.value = f.len; } v.pause(); v.currentTime = f.a; out(); }; Le.oninput = function () { f.len = Math.min(+Le.value, f.dur - f.a); out(); }; v.ontimeupdate = function () { if (!v.paused && v.currentTime >= f.a + f.len) { v.pause(); v.currentTime = f.a; } }; }
+      out();
+      var gs = document.getElementById('v-g'); if (gs && !gs.value && file.lastModified) { var fd = ymd(new Date(file.lastModified)), hit = state.games.find(function (g) { return g.date === fd && !g.nogame; }); if (hit) gs.value = hit.id; }
+    };
+    v.src = f.url;
+  }
+  function vDirect(f) { return f.file.size <= VMAX && /^video\/(mp4|webm)$/.test(f.file.type) && !f.hevc && f.a < .05 && f.len >= f.dur - .6; }
+  function vWait(el, ev, ms) { return new Promise(function (ok, no) { var t = setTimeout(function () { no(new Error('Zeitüberschreitung')); }, ms || 15000); el.addEventListener(ev, function () { clearTimeout(t); ok(); }, { once: true }); }); }
+  async function vPoster(url, at) {
+    var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url; await vWait(v, 'loadeddata'); var p = vWait(v, 'seeked'); v.currentTime = at + .01; await p;
+    var k = Math.min(1, 720 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); v.removeAttribute('src'); v.load();
+    return new Promise(function (ok, no) { c.toBlob(function (b) { b ? ok(b) : no(new Error('Bild')); }, 'image/jpeg', .82); });
+  }
+  async function vEncode(f, ctx, onP) {
+    if (typeof MediaRecorder === 'undefined' || !HTMLCanvasElement.prototype.captureStream) throw new Error('Dieser Browser kann Videos nicht verkleinern');
+    var mt = ['video/mp4;codecs=avc1.42E01F,mp4a.40.2', 'video/mp4;codecs=avc1.42E01F', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'].filter(function (m) { return MediaRecorder.isTypeSupported(m); })[0]; if (!mt) throw new Error('Dieser Browser kann Videos nicht verkleinern');
+    var v = document.createElement('video'); v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none'; document.body.appendChild(v); var raf = 0, rec = null, onVis = null;
+    try {
+      v.src = f.url; await vWait(v, 'loadeddata', 30000); var sk = vWait(v, 'seeked'); v.currentTime = f.a + .001; await sk;
+      var k = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * k / 2) * 2; c.height = Math.round(v.videoHeight * k / 2) * 2; var x = c.getContext('2d', { alpha: false }); x.drawImage(v, 0, 0, c.width, c.height);
+      var st = c.captureStream(30); if (ctx) { try { var dst = ctx.createMediaStreamDestination(); ctx.createMediaElementSource(v).connect(dst); dst.stream.getAudioTracks().forEach(function (t) { st.addTrack(t); }); } catch (e) {} }
+      var bps = Math.min(2600000, Math.floor(17.5 * 8388608 / f.len) - 110000), parts = []; rec = new MediaRecorder(st, { mimeType: mt, videoBitsPerSecond: bps, audioBitsPerSecond: 96000 }); rec.ondataavailable = function (e) { if (e.data && e.data.size) parts.push(e.data); };
+      var end = new Promise(function (ok, no) { rec.onstop = ok; rec.onerror = function () { no(new Error('Aufnahme abgebrochen')); }; }), stop = Math.min(f.a + f.len, f.dur), last = -1, lastAt = Date.now();
+      onVis = function () { if (document.hidden) { v.pause(); if (rec.state === 'recording') rec.pause(); } else { if (rec.state === 'paused') rec.resume(); lastAt = Date.now(); v.play().catch(function () {}); } }; document.addEventListener('visibilitychange', onVis);
+      rec.start(1000); try { await v.play(); } catch (e) { v.muted = true; await v.play(); }
+      await new Promise(function (ok, no) { var t = setInterval(function () { if (document.hidden) { lastAt = Date.now(); return; } if (v.currentTime !== last) { last = v.currentTime; lastAt = Date.now(); } if (v.ended || v.currentTime >= stop) { clearInterval(t); ok(); } else if (Date.now() - lastAt > 12000) { clearInterval(t); no(new Error('Das Video ist stehen geblieben')); } onP(Math.min(1, (v.currentTime - f.a) / (stop - f.a))); }, 60); var draw = function () { x.drawImage(v, 0, 0, c.width, c.height); raf = requestAnimationFrame(draw); }; draw(); });
+      v.pause(); if (rec.state !== 'inactive') rec.stop(); await end; var type = mt.split(';')[0]; return new Blob(parts, { type: type });
+    } finally { cancelAnimationFrame(raf); if (onVis) document.removeEventListener('visibilitychange', onVis); v.pause(); v.removeAttribute('src'); v.load(); v.remove(); }
+  }
+  async function vSave() {
+    var f = vF; if (!f || vBusy || !vCanAdd()) return; var val2 = function (id) { return document.getElementById(id).value.trim(); }, t = val2('v-t'), cat = val2('v-c'), gid = val2('v-g');
+    if (f.id) { var o = vids().find(function (x) { return x.id === f.id; }); if (o) { o.t = t || o.t; o.c = cat; o.g = gid; persist(); } vF = null; view = 'videos'; render(); window.scrollTo(0, 0); return; }
+    if (!f.file || !f.dur) { vSay('Bitte zuerst ein Video wählen.'); return; }
+    vBusy = true; var ctx = null; try { ctx = new (window.AudioContext || window.webkitAudioContext)(); if (ctx.resume) ctx.resume(); } catch (e) {}
+    document.querySelectorAll('.vf input, .vf select, .vf button').forEach(function (el) { el.disabled = true; }); var pv = document.querySelector('#v-prev video'); if (pv) pv.pause(); var up = [];
+    try {
+      var dir = vDirect(f), blob = dir ? f.file : await vEncode(f, ctx, function (p) { vSay('Video wird verkleinert, bitte die App offen lassen … ' + Math.round(p * 100) + ' %', p * .9); });
+      if (!blob.size) throw new Error('Das Ergebnis ist leer'); if (blob.size > 20 * 1048576) throw new Error('Der Clip ist noch zu groß (' + vMB(blob.size) + '), bitte kürzer schneiden');
+      vSay('Wird gespeichert …', .93); var po = null; try { po = await vPoster(f.url, f.a + Math.min(1, f.len / 3)); } catch (e) {}
+      var r = await assets.upload(blob, { type: (blob.type || 'video/mp4').split(';')[0] }); up.push(r.id); var pr = null; if (po) { try { pr = await assets.upload(po, { type: 'image/jpeg' }); up.push(pr.id); } catch (e) {} }
+      var g = state.games.find(function (x) { return x.id === gid; }), d = g ? g.date : ymd(new Date(f.file.lastModified || Date.now()));
+      state.videos = vids().concat([{ id: 'v' + Date.now().toString(36), a: r.id, poster: pr ? pr.id : '', m: (blob.type || 'video/mp4').split(';')[0], t: t || (cat === 'Paraden' ? 'Parade' : cat === 'Elfmeter' ? 'Elfmeter' : 'Highlight') + (g ? ' gegen ' + g.opp : ''), c: cat, g: gid, d: d, dur: Math.round(f.len * 10) / 10, size: blob.size, at: new Date().toISOString() }]);
+      persist(); URL.revokeObjectURL(f.url); vF = null; vBusy = false; vCat = 'Alle'; if (curSeason !== 'alle') curSeason = g ? g.season || seasonOf(g.date) : seasonOf(d); view = 'videos'; render(); window.scrollTo(0, 0);
+    } catch (e) {
+      dropAssets(up); vBusy = false; document.querySelectorAll('.vf input, .vf select, .vf button').forEach(function (el) { el.disabled = false; });
+      vSay(e && e.code === 'too_large' ? 'Der Clip ist zu groß. Bitte kürzer schneiden.' : e && e.code === 'quota_or_state' ? 'Der Speicher der App ist voll.' : e && e.code ? 'Speichern hat nicht geklappt. Bitte noch einmal versuchen. (' + e.code + ')' : ((e && e.message) || 'Das hat nicht geklappt') + '.');
+    } finally { if (ctx && ctx.close) ctx.close().catch(function () {}); }
+  }
   function renderPhotos() {
     var list = state.games.filter(function (g) { return g.photos && g.photos.length && inSeason(g); }).sort(cmp).reverse();
-    var h = header() + tabs();
+    var h = header() + tabs() + photoSwitch();
     if (!list.length) h += '<div class="empty">Noch keine Fotos. Öffne ein Spiel und füge dort Fotos und eine Erinnerung hinzu.</div>';
     var lastSn = null, cnt = {};
     list.forEach(function (g) { var k = g.season || seasonOf(g.date); cnt[k] = (cnt[k] || 0) + g.photos.length; });
@@ -4157,7 +4281,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<button data-act="tab" data-v="trophies" aria-pressed="' + (view === 'trophies' || view === 'recap' || view === 'timeline' || view === 'paper' || view === 'report' || view === 'sform' || view === 'eform' || view === 'diary' || view === 'dform' || view === 'comeback' || view === 'cards' || view === 'card' || view === 'magazin') + '">Rückblick</button>' +
       '<button data-act="tab" data-v="stats" aria-pressed="' + (view === 'stats' || view === 'compare' || view === 'map') + '">Statistik</button>' +
       '<button data-act="tab" data-v="opp" aria-pressed="' + (view === 'opp') + '">Gegner</button>' +
-      '<button data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos') + '">Fotos</button>' +
+      '<button data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos' || view === 'videos' || view === 'vform') + '">Fotos</button>' +
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform') + '">Kader</button></nav>';
   }
   function footer() {
@@ -4685,7 +4809,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="pcard">Spielerkarte teilen</button></div><p class="foot" id="pc-msg" role="status" style="text-align:left">Die Karte nutzt das gespeicherte Profilbild, Position und Nummer. Nach dem Speichern wird sie aktualisiert.</p></section>';
   }
 
-  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
+  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
   function applyHash() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) {}
     var v = ROUTES[h]; if (!v || family) return false;
@@ -4705,7 +4829,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     state.games.forEach(function (g) { if (g.pos === 'Sturm') { g.pos = 'Angriff'; migr = true; } });
     (state.squad || []).forEach(function (x) { if (x.pos === 'Sturm') { x.pos = 'Angriff'; migr = true; } if (x.role === 'Tormanntrainer') { x.role = 'Torwarttrainer'; migr = true; } });
     if (migr && !forcedRO && ref && synced) setTimeout(persist, 0);
-    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'report' ? renderReport() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() : view === 'comeback' ? renderComeback() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
+    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'report' ? renderReport() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'videos' ? renderVideos() : view === 'vform' ? renderVForm() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() : view === 'comeback' ? renderComeback() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
     if (view === 'form' || view === 'tform' || view === 'profile') $app.insertAdjacentHTML('afterbegin', '<div class="row"><button class="btn sm" type="button" data-act="home">Startseite</button></div>');
     $app.classList.toggle('ro', viewOnly); if (viewOnly) applyRO();
     labelTables();
@@ -4750,6 +4874,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (e.target.id === 'theme-sel') { theme = e.target.value; try { localStorage.setItem('spieltag-theme', theme); } catch (x) {} applyTheme(); return; }
     if (e.target.id === 'f-comp') setTimeout(syncFold, 0);
     if (e.target.id === 'f-comp') { var rl = document.getElementById('f-rank-l'), tl = document.getElementById('f-teams-l'); var gpl = document.getElementById('f-gp-l'), gtl = document.getElementById('f-gt-l'); if (gpl) gpl.hidden = !isT(e.target.value); if (gtl) gtl.hidden = !isT(e.target.value); if (rl) rl.hidden = !isT(e.target.value); if (tl) tl.hidden = !isT(e.target.value); var fr = document.getElementById('f-res'); if (fr) fr.hidden = e.target.value === 'Turnier'; }
+    if (e.target.id === 'v-sort') { vSort = e.target.value; render(); return; }
+    if (e.target.id === 'v-file') { var vfl = e.target.files[0]; e.target.value = ''; if (vfl) vPick(vfl); return; }
     if (e.target.id === 'season-sel') { mgDraft = null; curSeason = e.target.value; render(); return; }
     if (e.target.id === 'g-res' || e.target.id === 'g-comp') {
       if (e.target.id === 'g-res') fres = e.target.value; else fcomp = e.target.value;
@@ -4806,6 +4932,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (a === 'mgsave') { if (viewOnly || forcedRO || !mgDraft || curSeason === 'alle') return; var lo = {}; MGQ.forEach(function (q) { var t = String(mgDraft[q[0]] || '').trim(); if (t) lo[q[0]] = t; }); state.seasons = state.seasons || {}; var so = state.seasons[curSeason] = state.seasons[curSeason] || {}; if (Object.keys(lo).length) so.look = lo; else delete so.look; mgDraft = null; persist(); render(); window.scrollTo(0, 0); return; }
     if (a === 'zopen') { zP = b.getAttribute('data-v') || null; render(); window.scrollTo(0, 0); return; }
     if (a === 'zback') { if (zP) zP = null; else view = 'trophies'; render(); window.scrollTo(0, 0); return; }
+    if (a === 'vcat') { vCat = b.getAttribute('data-v'); render(); return; }
+    if (a === 'vplay') { vPlay(b.getAttribute('data-id')); return; }
+    if (a === 'vnew') { if (!vCanAdd()) return; vF = { t: '', c: 'Paraden', g: b.getAttribute('data-id') || '', back: view === 'ginfo' ? 'ginfo' : 'videos' }; view = 'vform'; render(); window.scrollTo(0, 0); return; }
+    if (a === 'vcancel') { if (vBusy) return; if (vF && vF.url) URL.revokeObjectURL(vF.url); view = vF && vF.back === 'ginfo' ? 'ginfo' : 'videos'; vF = null; render(); window.scrollTo(0, 0); return; }
+    if (a === 'vsave') { vSave(); return; }
+    if (a === 'vdel') { if (!vF || !vF.id || !vCanAdd()) return; if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = 'Wirklich löschen?'; return; } var vd = vids().find(function (x) { return x.id === vF.id; }); state.videos = vids().filter(function (x) { return x.id !== vF.id; }); persist(); if (vd) dropAssets([vd.a, vd.poster].filter(Boolean)); vF = null; view = 'videos'; render(); window.scrollTo(0, 0); return; }
+    if (vBusy && a === 'tab') return;
     if (a === 'mdback') { view = mdBack; render(); window.scrollTo(0, 0); return; }
     if (a === 'msopen') { msToggle(true); return; }
     if (a === 'msclose') { msToggle(false); return; }
@@ -5085,19 +5218,19 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       try { assets = await window.claude.use('assets'); } catch (e) { assets = null; }
       try { cmts = await window.claude.use('comments'); } catch (e) { cmts = null; }
       try { db.collection('sheets').onSnapshot(function (qs) { var m = {}; qs.docs.forEach(function (d) { m[d.id] = d.data(); }); SHEETS = m; if (loaded && (view === 'ginfo' || view === 'card')) render(); }, function () {}); } catch (e) {}
-      try { repCol = db.collection('reports'); repCol.onSnapshot(function (qs) { reports = qs.docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; }); if (loaded && !viewOnly && view !== 'form') render(); }, function () {}); } catch (e) { repCol = null; }
+      try { repCol = db.collection('reports'); repCol.onSnapshot(function (qs) { reports = qs.docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; }); if (loaded && !viewOnly && view !== 'form' && view !== 'vform') render(); }, function () {}); } catch (e) { repCol = null; }
       try { var us = await window.claude.use('user'); if (us) { var w = await us.can('data.write'); if (w === false) { forcedRO = true; viewOnly = true; family = true; } } } catch (e) {}
       ref.onSnapshot(function (snap) {
         if (snap.metadata && snap.metadata.hasPendingWrites) return;
         if (snap.exists) {
           var d = JSON.parse(JSON.stringify(snap.data()));
-          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], scouts: Array.isArray(d.scouts) ? d.scouts : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {} };
+          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], scouts: Array.isArray(d.scouts) ? d.scouts : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], videos: Array.isArray(d.videos) ? d.videos : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {} };
           try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
         }
         synced = true;
         loaded = true;
         if (expRef) scheduleExport();
-        if (view !== 'form' && view !== 'tform' && view !== 'profile' && !mgDraft) render();
+        if (view !== 'form' && view !== 'tform' && view !== 'profile' && view !== 'vform' && !mgDraft) render();
       }, function () { dbReady = false; synced = false; ref = null; loaded = true; if (view !== 'form') render(); });
     } catch (e) { loaded = true; if (view !== 'form') render(); }
   })();
