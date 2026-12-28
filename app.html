@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '40432de7fd635bc6') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'cda3c4c4ab18a02b') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1230,7 +1230,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = kTeam === '__all' ? slist : slist.filter(function (x) { return String(x.club || '').trim().toLowerCase() === String(kTeam).toLowerCase(); });
     var kpk0 = String(kTeam).trim().toLowerCase(), kph0 = curSeason !== 'alle' ? (((state.seasons || {})[curSeason] || {}).kphotos || {})[kpk0] : '', kOne = kTeam !== '__all' && list0.length;
     var kTeams = teams.map(function (t) { var on = kTeam !== '__all' && t.toLowerCase() === String(kTeam).toLowerCase(); return sheetItem('kpick', 'team', esc(t || 'Ohne Verein'), on ? '✓' : '', t); });
-    kTeams.push(sheetItem('weg', 'weg', 'Wegbegleiter'));
     var kEd = ed ? [sheetItem('newk', 'plus', 'Person hinzufügen')].concat(kOne ? [sheetItem('kren', 'pen', 'Kader umbenennen')] : []).concat(kOne && curSeason !== 'alle' && assets ? [sheetItem('kphpick', 'photobook', kph0 ? 'Teamfoto ändern' : 'Teamfoto hinzufügen')].concat(kph0 ? [sheetItem('kphdel', 'bin', 'Teamfoto entfernen')] : []) : []).concat([sheetItem('kpick', 'plus', 'Neuer Kader', '', '__new')]) : [];
     var sel = (teams.length > 1 || ed) ? sheetMenu(ed ? 'Kader wählen und bearbeiten' : 'Kader wählen', [['Kader wählen', kTeams, 1], ['Bearbeiten', kEd]]) : '';
     var h = header() + tabs() + sel + '<section class="hero"><div class="eyebrow">Mannschaftskader</div><div class="opp">' + esc(kTeam === '__all' ? 'Alle Kader' : (kTeam || lastClub() || state.team || 'Team')) + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + ' · ' + list.length + (list.length === 1 ? ' Person' : ' Personen') + '</div></section>';
@@ -2179,7 +2178,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function sheetItem(act, ic, label, extra, v) { return '<button type="button" class="rkm-it" data-act="' + act + '"' + (v != null ? ' data-v="' + esc(v) + '"' : '') + '><span class="ic">' + hubIc(ic) + '</span><b>' + label + '</b>' + (extra ? '<small>' + extra + '</small>' : '') + '</button>'; }
   function statMenu() {
     var ok = function (v) { return view === v ? '✓' : ''; };
-    return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop')), sheetItem('oppmen', 'weg', 'Häufige Gegenspieler', ok('oppmen'))], 1]]);
+    return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop'))], 1]]);
   }
   function qMenu(vi, pi) {
     return sheetMenu('Ansehen und PDF', [['Ansehen', vi.map(function (x) { return sheetItem(x[0], x[0], x[1]); })], ['Als PDF', pi.map(function (x) { return sheetItem(x[0], x[0], x[1], 'PDF'); })]]);
@@ -2198,7 +2197,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + qMenu([['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['report', 'Bericht'], ['recap', 'Rückblick'], ['paper', 'Fußballzeitung'], ['diary', 'Tagebuch']].concat([['weg', 'Wegbegleiter']]).concat(cbEv() ? [['comeback', 'Comeback']] : []), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
+    var h = header() + tabs() + qMenu([['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['report', 'Bericht'], ['recap', 'Rückblick'], ['paper', 'Fußballzeitung'], ['diary', 'Tagebuch']].concat(cbEv() ? [['comeback', 'Comeback']] : []), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -4501,7 +4500,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform' || view === 'weg') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 28.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 29.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="ftl"><button data-act="profile">Profil</button>' + (forcedRO ? '' : '<button data-act="ro">Nur ansehen</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a>' + themeSel + '</div><div class="ftl">' +
@@ -5025,7 +5024,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="pcard">Spielerkarte teilen</button></div><p class="foot" id="pc-msg" role="status" style="text-align:left">Die Karte nutzt das gespeicherte Profilbild, Position und Nummer. Nach dem Speichern wird sie aktualisiert.</p></section>';
   }
 
-  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
+  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
   function applyHash() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) {}
     var v = ROUTES[h]; if (!v || family) return false;
