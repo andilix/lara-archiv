@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6cf72a2068f0d9b8') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e64fce3d93d0a5e1') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -802,6 +802,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mfacts div { padding: 12px 0; min-width: 0; } .mfacts div:nth-child(n+3) { border-top: 1px solid var(--line); } .mfacts div:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .mfacts dt { font-size: 13px; color: var(--muted); } .mfacts dd { margin: 1px 0 0; font-weight: 700; font-size: 16px; line-height: 1.3; overflow-wrap: break-word; }
 .mfacts a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.lu { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 16px 14px 14px; }
+.lu-g { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; } .lu-g > div { min-width: 0; } .lu-g > div + div { border-left: 1px solid var(--line); padding-left: 14px; }
+.lu-t { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-bottom: 6px; font-weight: 800; font-size: 15px; line-height: 1.2; } .lu-t span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } .lu-t img { width: 30px; height: 30px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; }
+.lu ul { list-style: none; margin: 0; padding: 0; } .lu li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: center; padding: 5px 0; min-height: 42px; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+.lu li i { font-style: normal; font-weight: 800; font-size: 12px; width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; background: var(--surface2); color: var(--muted); } .lu li small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+.lu li.me { font-weight: 800; } .lu li.me i { background: var(--accent); color: var(--accent-fg, #fff); } .lu li.me small { font-weight: 600; }
+.lu h3 { margin: 10px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); } .lu-f { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.5; }
 .mlara { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 18px; }
 .ml-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; } .ml-top b { font-size: 18px; } .ml-top span { font-weight: 600; color: var(--muted); font-size: 15px; }
 .ml-bar { height: 10px; border-radius: 9px; background: var(--tint); margin-top: 12px; overflow: hidden; } .ml-bar i { display: block; height: 100%; border-radius: 9px; background: var(--accent); }
@@ -4096,6 +4103,21 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += '<div class="list">' + vs.slice(0, 5).map(function (x) { return gameRow(x); }).join('') + '</div>';
     return h + '</section>';
   }
+  // Aufstellung beider Teams aus dem Spielbericht, Heimteam links
+  function lineupSection(g) {
+    var X = sheetOf(g); if (!X || !X.home || !X.away || !((X.home.players || []).length + (X.away.players || []).length)) return '';
+    var ch = String(state.child || 'Lara'), cr = crestIds(g), aw = awayG(g);
+    var li = function (p) {
+      var s = [p.pos ? esc(p.pos) : '', p.goals ? (p.goals > 1 ? p.goals + ' Tore' : '1 Tor') : '', p.cap ? 'Kapitänin' : '', p.in != null ? 'ab ' + p.in + '. Min.' : '', p.out != null ? 'bis ' + p.out + '. Min.' : ''].filter(Boolean).join(' · ');
+      return '<li' + (String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name) ? ' class="me"' : '') + '><i class="num">' + esc(String(p.n || '')) + '</i><span>' + esc(p.name || '') + (s ? '<small>' + s + '</small>' : '') + '</span></li>';
+    };
+    var col = function (T, nm, id) {
+      var P = T.players || [], st = P.filter(function (p) { return p.start; }), er = P.filter(function (p) { return !p.start; });
+      return '<div><div class="lu-t">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '') + '<span>' + esc(nm) + '</span></div><ul>' + st.map(li).join('') + '</ul>' + (er.length ? '<h3>Ersatz</h3><ul>' + er.map(li).join('') + '</ul>' : '') + (T.coach ? '<h3>Trainer</h3><ul><li style="grid-template-columns:1fr;min-height:0">' + esc(T.coach) + '</li></ul>' : '') + '</div>';
+    };
+    var f = [X.round || '', X.stadium || '', X.ref ? 'Schiedsrichter ' + X.ref : '', X.spect ? X.spect + ' Zuschauer' : ''].filter(Boolean);
+    return '<section><h2>Aufstellung</h2><div class="lu"><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || (aw ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || (aw ? cr.own : cr.opp)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</div></section>';
+  }
   function renderInfo() {
     var g = state.games.find(function (x) { return x.id === editId; });
     if (!g) return renderGames();
@@ -4114,6 +4136,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (facts.length) h += '<dl class="mfacts">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
     var kb = ''; if (isCard(g)) { var kt = cardTier(g); kb = '<button type="button" class="kbtn keep" data-act="card" data-id="' + esc(g.id) + '" aria-label="' + esc((state.child || 'Lara') + 's Sammelkarte: ' + cardName(g) + ', Wertung ' + cardRating(g)) + '"><span class="kc num k-' + kt + '" aria-hidden="true">' + cardRating(g) + '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.500l2.900 6 6.600.900-4.800 4.600 1.200 6.500L12 17.400l-5.900 3.100 1.200-6.500L2.500 9.400l6.600-.900z"/></svg></span></button>'; }
     var lhead = '<div class="lhead"><h2>' + esc(state.child || 'Lara') + '</h2>' + kb + '</div>';
+    h += lineupSection(g);
     var tiles = [['Tore', g.goals], ['Vorlagen', g.assists], ['Gegentore', g.conceded], ['Elfer gehalten', g.pens], ['Elfer vergeben', g.pgiven], ['Note', typeof g.grade === 'number' ? gfmt(g.grade) : null], ['Spiele gespielt', g.gp != null ? g.gp + (g.gt != null ? '/' + g.gt : '') : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
     if (tiles.length || g.pos || g.card || g.min != null) {
       h += '<section>' + lhead + '<div class="mlara">';
