@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'bef75f4874d7bc42') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '28d462b30bc6d77d') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -857,7 +857,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function gnorm(v) { return v === 'Mann' ? 'männlich' : v === 'Frau' ? 'weiblich' : v; }
   function lastClub() { var gs = state.games.slice().sort(cmp).reverse(); for (var i = 0; i < gs.length; i++) if (gs[i].club) return gs[i].club; return state.team || ''; }
   var AGES = ['U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U18', 'F'];
-  var POS = ['Tor', 'Verteidigung', 'Mittelfeld', 'Angriff', 'Ersatz', 'Verletzung', 'Nicht im Kader'], NOPLAY = ['Ersatz', 'Verletzung', 'Nicht im Kader'];
+  var POS = ['Tor', 'Verteidigung', 'Mittelfeld', 'Angriff', 'Ersatz', 'Nicht im Kader', 'Krank', 'Verletzung'], NOPLAY = ['Ersatz', 'Nicht im Kader', 'Krank', 'Verletzung'];
   var VL = { home: 'Heim', away: 'Auswärts', neutral: 'Neutral' };
   function venue(g) { return g.venue || (g.home ? 'home' : 'away'); }
   function opts(list, sel, blank) { return (blank ? '<option value="">-</option>' : '') + list.map(function (c) { return '<option value="' + c + '"' + (sel === c ? ' selected' : '') + '>' + c + '</option>'; }).join(''); }
@@ -883,7 +883,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function scoreHA(g, sep) { sep = sep || ':'; return awayG(g) ? g.tg + sep + g.og : g.og + sep + g.tg; }
   function played(g) { return Number.isInteger(g.og) && Number.isInteger(g.tg); }
   // Vergangenes Spiel ohne Ergebnis, bei dem Lara verletzt war: kein offenes Spiel
-  function isHurt(g) { return g.pos === 'Verletzung' && !played(g) && !g.nogame && !isT(g.comp) && g.date < today(); }
+  function isHurt(g) { return (g.pos === 'Verletzung' || g.pos === 'Krank') && !played(g) && !g.nogame && !isT(g.comp) && g.date < today(); }
   function isOpen(g) { return !played(g) && !g.nogame && !isHurt(g); }
   function result(g) { return g.og > g.tg ? 'W' : g.og < g.tg ? 'L' : 'D'; }
   var RL = { W: 'Sieg', D: 'Unentschieden', L: 'Niederlage' };
@@ -1499,7 +1499,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function mdNotes(g) {
     if (isT(g.comp)) {
-      var rows = [['Teams', g.teams], ['Klasse', g.age], ['Belag', g.surface], [state.child || 'Lara', g.pos === 'Verletzung' ? 'verletzt' : g.pos]].filter(function (x) { return x[1]; });
+      var rows = [['Teams', g.teams], ['Klasse', g.age], ['Belag', g.surface], [state.child || 'Lara', g.pos === 'Verletzung' ? 'verletzt' : g.pos === 'Krank' ? 'krank' : g.pos]].filter(function (x) { return x[1]; });
       return '<section class="mdy-k a3 o3"><h2>' + mdi('note') + 'Turnier</h2>' + (rows.length ? '<dl class="mdy-i">' + rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + (g.note ? '<div class="mdy-q">' + esc(g.note) + '</div>' : '') + '</section>';
     }
     var ns = scoutsFor(g.opp), ed = !viewOnly && !forcedRO && !family;
@@ -4135,7 +4135,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var h = '<section class="mh"><div class="mh-bar"><button class="mh-b" data-act="cancel" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + (g.star ? '★ ' : '') + esc([g.comp, g.age].filter(Boolean).join(' · ')) + '<small>Saison ' + esc(g.season || seasonOf(g.date)) + '</small></span>' +
       '<div class="mh-r"><button type="button" class="mh-b keep" data-act="share" aria-label="Teilen" title="Teilen">' + hubIc('share') + '</button><button type="button" class="mh-b keep" data-act="shareimg" aria-label="Als Bild" title="Als Bild">' + hubIc('img') + '</button>' + (viewOnly ? '' : '<button class="mh-b" data-act="editform" aria-label="Bearbeiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>') + '</div></div>';
     if (tour) h += '<div class="mh-tour"><strong class="num">' + (g.rank ? g.rank + '. Platz' : 'Turnier') + '</strong><b>' + esc([g.opp !== 'Turnier' ? g.opp : '', g.teams ? g.teams + ' Teams' : ''].filter(Boolean).join(' · ')) + '</b></div>';
-    else h += '<div class="mh-g">' + side(true) + '<div class="mh-s">' + (played(g) && !g.nogame ? '<strong class="num">' + scoreHA(g) + '</strong><em class="' + r + '">' + RL[r] + '</em>' : '<strong class="gg">' + (!g.nogame && g.time ? esc(g.time) : 'gegen') + '</strong>' + (g.nogame ? '<em>Kein Spiel</em>' : isHurt(g) ? '<em>Lara verletzt</em>' : g.date < today() ? '<em>Ergebnis fehlt</em>' : '')) + '</div>' + side(false) + '</div>';
+    else h += '<div class="mh-g">' + side(true) + '<div class="mh-s">' + (played(g) && !g.nogame ? '<strong class="num">' + scoreHA(g) + '</strong><em class="' + r + '">' + RL[r] + '</em>' : '<strong class="gg">' + (!g.nogame && g.time ? esc(g.time) : 'gegen') + '</strong>' + (g.nogame ? '<em>Kein Spiel</em>' : isHurt(g) ? '<em>Lara ' + (g.pos === 'Krank' ? 'krank' : 'verletzt') + '</em>' : g.date < today() ? '<em>Ergebnis fehlt</em>' : '')) + '</div>' + side(false) + '</div>';
     h += '<p class="mh-d">' + esc(longDate(g.date) + (g.time ? ' · ' + g.time + ' Uhr' : '')) + '</p></section>';
     var facts = [[VL[venue(g)] || 'Ort', ort ? '<a href="' + esc(mapUrl(ort)) + '" target="_blank" rel="noopener" aria-label="' + esc(ort) + ' auf der Karte öffnen">' + esc(ort) + '</a>' : ''], ['Belag', esc(g.surface || '')], ['Wetter', esc([g.temp != null ? g.temp + ' °C' : '', g.wx].filter(Boolean).join(', '))], ['Anfahrt', g.km != null ? esc(g.km + ' km') : '']].filter(function (x) { return x[1]; });
     if (facts.length) h += '<dl class="mfacts">' + facts.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>';
@@ -4387,7 +4387,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var s = { km: 0, minT: 0, minF: 0, T: 0, P: 0, W: 0, D: 0, L: 0, GF: 0, GA: 0, goals: 0, conceded: 0, assists: 0, min: 0, blue: 0, yellow: 0, red: 0, gs: 0, gn: 0, qm: 0, qd: 0, cn: 0 };
     list.forEach(function (g) {
       if (g.nogame) return;
-      if (g.km > 0 && g.pos !== 'Verletzung' && g.date <= today()) s.km += g.km;
+      if (g.km > 0 && g.pos !== 'Verletzung' && g.pos !== 'Krank' && g.date <= today()) s.km += g.km;
       if (!notSub(g)) return;
       var pl = played(g);
       if (!pl && !(isT(g.comp) && g.date <= today())) return;
@@ -4409,7 +4409,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (g.nogame) right = '<span class="pill">Kein Spiel</span>';
     else if (played(g)) right = '<div class="score num"><span>' + scoreHA(g) + '</span><span class="badge ' + result(g) + '" title="' + RL[result(g)] + '">' + {W:'S',D:'U',L:'N'}[result(g)] + '</span></div>';
     else if (isT(g.comp) && g.date < today()) right = g.rank ? '<span class="score num"><span>' + g.rank + '.</span></span>' : '<span class="pill">Turnier</span>';
-    else if (isHurt(g)) right = '<span class="pill">Verletzt</span>';
+    else if (isHurt(g)) right = '<span class="pill">' + (g.pos === 'Krank' ? 'Krank' : 'Verletzt') + '</span>';
     else if (g.date < today()) right = '<span class="missing">Ergebnis fehlt</span>';
     else right = '<span class="time num">' + esc(g.time || '') + '</span>';
     var inner = '<div class="date"><div class="d num">' + pad(d.getDate()) + '</div><div class="m">' + d.toLocaleDateString('de-AT', { month: 'short' }).replace('.', '') + '</div><div class="y">' + d.getFullYear() + '</div></div>' +
