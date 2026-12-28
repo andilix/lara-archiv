@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '408b26cf957a53ed') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '5f5861a61861abad') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -50,7 +50,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,700;1,8..60,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap">
 <style>
 /* Layout: one calm column built for the phone. Soft rounded cards on a cool off-white ground, a segmented tab control, a green-to-teal match hero with a faint centre circle, heavy rounded numerals. */
 :root {
@@ -645,9 +645,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 @media (max-width: 389px) { .mdy-k { padding: 13px 12px; } .mdy-k h2 { font-size: 15px !important; gap: 5px; } .mdy-k h2 svg { width: 19px; height: 19px; } .mdy-w { gap: 7px; } .mdy-w svg { width: 44px; height: 44px; } .mdy-w b { font-size: 23px; } .mdy-b { padding: 8px 6px; font-size: 14px; gap: 5px; white-space: nowrap; } }
 @media (max-width: 339px) { .mdy-w { flex-direction: column; align-items: flex-start; } .mdy-r { grid-template-columns: minmax(0, 1fr); } }
 /* Saisonmagazin */
-.mg { display: grid; gap: 16px; --mgf: "Source Serif 4", Georgia, "Times New Roman", serif; }
+.mg { display: grid; gap: 16px; --mgf: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif; }
 .mg-head { display: grid; gap: 6px; } .mg-eb { font-size: 12.5px; font-weight: 700; letter-spacing: .06em; color: var(--accent); margin: 0; }
-.mg h1 { margin: 0; font-family: var(--mgf); font-weight: 700; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.08; letter-spacing: -.02em; color: var(--accent); text-wrap: balance; }
+.mg h1 { margin: 0; font-family: var(--mgf); font-weight: 800; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.08; letter-spacing: -.02em; color: var(--accent); text-wrap: balance; }
 .mg-lead { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
 .mg-top select { justify-self: end; font: inherit; font-size: 14px; font-weight: 700; min-height: 40px; max-width: 100%; padding: 6px 10px; border: 0; border-radius: 12px; background: rgba(255, 255, 255, .18); color: #fff; } .mg-top select option { color: #1C1314; }
 .mdy-top.mg-top { grid-template-columns: 44px minmax(0, 1fr) auto; }
@@ -655,24 +655,24 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .mg-hero > img { position: absolute; z-index: -2; top: 0; right: -13%; height: 100%; width: auto; max-width: none; }
 .mg-hero::before { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(100deg, #640915 0, #A3121F 100%); clip-path: polygon(0 0, 59% 0, 37% 100%, 0 100%); }
 .mg-hero > span { display: block; width: 56%; padding: 18px 0 18px 18px; }
-.mg-hero b { display: block; font-family: var(--mgf); font-style: italic; font-weight: 700; font-size: clamp(24px, 7.2vw, 46px); line-height: 1.06; white-space: nowrap; letter-spacing: -.02em; }
+.mg-hero b { display: block; font-family: var(--mgf); font-weight: 800; font-size: clamp(24px, 7.2vw, 46px); line-height: 1.06; white-space: nowrap; letter-spacing: -.02em; }
 .mg-hero i { display: block; width: 44px; height: 2px; background: #fff; margin: 12px 0 10px; } .mg-hero small { display: block; max-width: 128px; font-size: 11.5px; font-weight: 700; letter-spacing: .1em; line-height: 1.45; } .mg-hero em { display: none; }
 .mg-btns { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; } .mg-btns .mdy-b { min-height: 52px; font-size: clamp(13.5px, 3.8vw, 15px); padding: 8px; gap: 6px; white-space: nowrap; } .rkm-it b { font-size: 14.5px !important; } .rkm-it small { font-size: 9.5px !important; } .mdy-b.o { background: var(--surface); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
-.mg-sh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; } .mg-sh h2, .mg-p h2 { margin: 0; font-family: var(--mgf) !important; font-size: 24px !important; font-weight: 700 !important; letter-spacing: -.02em; color: var(--accent) !important; } .mg-sh .link { padding: 6px 0; font-size: 14px; }
+.mg-sh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 4px; } .mg-sh h2, .mg-p h2 { margin: 0; font-family: var(--mgf) !important; font-size: 23px !important; font-weight: 800 !important; letter-spacing: -.02em; color: var(--accent) !important; } .mg-sh .link { padding: 6px 0; font-size: 14px; }
 .mg-cs { display: grid; gap: 12px; } .mg-c { display: grid; grid-template-columns: 36% minmax(0, 1fr); padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: var(--surface); color: var(--fg); text-align: left; box-shadow: var(--shadow); } .mg-c > img { width: 100%; height: 100%; min-height: 122px; object-fit: cover; display: block; }
-.mg-c > span { padding: 13px 12px 12px 14px; display: grid; gap: 6px; align-content: center; } .mg-c b { font-family: var(--mgf); font-weight: 700; font-size: 18.5px; line-height: 1.15; letter-spacing: -.02em; color: var(--accent); } .mg-c small { font-size: 13.5px; line-height: 1.4; color: var(--muted); } .mg-c u { text-decoration: none; display: flex; align-items: center; justify-content: space-between; color: var(--accent); } .mg-c .ic { width: 32px; height: 32px; border-radius: 9px; background: var(--tint); display: grid; place-items: center; } .mg-c svg { width: 20px; height: 20px; }
-.mg-p { display: grid; gap: 18px; align-content: start; } .mg-p h2 { font-size: clamp(29px, 8vw, 38px) !important; line-height: 1.08; text-wrap: balance; } .mg-p h3 { margin: 0; font-family: var(--mgf); font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
-.mg-p section { display: grid; gap: 10px; } .mg-big { display: flex; align-items: center; gap: 16px; } .mg-big strong { font-family: var(--mgf); font-size: clamp(76px, 25vw, 112px); line-height: .85; font-weight: 700; letter-spacing: -.05em; color: var(--accent); } .mg-big span { font-size: 16px; line-height: 1.45; }
+.mg-c > span { padding: 13px 12px 12px 14px; display: grid; gap: 6px; align-content: center; } .mg-c b { font-family: var(--mgf); font-weight: 800; font-size: 18.5px; line-height: 1.15; letter-spacing: -.02em; color: var(--accent); } .mg-c small { font-size: 13.5px; line-height: 1.4; color: var(--muted); } .mg-c u { text-decoration: none; display: flex; align-items: center; justify-content: space-between; color: var(--accent); } .mg-c .ic { width: 32px; height: 32px; border-radius: 9px; background: var(--tint); display: grid; place-items: center; } .mg-c svg { width: 20px; height: 20px; }
+.mg-p { display: grid; gap: 18px; align-content: start; } .mg-p h2 { font-size: clamp(29px, 8vw, 38px) !important; line-height: 1.08; text-wrap: balance; } .mg-p h3 { margin: 0; font-family: var(--mgf); font-size: 20px; font-weight: 800; letter-spacing: -.01em; }
+.mg-p section { display: grid; gap: 10px; } .mg-big { display: flex; align-items: center; gap: 16px; } .mg-big strong { font-family: var(--mgf); font-size: clamp(76px, 25vw, 112px); line-height: .85; font-weight: 800; letter-spacing: -.05em; color: var(--accent); } .mg-big span { font-size: 16px; line-height: 1.45; }
 .mg-bar { display: flex; height: 14px; border-radius: 99px; overflow: hidden; gap: 2px; } .mg-bar i { display: block; } .mg-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14px; } .mg-leg span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 6px; }
-.mg-nums { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } .mg-nums div { display: flex; flex-direction: column-reverse; padding: 12px 0; border-top: 1px solid var(--line); } .mg-nums dd { margin: 0; font-family: var(--mgf); font-size: 29px; font-weight: 700; line-height: 1.1; letter-spacing: -.02em; } .mg-nums dt { font-size: 13.5px; color: var(--muted); }
+.mg-nums { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; } .mg-nums div { display: flex; flex-direction: column-reverse; padding: 12px 0; border-top: 1px solid var(--line); } .mg-nums dd { margin: 0; font-family: var(--mgf); font-size: 29px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; } .mg-nums dt { font-size: 13.5px; color: var(--muted); }
 .mg-m { display: grid; gap: 14px; } .mg-m > button { border: 0; padding: 0; background: var(--surface); color: var(--fg); border-radius: 18px; overflow: hidden; text-align: left; box-shadow: var(--shadow); display: block; width: 100%; } .mg-m img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; } .mg-m span { display: grid; gap: 4px; padding: 14px 16px; } .mg-m b { font-family: var(--mgf); font-size: 20px; line-height: 1.2; letter-spacing: -.01em; } .mg-m small { font-size: 13px; color: var(--muted); } .mg-m em { font-style: normal; font-size: 13.5px; font-weight: 700; color: var(--accent); }
-.mg-qa { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); } .mg-qa b { font-size: 14px; color: var(--accent); } .mg-qa p { margin: 0; font-family: var(--mgf); font-style: italic; font-weight: 700; font-size: 21px; line-height: 1.35; overflow-wrap: anywhere; }
+.mg-qa { display: grid; gap: 4px; padding-top: 14px; border-top: 1px solid var(--line); } .mg-qa b { font-size: 14px; color: var(--accent); } .mg-qa p { margin: 0; font-family: inherit; font-weight: 600; font-size: 18.5px; line-height: 1.35; overflow-wrap: anywhere; }
 .mg-ed label { display: grid; gap: 6px; font-weight: 700; font-size: 14.5px; } .mg-ed textarea { width: 100%; min-height: 84px; font: inherit; font-weight: 500; font-size: 16px; padding: 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
 .mg-cmp { width: 100%; border-collapse: collapse; font-size: 15px; } .mg-cmp th { font-size: 13px; font-weight: 600; color: var(--muted); text-align: right; padding: 6px 0; } .mg-cmp td { padding: 10px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 700; } .mg-cmp td:first-child, .mg-cmp th:first-child { text-align: left; font-weight: 500; }
 .mg-g { display: grid; } .mg-g > button { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: 10px; align-items: center; min-height: 46px; padding: 6px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg); text-align: left; font-size: 15px; } .mg-g i { font-style: normal; font-size: 13px; color: var(--muted); } .mg-g strong { font-size: 15px; white-space: nowrap; } .mg-g .W { color: var(--win); } .mg-g .D { color: var(--draw); } .mg-g .L { color: var(--loss); }
 .mg-ul { margin: 0; padding: 0; list-style: none; } .mg-ul li { padding: 11px 0; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.4; } .mg-ul small { display: block; font-size: 13px; color: var(--muted); }
 .mg-ph { width: 100%; border-radius: 18px; display: block; }
-.mg-ct { display: grid; } .mg-ct button { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg); padding: 0 2px; font-family: var(--mgf); font-weight: 700; font-size: 19px; text-align: left; } .mg-ct svg { width: 20px; height: 20px; color: var(--accent); }
+.mg-ct { display: grid; } .mg-ct button { display: flex; align-items: center; justify-content: space-between; min-height: 52px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--fg); padding: 0 2px; font-family: var(--mgf); font-weight: 800; font-size: 19px; text-align: left; } .mg-ct svg { width: 20px; height: 20px; color: var(--accent); }
 .mg-nav { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 10px; margin-top: 6px; } .mg-nav .mdy-b { min-height: 54px; } .mg-pr { display: flex; gap: 4px; } .mg-pr i { flex: 1; height: 3px; border-radius: 3px; background: var(--line); } .mg-pr i.on { background: var(--accent); }
 @media (min-width: 600px) { .mg-hero { min-height: 290px; } .mg-hero > img { right: 0; } .mg-hero > span { width: 47%; padding-left: 28px; } .mg-hero small { max-width: none; } .mg-hero em { display: block; max-width: 270px; margin-top: 12px; font-size: 14.5px; line-height: 1.45; } .mg-hero::before { clip-path: polygon(0 0, 60% 0, 46% 100%, 0 100%); } .mg-cs { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mg-c { grid-template-columns: minmax(0, 1fr); align-content: start; } .mg-c > img { height: 108px; min-height: 0; } .mg-c > span { align-content: start; } .mg-m { grid-template-columns: 1fr 1fr; align-items: start; } }
 /* Rückblick: ein Knopf, Menü von unten */
@@ -1277,15 +1277,15 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function mgFlip(d) { var ch = mgChapters(), i = ch.findIndex(function (c) { return c[0] === mgP; }) + d; if (i < 0 || i >= ch.length || mgDraft) return; mgP = ch[i][0]; render(); window.scrollTo(0, 0); }
   async function mgCover() {
-    var W = 1240, H = 1754, c = document.createElement('canvas'), x = c.getContext('2d'), F = '"Source Serif 4", Georgia, "Times New Roman", serif', n = state.child || 'Lara'; c.width = W; c.height = H;
-    try { await Promise.all([document.fonts.load('italic 700 100px "Source Serif 4"'), document.fonts.load('700 40px "Plus Jakarta Sans"')]); } catch (e) {}
+    var W = 1240, H = 1754, c = document.createElement('canvas'), x = c.getContext('2d'), F = '"Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif', n = state.child || 'Lara'; c.width = W; c.height = H;
+    try { await Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"'), document.fonts.load('700 40px "Plus Jakarta Sans"')]); } catch (e) {}
     var bg = await loadImg(MGIMG[1]), si = curSeason === 'alle' ? {} : ((state.seasons || {})[curSeason] || {}), pid = si.avatar || state.photo, cu = CUTS[pid] || CUTS[state.photo], pic = cu ? await loadImg('/_blob/' + cu[0]) : null;
     x.fillStyle = '#6A0A16'; x.fillRect(0, 0, W, H);
     if (bg) { var t = document.createElement('canvas'); t.width = 42; t.height = 48; t.getContext('2d').drawImage(bg, bg.width * .5, 0, bg.width * .5, bg.height, 0, 0, 42, 48); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(t, 0, 420, W, H - 420); }
     var putPic = function () { if (!pic) return; var ph = cu[2] ? H - 700 : Math.min(1000, 960 * pic.height / pic.width), pw = ph * pic.width / pic.height; x.save(); x.shadowColor = 'rgba(30,0,6,.45)'; x.shadowBlur = 50; x.drawImage(pic, cu[2] ? (W - pw) / 2 + 60 : W - pw - Math.max(20, (W - pw) * .28), H - ph, pw, ph); x.restore(); };
     if (cu && cu[2]) putPic();
     var gr = x.createLinearGradient(0, 0, W, 900); gr.addColorStop(0, '#5C0814'); gr.addColorStop(1, '#B3182B'); x.fillStyle = gr; x.beginPath(); x.moveTo(0, 0); x.lineTo(W, 0); x.lineTo(W, 560); x.lineTo(0, 1010); x.closePath(); x.fill();
-    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.font = 'italic 700 168px ' + F;
+    x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.font = '800 158px ' + F;
     (curSeason === 'alle' ? ['Eine Karriere', 'voller', 'Momente'] : ['Eine Saison', 'voller', 'Momente']).forEach(function (l, i) { x.fillText(l, 90, 240 + i * 168); });
     x.fillRect(96, 632, 130, 6); x.font = '700 38px "Plus Jakarta Sans", system-ui, sans-serif'; if ('letterSpacing' in x) x.letterSpacing = '6px'; x.fillText((curSeason === 'alle' ? n + 's Laufbahn' : n + 's Saison ' + curSeason).toUpperCase(), 96, 706); if ('letterSpacing' in x) x.letterSpacing = '0px';
     if (cu && !cu[2]) putPic();
@@ -2263,11 +2263,11 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var api = {
       W: PW, H: PH,
       page: function (bg) { cur = { c: '' }; pages.push(cur); if (bg) api.rect(0, 0, PW, PH, bg); },
-      width: function (t, size, bold, serif) { mc.font = (bold ? 'bold ' : '') + (serif ? '100px "Times New Roman", Times, serif' : '100px Arial, Helvetica, sans-serif'); return mc.measureText(String(t)).width / 100 * size / k; },
+      width: function (t, size, bold, serif) { mc.font = (bold ? 'bold ' : '') + '100px Arial, Helvetica, sans-serif'; return mc.measureText(String(t)).width / 100 * size / k; },
       wrap: function (t, size, bold, maxW) { var ws = String(t).split(/\s+/), ls = [], c = ''; ws.forEach(function (w) { var tt = c ? c + ' ' + w : w; if (c && api.width(tt, size, bold) > maxW) { ls.push(c); c = w; } else c = tt; }); if (c) ls.push(c); return ls; },
       text: function (t, x, y, size, o) {
         o = o || {}; var w = api.width(t, size, o.bold, o.serif), xx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
-        cur.c += 'BT\n' + col(o.color || '#1C1314', 'rg') + '/' + (o.serif ? 'F3' : o.bold ? 'F2' : 'F1') + ' ' + f(size) + ' Tf\n' + f(xx * k) + ' ' + f(H - y * k) + ' Td\n(' + enc(t) + ') Tj\nET\n';
+        cur.c += 'BT\n' + col(o.color || '#1C1314', 'rg') + '/' + (o.serif || o.bold ? 'F2' : 'F1') + ' ' + f(size) + ' Tf\n' + f(xx * k) + ' ' + f(H - y * k) + ' Td\n(' + enc(t) + ') Tj\nET\n';
       },
       rect: function (x, y, w, h, fill, stroke) { cur.c += (fill ? col(fill, 'rg') : '') + (stroke ? col(stroke, 'RG') + '0.6 w\n' : '') + f(x * k) + ' ' + f(H - (y + h) * k) + ' ' + f(w * k) + ' ' + f(h * k) + ' re ' + (fill && stroke ? 'B' : fill ? 'f' : 'S') + '\n'; },
       image: function (im, x, y, w, h) {
@@ -2478,7 +2478,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       var foot = function () { P.text('Saisonmagazin ' + mgSn() + ' · Seite ' + pn, 105, 290, 8, { align: 'center', color: MUT }); pn++; };
       var newPage = function () { if (pn > 1) foot(); else pn++; P.page(); y = 20; };
       var ensure = function (h) { if (y + h > 278) newPage(); };
-      var head = function (t) { ensure(16); y += 6; y += 3; P.text(t, 15, y, 21, { bold: true, serif: true, color: RED }); P.rect(15, y + 2.6, 22, 0.8, RED); y += 11; };
+      var head = function (t) { ensure(16); y += 6; y += 3; P.text(t, 15, y, 19, { bold: true, serif: true, color: RED }); P.rect(15, y + 2.6, 22, 0.8, RED); y += 11; };
       var para = function (t, size, bold, color) { P.wrap(t, size, bold, 178).forEach(function (l) { ensure(size * 0.5); P.text(l, 17, y, size, { bold: bold, color: color }); y += size * 0.45; }); };
       // cover
       var cov = await mgCover(); P.page(); P.image(cov, 0, 0, 210, 297);
@@ -2487,7 +2487,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       head('Die Saison in Zahlen');
       var zn = pl.filter(function (g) { return cleanSheet(g); }).length, pens = pl.reduce(function (a, g) { return a + (g.pens || 0); }, 0);
       var tiles = [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Torverhältnis', s.GF + ':' + s.GA], ['Gegentore', s.conceded], ['Zu null', zn], ['Elfer gehalten', pens], ['Turniere', s.T], ['Spielminuten', fmtN(s.min)], ['Spielminuten Tor', fmtN(s.minT)], ['Spielminuten Feld', fmtN(s.minF)], ['Gefahrene km', fmtN(s.km)]];
-      tiles.forEach(function (t, j) { var cx = 15 + (j % 5) * 36.4, cy = y + Math.floor(j / 5) * 23; P.rect(cx, cy, 34, 20, '#FFFFFF', LINE); P.text(String(t[1]), cx + 17, cy + 10, 18, { bold: true, serif: true, align: 'center', color: RED }); P.text(t[0], cx + 17, cy + 16, 7.5, { align: 'center', color: MUT }); });
+      tiles.forEach(function (t, j) { var cx = 15 + (j % 5) * 36.4, cy = y + Math.floor(j / 5) * 23; P.rect(cx, cy, 34, 20, '#FFFFFF', LINE); P.text(String(t[1]), cx + 17, cy + 10, 16, { bold: true, serif: true, align: 'center', color: RED }); P.text(t[0], cx + 17, cy + 16, 7.5, { align: 'center', color: MUT }); });
       y += Math.ceil(tiles.length / 5) * 23 + 4;
       var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
       var aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; }), tn = list.filter(function (g) { return g.rank > 0; });
