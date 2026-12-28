@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '9e307ab4b71c46ae') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'a55dc904de156ece') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2149,6 +2149,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     profilepdf: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18a5 5 0 0 1 9 0"/>',
     share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/>',
     img: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',
+    vid: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>',
     go: '<path d="M9 5l7 7-7 7"/>',
     dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
   };
@@ -4175,7 +4176,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function vVs(v) { var g = vGame(v); if (!g) return ''; var own = g.club || state.team || ''; return isT(g.comp) ? g.opp : awayG(g) ? g.opp + ' – ' + own : own + ' – ' + g.opp; }
   function vMB(n) { return String(Math.round(n / 1048576 * 10) / 10).replace('.', ',') + ' MB'; }
   function vCard(v) { return '<button type="button" class="va-c keep" data-act="vplay" data-id="' + esc(v.id) + '"><span class="va-p">' + (v.poster ? '<img loading="lazy" src="/_blob/' + esc(v.poster) + '" alt="">' : '') + '<i aria-hidden="true"></i>' + (v.dur ? '<em class="num">' + vTime(v.dur) + '</em>' : '') + '</span><span class="va-t" style="margin:0;background:none;border-radius:0;color:inherit;font-weight:400"><b>' + esc(v.t) + '</b><small class="num">' + esc([vDate(v) ? fmtD(vDate(v)) : '', vVs(v)].filter(Boolean).join(' · ')) + '</small><span>' + esc(v.c) + '</span></span></button>'; }
-  function photoSwitch() { return '<div class="va-sw" role="group" aria-label="Fotos oder Videos"><button type="button" class="keep" data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos') + '">Fotos</button><button type="button" class="keep" data-act="tab" data-v="videos" aria-pressed="' + (view === 'videos') + '">Videos</button></div>'; }
+  function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')], 1]]); }
   function vCanAdd() { return !viewOnly && !forcedRO && !family && !!assets; }
   function renderVideos() {
     var all = vids().filter(function (v) { return curSeason === 'alle' || (vDate(v) ? (vGame(v) || {}).season || seasonOf(vDate(v)) : '') === curSeason; }), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
