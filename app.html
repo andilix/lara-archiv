@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'd8638ce78a51f6a0') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e70b9f54857822d8') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2407,7 +2407,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + qMenu([['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['report', 'Bericht'], ['recap', 'Rückblick'], ['paper', 'Fußballzeitung'], ['diary', 'Tagebuch']].concat([['weg', 'Wegbegleiter']]).concat(cbEv() ? [['comeback', 'Comeback']] : []), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
+    var h = header() + tabs() + qMenu([['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['report', 'Bericht'], ['recap', 'Rückblick'], ['paper', 'Fußballzeitung']].concat([['weg', 'Wegbegleiter']]), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
