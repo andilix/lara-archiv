@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '86573e57fbf70513') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '00fb94268d7fc69c') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -784,6 +784,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .memc .badge { display: inline-grid; vertical-align: 2px; margin-left: 4px; } .memc .mtx small { display: block; } .memc small.mm { margin-top: 3px; font-weight: 700; color: #FFD76A; opacity: 1; }
 .memc.np { background: radial-gradient(120% 130% at 85% 0, #D63A2F 0, #A3121F 45%, #5C0B16 100%); } .memc.np > span.mtx { position: static; display: block; background: none; padding: 6px 16px 16px; text-align: center; } .memc.np > span.mcr { position: static; display: flex; justify-content: center; gap: 26px; padding: 20px 16px 8px; background: none; } .mcr i { width: 72px; height: 72px; border-radius: 50%; background: #fff; color: #A3121F; font-style: normal; font-weight: 800; font-size: 20px; display: grid; place-items: center; overflow: hidden; } .memc .mcr img { width: 50px; height: 50px; aspect-ratio: 1; object-fit: contain; }
 .memx { margin-top: 8px; background: var(--surface); border-radius: 16px; box-shadow: var(--shadow); padding: 0 14px; } .memx button { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto 26px; gap: 8px; align-items: center; width: 100%; min-height: 50px; padding: 7px 0; border: 0; background: none; color: var(--fg); text-align: left; font-size: 14.5px; } .memx button + button { border-top: 1px solid var(--line); } .memx button > span:first-child { font-size: 13px; color: var(--muted); } .memx b { font-weight: 700; overflow-wrap: anywhere; }
+#zi-wa { display: flex; justify-content: center; text-align: center; text-decoration: none; background: var(--accent); border-color: var(--accent); color: var(--accent-fg); } .zp { background: var(--bg); border-radius: 14px; padding: 10px 12px; } .zp small { color: var(--muted); } .zp p { margin: 4px 0 0; white-space: pre-line; overflow-wrap: anywhere; font-size: 14px; }
 .zi section { display: grid; gap: 10px; } .zi section h2 { margin: 8px 0 0; } .zc { background: var(--surface); border-radius: 20px; box-shadow: var(--shadow); padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; } .zh { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .zh b { display: block; font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; } .zh div small, .zn small, .zo small { display: block; color: var(--muted); font-size: 13px; line-height: 1.4; } .zh strong { font-size: 26px; font-weight: 800; line-height: 1; white-space: nowrap; } .zh strong small { font-size: 14px; color: var(--muted); font-weight: 600; }
 .zb { height: 12px; border-radius: 8px; background: var(--surface2); overflow: hidden; } .zb i { display: block; height: 100%; border-radius: 8px; background: var(--accent); } .zb.ok i { background: #12966A; } .zs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; } .zs i { height: 14px; border-radius: 5px; background: var(--surface2); } .zs i.n { background: var(--z); } .zs i.g { background: color-mix(in srgb, var(--muted) 38%, var(--surface)); }
 .zt { margin: 0; font-size: 14px; color: var(--muted); } .zc.ok .zt { color: #0E7D58; font-weight: 700; } .zw { margin: 0; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; } .zr { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; } .zr .btn { padding-left: 11px; padding-right: 11px; } .zr .link { min-height: 40px; padding: 0 3px; font-size: 14px; } .zl { width: 100%; height: auto; display: block; } .zl .l { fill: none; stroke: var(--accent); stroke-width: 2.500; stroke-linejoin: round; } .zl circle { fill: var(--accent); } .zl .t { fill: none; stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 5; }
@@ -2089,7 +2090,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     x.log = (x.log || []).concat([e]); cbPh = ''; cbDraft = ''; formDirty = false; persist(); render();
   }
   // ZIELE: eigenes Dokument club/goals, damit ältere offene Fenster nichts überschreiben
-  var zi = { list: (function () { try { var q = JSON.parse(localStorage.getItem('spieltag-v1') || '{}').ziele; if (Array.isArray(q)) localStorage.setItem('spieltag-z', JSON.stringify(q)); else q = JSON.parse(localStorage.getItem('spieltag-z') || '[]'); return q; } catch (e) { return []; } })(), ref: null, ready: false, err: '', open: '', form: null, busy: false };
+  var zi = { list: (function () { try { var q = JSON.parse(localStorage.getItem('spieltag-v1') || '{}').ziele; if (Array.isArray(q)) localStorage.setItem('spieltag-z', JSON.stringify(q)); else q = JSON.parse(localStorage.getItem('spieltag-z') || '[]'); return q; } catch (e) { return []; } })(), ref: null, ready: false, err: '', open: '', form: null, busy: false, fb: '', fw: '' };
   var ZIA = ['1 gegen 1', 'Hohe Bälle', 'Reaktion auf der Linie', 'Stellungsspiel', 'Abschlag und Abstoß', 'Spiel mit dem Fuß', 'Schwacher Fuß', 'Kommandos geben', 'Elfmeter', 'Konzentration'];
   var ZIM = {
     zn: { t: 'Spiele zu null', u: ['Spiel', 'Spiele'], f: function (L) { return L.filter(cleanSheet).length; } },
@@ -2155,6 +2156,21 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return h + (f.err ? '<p class="err" role="alert">' + esc(f.err) + '</p>' : '') + '<div class="row"><button class="btn primary" type="submit">Speichern</button><button type="button" class="btn keep" data-act="zicancel">Abbrechen</button></div></form>';
   }
   function ziHint(m, s) { var M = ZIM[m], a = M.f(ziGames(s)), p = ziPrev(s), b = ziGames(p).length ? M.f(ziGames(p)) : null; return 'Derzeit ' + ziN(a) + ' in ' + esc(s) + (b != null ? ', in ' + p + ' waren es ' + ziN(b) : '') + '. Turniere zählen nicht mit.'; }
+  // Feedback mit dem aktuellen Stand per WhatsApp verschicken
+  function ziShare() { var s = ziSeason(); return zi.list.filter(function (z) { return z.k !== 'num' || z.s === s; }); }
+  function ziMsg() {
+    var L = ziShare(), one = L.filter(function (z) { return z.id === zi.fw; }), n = state.child || 'Lara'; if (one.length) L = one;
+    return '*Ziele von ' + n + '* (Stand ' + fmtD(today()) + ')\n' + L.map(function (z) {
+      var S = ziSt(z); if (z.k === 'num') { var M = ZIM[z.m] || ZIM.zn; return '• ' + M.t + ' ' + z.s + ': ' + ziN(S.v) + ' (' + (M.max ? 'höchstens ' : 'Ziel ') + ziN(z.to) + ')' + (S.ok ? ' ✅' : ''); }
+      return '• ' + z.t + ': Stufe ' + z.now + ' von 10 (Start ' + z.from + ', Ziel ' + z.to + ')' + (S.on ? ' ✅' : '');
+    }).join('\n') + (zi.fb.trim() ? '\n\n' + zi.fb.trim() : '');
+  }
+  function ziWa() { return 'https://wa.me/?text=' + encodeURIComponent(ziMsg()); }
+  function ziFb() {
+    var L = ziShare(); if (!L.length || zi.form) return '';
+    return '<section><h2>Feedback senden</h2><div class="zc zf">' + (L.length > 1 ? '<label>Welcher Fortschritt?<select id="zi-fw"><option value="">Alle Ziele</option>' + L.map(function (z) { return '<option value="' + esc(z.id) + '"' + (zi.fw === z.id ? ' selected' : '') + '>' + esc(z.k === 'num' ? (ZIM[z.m] || ZIM.zn).t : z.t) + '</option>'; }).join('') + '</select></label>' : '') +
+      '<label>Dein Feedback<textarea id="zi-fb" rows="3" maxlength="600" placeholder="Zum Beispiel: Heute im Training viel lauter dirigiert">' + esc(zi.fb) + '</textarea></label><div class="zp"><small>So sieht die Nachricht aus</small><p id="zi-fp">' + esc(ziMsg().replace(/^\*|\*(?= \()/g, '')) + '</p></div><a class="btn primary" id="zi-wa" href="' + esc(ziWa()) + '" target="_blank" rel="noopener">Per WhatsApp senden</a></div></section>';
+  }
   function renderGoals() {
     var s = ziSeason(), L = zi.list, ed = ziEd(), n = esc(state.child || 'Lara'), num = L.filter(function (z) { return z.k === 'num' && z.s === s; }), sk = L.filter(function (z) { return z.k !== 'num' && !z.done; }), dn = L.filter(function (z) { return z.k !== 'num' && z.done; }).sort(function (a, b) { return b.done.localeCompare(a.done); });
     var all = num.concat(sk, dn), ok = all.filter(function (z) { return ziSt(z).ok; }).length, p = all.length ? all.reduce(function (a, z) { return a + ziSt(z).p; }, 0) / all.length : 0, C = 2 * Math.PI * 34;
@@ -2168,6 +2184,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (!all.length && !zi.form) h += '<div class="empty">' + (zi.ready || !ed ? 'Noch keine Ziele eingetragen. Fang mit einem an, das ' + n + ' selbst aussucht.' : 'Ziele werden geladen …') + '</div>';
     var F = ziFacts(s); if (F.length) h += '<section><h2>Das zeigen die Zahlen</h2><div class="zc zn">' + F.map(function (x) { return '<div><span><b>' + x.t + '</b><small>' + esc(x.c) + '</small></span><strong class="num' + (x.up > 0 ? ' u' : x.up < 0 ? ' d' : '') + '">' + x.v + (x.up ? '<small>' + (x.up > 0 ? 'besser' : 'schwächer') + '</small>' : '') + '</strong>' + (ed && x.m && s === season() && !num.some(function (z) { return z.m === x.m; }) ? '<button class="btn sm keep" data-act="zifrom" data-m="' + x.m + '" data-to="' + x.to + '">Als Ziel</button>' : '') + '</div>'; }).join('') + '</div></section>';
     if (dn.length) h += '<section><h2>Geschafft</h2>' + dn.map(c).join('') + '</section>';
+    h += ziFb();
     return h + '<p class="foot" style="text-align:left">Die Stufen von 1 bis 10 schätzt ihr selbst ein. Saisonziele rechnen sich aus den eingetragenen Spielen, ohne Turniere.</p></div>' + footer();
   }
   function ziKeep() { var f = zi.form, z = f && f.z; if (!z) return; var g = function (i) { var e = document.getElementById(i); return e ? e.value : null; }; if (z.k === 'num') { z.m = g('zi-m') || z.m; z.s = g('zi-s') || z.s; var v = parseFloat(String(g('zi-to') || '').replace(/\s/g, '').replace(',', '.')); z.to = v > 0 ? Math.round(v * 10) / 10 : 0; } else { if (g('zi-t') != null) z.t = g('zi-t').trim(); z.from = +g('zi-from') || z.from; z.to = +g('zi-goal') || z.to; z.how = (g('zi-how') || '').trim(); z.due = g('zi-due') || ''; } }
@@ -2196,7 +2213,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (q.k !== 'num') { if (!(q.log || []).length) q.now = q.from; q.done = q.now >= q.to ? q.done || today() : ''; }
     zi.list = f.neu ? zi.list.concat([q]) : zi.list.map(function (x) { return x.id === q.id ? q : x; }); zi.form = null; ziSave(); return true;
   }
-  function ziInput(e) { var o = { 'zi-v': 'zi-o', 'zi-from': 'zi-fo', 'zi-goal': 'zi-go' }[e.target.id]; if (o) { document.getElementById(o).textContent = e.target.value; return; } if (e.target.id === 'zi-m' || e.target.id === 'zi-s') { var m = val('zi-m'); document.getElementById('zi-hint').innerHTML = ziHint(m, val('zi-s')); document.getElementById('zi-tl').textContent = ZIM[m].max ? 'Höchstens' : 'Zielwert'; } }
+  function ziInput(e) { if (e.target.id === 'zi-fb' || e.target.id === 'zi-fw') { if (e.target.id === 'zi-fb') zi.fb = e.target.value; else zi.fw = e.target.value; document.getElementById('zi-fp').textContent = ziMsg().replace(/^\*|\*(?= \()/g, ''); document.getElementById('zi-wa').href = ziWa(); return; } var o = { 'zi-v': 'zi-o', 'zi-from': 'zi-fo', 'zi-goal': 'zi-go' }[e.target.id]; if (o) { document.getElementById(o).textContent = e.target.value; return; } if (e.target.id === 'zi-m' || e.target.id === 'zi-s') { var m = val('zi-m'); document.getElementById('zi-hint').innerHTML = ziHint(m, val('zi-s')); document.getElementById('zi-tl').textContent = ZIM[m].max ? 'Höchstens' : 'Zielwert'; } }
   function ziStart() { var L = zi.list.filter(function (z) { return z.k === 'num' ? z.s === season() : true; }); if (!L.length) return ''; var ok = L.filter(function (z) { return ziSt(z).ok; }).length, o = L.find(function (z) { return !ziSt(z).on; }); return nline('goals', 'Ziele: ' + ok + ' von ' + L.length + ' geschafft', o ? 'Als Nächstes: ' + (o.k === 'num' ? ZIM[o.m].t : o.t) : 'Alles auf Kurs', 'goals'); }
   // Heute vor … Jahren: alle Spiele vom selben Tag, sonst aus denselben Tagen, sonst ein Foto aus früheren Saisons
   function memory() {
