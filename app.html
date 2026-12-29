@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '4fdbcc0a8bd6cf5f') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '150436c6c396f424') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2371,6 +2371,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     }
     h += heroNext(next, bil);
     var MEM = memory(); if (MEM && MEM.exact) h += memoryHtml(MEM);
+    var more = all.filter(function (g) { return isOpen(g) && g.date >= t && g !== next; }).slice(0, 3);
+    if (more.length) h += '<section><h2>Weitere Termine</h2><div class="list">' + more.map(function (g) { return gameRow(g, false); }).join('') + '</div></section>';
     h += '<section><h2>Letztes Spiel</h2>';
     if (last) {
       var tiles = [['Tore', last.goals], ['Vorlagen', last.assists], ['Elfer gehalten', last.pens], ['Note', typeof last.grade === 'number' ? gfmt(last.grade) : null]].filter(function (x) { return x[1] != null && x[1] !== ''; });
@@ -2399,8 +2401,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += pkCall();
     if (next) { var rkp = rkPreview(next); if (rkp.length) h += '<section><h2>Rekord-Alarm</h2>' + rkList(rkp, false) + '</section>'; }
     if (last && last.date >= addDays(t, -7)) { var rkh = rkHits(last); if (rkh.length) { h += '<section><h2>🎉 Geschafft im letzten Spiel</h2>' + rkList(rkh, true) + '<div class="row" style="margin-top:8px"><button class="btn sm keep" data-act="edit" data-id="' + esc(last.id) + '">Zum Spiel gegen ' + esc(last.opp) + '</button></div></section>'; rkCelebrate('g:' + last.id); } }
-    var more = all.filter(function (g) { return isOpen(g) && g.date >= t && g !== next; }).slice(0, 3);
-    if (more.length) h += '<section><h2>Weitere Termine</h2><div class="list">' + more.map(function (g) { return gameRow(g, false); }).join('') + '</div></section>';
     var MS = milestones(), lim = ymd(new Date(Date.now() - 30 * 86400000)), recent = MS.list.filter(function (m) { return m.g.date >= lim; }).reverse().slice(0, 3);
     var nxt = MS.next.filter(function (m) { return MS.count[m.key] >= m.n * .95; }); // erst ab 95 % zeigen
     if (recent.length || nxt.length) {
