@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6d2f84c3fee78577') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'fa065438de562bcc') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2138,16 +2138,19 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     }).join('') + '</div></section>';
   }
   function repPage() { var pg = VIEWNAMES[view] || view, g = view === 'ginfo' ? state.games.find(function (x) { return x.id === editId; }) : null; return g ? pg + ' ' + fdate(g) + ' ' + (g.opp || '') : pg; }
+  // Alle WhatsApp-Nachrichten gehen fest an diese Nummer
+  var WANR = (function () { try { var q = JSON.parse(localStorage.getItem('spieltag-v1') || '{}').wanr; if (q) localStorage.setItem('spieltag-w', q); else q = localStorage.getItem('spieltag-w') || ''; return q; } catch (e) { return ''; } })();
+  function waUrl() { return 'https://wa.me/' + WANR + '?text='; }
   function repMsgText(t) { return 'Fehler im Lara Fußball Laufbahn (Seite: ' + repPage() + '):\n' + (t || ''); }
   function updateRepLinks() {
     var ta = document.getElementById('rep-text'), t = ta ? ta.value.trim() : '', wa = document.getElementById('rep-wa'), ml = document.getElementById('rep-mail');
-    if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(repMsgText(t));
+    if (wa) wa.href = waUrl() + encodeURIComponent(repMsgText(t));
     if (ml) ml.href = 'mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Laufbahn') + '&body=' + encodeURIComponent(repMsgText(t));
   }
   function reportDialog() {
     if (!repOpen) return '';
     if (forcedRO || !repCol) return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Schreib es hier hinein und schick es per WhatsApp oder E-Mail an Andi.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
-      '<div class="row" style="margin-top:10px"><a class="btn rsend" id="rep-wa" style="text-decoration:none" href="https://wa.me/?text=' + encodeURIComponent(repMsgText('')) + '" target="_blank" rel="noopener">Per WhatsApp senden</a><a class="btn" id="rep-mail" style="text-decoration:none" href="mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Laufbahn') + '">Per E-Mail</a>' + (cmts && cmts.openComposer ? '<button class="btn" type="button" data-act="repcmt">Als Kommentar</button>' : '') + '<button class="btn" type="button" data-act="repclose">Schließen</button></div><p class="rmsg" role="status">' + esc(repMsg) + '</p></div></div>';
+      '<div class="row" style="margin-top:10px"><a class="btn rsend" id="rep-wa" style="text-decoration:none" href="' + waUrl() + encodeURIComponent(repMsgText('')) + '" target="_blank" rel="noopener">Per WhatsApp senden</a><a class="btn" id="rep-mail" style="text-decoration:none" href="mailto:?subject=' + encodeURIComponent('Fehler im Lara Fußball Laufbahn') + '">Per E-Mail</a>' + (cmts && cmts.openComposer ? '<button class="btn" type="button" data-act="repcmt">Als Kommentar</button>' : '') + '<button class="btn" type="button" data-act="repclose">Schließen</button></div><p class="rmsg" role="status">' + esc(repMsg) + '</p></div></div>';
     return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Zum Beispiel ein falsches Ergebnis oder ein Tippfehler.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
       '<p class="rmsg" role="status">' + esc(repMsg) + '</p><div class="row"><button class="btn rsend" type="button" data-act="repsend">Senden</button><button class="btn" type="button" data-act="repclose">Abbrechen</button></div></div></div>';
   }
@@ -2279,7 +2282,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       return '• ' + z.t + ': Stufe ' + z.now + ' von 10 (Start ' + z.from + ', Ziel ' + z.to + ')' + (S.on ? ' ✅' : '');
     }).join('\n') + (zi.fb.trim() ? '\n\n' + zi.fb.trim() : '');
   }
-  function ziWa() { return 'https://wa.me/?text=' + encodeURIComponent(ziMsg()); }
+  function ziWa() { return waUrl() + encodeURIComponent(ziMsg()); }
   function ziFb() {
     var L = ziShare(); if (!L.length || zi.form) return '';
     return '<section><h2>Feedback senden</h2><div class="zc zf">' + (L.length > 1 ? '<label>Welcher Fortschritt?<select id="zi-fw"><option value="">Alle Ziele</option>' + L.map(function (z) { return '<option value="' + esc(z.id) + '"' + (zi.fw === z.id ? ' selected' : '') + '>' + esc(z.k === 'num' ? (ZIM[z.m] || ZIM.zn).t : z.t) + '</option>'; }).join('') + '</select></label>' : '') +
