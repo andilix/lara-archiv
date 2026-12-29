@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '7ec3106820bfe6d1') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '2a7fc612b92a1a3a') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2404,7 +2404,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var more = all.filter(function (g) { return isOpen(g) && g.date >= t && g !== next; }).slice(0, 3);
     if (more.length) h += '<section><h2>Weitere Termine</h2><div class="list">' + more.map(function (g) { return gameRow(g, false); }).join('') + '</div></section>';
     var MS = milestones(), lim = ymd(new Date(Date.now() - 30 * 86400000)), recent = MS.list.filter(function (m) { return m.g.date >= lim; }).reverse().slice(0, 3);
-    var nxt = MS.next.filter(function (m) { return m.key === 'sp' || m.key === 'mi' || (m.key === 'zn' && MS.count.zn > 0); });
+    var nxt = MS.next.filter(function (m) { return MS.count[m.key] >= m.n * .95; }); // erst ab 95 % zeigen
     if (recent.length || nxt.length) {
       h += '<section><h2>Jubiläen</h2>' + (recent.length ? '<div class="list">' + recent.map(msRow).join('') + '</div>' : '');
       if (nxt.length) h += '<div class="row" style="margin-top:8px">' + nxt.map(function (m) { return '<span class="pill ok">' + esc('Noch ' + fmtN(m.left) + ' ' + (m.key === 'mi' ? 'Minuten bis ' : m.unit + ' bis zum ') + m.label) + '</span>'; }).join('') + '</div>';
