@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== 'c9733a6ea5017182') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '86573e57fbf70513') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2089,7 +2089,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     x.log = (x.log || []).concat([e]); cbPh = ''; cbDraft = ''; formDirty = false; persist(); render();
   }
   // ZIELE: eigenes Dokument club/goals, damit ältere offene Fenster nichts überschreiben
-  var zi = { list: [], ref: null, ready: false, err: '', open: '', form: null, busy: false };
+  var zi = { list: (function () { try { var q = JSON.parse(localStorage.getItem('spieltag-v1') || '{}').ziele; if (Array.isArray(q)) localStorage.setItem('spieltag-z', JSON.stringify(q)); else q = JSON.parse(localStorage.getItem('spieltag-z') || '[]'); return q; } catch (e) { return []; } })(), ref: null, ready: false, err: '', open: '', form: null, busy: false };
   var ZIA = ['1 gegen 1', 'Hohe Bälle', 'Reaktion auf der Linie', 'Stellungsspiel', 'Abschlag und Abstoß', 'Spiel mit dem Fuß', 'Schwacher Fuß', 'Kommandos geben', 'Elfmeter', 'Konzentration'];
   var ZIM = {
     zn: { t: 'Spiele zu null', u: ['Spiel', 'Spiele'], f: function (L) { return L.filter(cleanSheet).length; } },
@@ -2330,7 +2330,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('tab', 'opps', 'Gegner', ok('opp'), 'opp'), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop')), sheetItem('oppmen', 'weg', 'Häufige Gegenspieler', ok('oppmen'))], 1]]);
   }
   function laraMenu() {
-    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start'))].concat(cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat([sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]);
+    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start')), sheetItem('goals', 'goals', 'Ziele', ok('goals'))].concat(cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat([sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]);
     return sheetMenu(esc(String(state.child || 'Lara').split(' ')[0]) + '-Menü', [[esc(String(state.child || 'Lara').split(' ')[0]), I, 1]]);
   }
   function qMenu(vi, pi) {
@@ -5181,7 +5181,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="pcard">Spielerkarte teilen</button></div><p class="foot" id="pc-msg" role="status" style="text-align:left">Die Karte nutzt das gespeicherte Profilbild, Position und Nummer. Nach dem Speichern wird sie aktualisiert.</p></section>';
   }
 
-  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
+  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', ziele: 'goals', tagebuch: 'diary', karte: 'map', sammelkarten: 'cards' };
   function applyHash() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) {}
     var v = ROUTES[h]; if (!v || family) return false;
