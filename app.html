@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '00fb94268d7fc69c') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '875f3cd6a3536979') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2139,14 +2139,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     else if (z.k !== 'num' && z.log && z.log.length) h += '<div class="zr"><button class="link keep" data-act="ziopen" data-id="' + esc(z.id) + '" aria-expanded="' + op + '">' + (op ? 'Schließen' : 'Verlauf ansehen') + '</button></div>';
     return h + '</article>';
   }
-  // Was die Zahlen zeigen: diese Saison gegen die letzte, daheim gegen auswärts
-  function ziFacts(s) {
-    var A = ziGames(s), B = ziGames(ziPrev(s)), o = [], tor = function (L) { return L.filter(function (g) { return inGoal(g) && !bench(g) && typeof g.conceded === 'number'; }); }, a = ziAvg(A), b = ziAvg(B), na = tor(A).length, nb = tor(B).length;
-    if (na >= 3) { o.push({ t: 'Gegentore pro Spiel im Tor', v: ziN(a), up: b == null || nb < 3 ? 0 : a < b ? 1 : a > b ? -1 : 0, c: b == null || nb < 3 ? 'aus ' + na + ' Spielen' : 'Saison davor: ' + ziN(b), m: 'gg', to: Math.max(.5, Math.floor((a - .3) * 2) / 2) });
-      var za = tor(A).filter(cleanSheet).length, zb = tor(B).filter(cleanSheet).length, qa = za / na, qb = nb ? zb / nb : 0; o.push({ t: 'Zu null', v: za + ' von ' + na, up: nb < 3 ? 0 : qa > qb + .02 ? 1 : qa < qb - .02 ? -1 : 0, c: nb < 3 ? 'Spielen im Tor' : 'Saison davor: ' + zb + ' von ' + nb, m: 'zn', to: za + 3 }); }
-    var H = tor(A.concat(B)).filter(function (g) { return venue(g) === 'home'; }), W = tor(A.concat(B)).filter(awayG); if (H.length >= 3 && W.length >= 3) { var x = ziAvg(H), y = ziAvg(W); o.push({ t: 'Daheim und auswärts', v: ziN(x) + ' | ' + ziN(y), up: 0, c: x === y ? 'Gegentore pro Spiel, daheim und auswärts gleich viele' : 'Gegentore pro Spiel. ' + (y > x ? 'Auswärts' : 'Daheim') + ' sind es mehr.' }); }
-    return o;
-  }
   function ziForm() {
     var f = zi.form, z = f.z, num = z.k === 'num', s = ziSeason(), ss = [season()].concat(seasonList().filter(function (x) { return x !== season(); }));
     var h = '<form class="zc zf" id="zi-form"><h2>' + (f.neu ? 'Neues Ziel' : 'Ziel bearbeiten') + '</h2>';
@@ -2182,7 +2174,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (sk.length) h += '<section><h2>Können</h2>' + sk.map(c).join('') + '</section>';
     if (num.length) h += '<section><h2>Saisonziele ' + esc(s) + '</h2>' + num.map(c).join('') + '</section>';
     if (!all.length && !zi.form) h += '<div class="empty">' + (zi.ready || !ed ? 'Noch keine Ziele eingetragen. Fang mit einem an, das ' + n + ' selbst aussucht.' : 'Ziele werden geladen …') + '</div>';
-    var F = ziFacts(s); if (F.length) h += '<section><h2>Das zeigen die Zahlen</h2><div class="zc zn">' + F.map(function (x) { return '<div><span><b>' + x.t + '</b><small>' + esc(x.c) + '</small></span><strong class="num' + (x.up > 0 ? ' u' : x.up < 0 ? ' d' : '') + '">' + x.v + (x.up ? '<small>' + (x.up > 0 ? 'besser' : 'schwächer') + '</small>' : '') + '</strong>' + (ed && x.m && s === season() && !num.some(function (z) { return z.m === x.m; }) ? '<button class="btn sm keep" data-act="zifrom" data-m="' + x.m + '" data-to="' + x.to + '">Als Ziel</button>' : '') + '</div>'; }).join('') + '</div></section>';
     if (dn.length) h += '<section><h2>Geschafft</h2>' + dn.map(c).join('') + '</section>';
     h += ziFb();
     return h + '<p class="foot" style="text-align:left">Die Stufen von 1 bis 10 schätzt ihr selbst ein. Saisonziele rechnen sich aus den eingetragenen Spielen, ohne Turniere.</p></div>' + footer();
@@ -2197,12 +2188,11 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (a === 'zinew') zi.form = { neu: true, z: ziBlank('skill') };
     else if (a === 'zikind') { zi.form.z = ziBlank(b.getAttribute('data-v')); zi.form.err = ''; }
     else if (a === 'zisug') { document.getElementById('zi-t').value = b.getAttribute('data-v'); return true; }
-    else if (a === 'zifrom') zi.form = { neu: true, z: ziBlank('num', { m: b.getAttribute('data-m'), to: +b.getAttribute('data-to') }) };
     else if (a === 'ziedit' && z) { zi.open = ''; zi.form = { z: JSON.parse(JSON.stringify(z)) }; }
     else if (a === 'zicancel') zi.form = null;
     else if (a === 'zidel') { if (b.getAttribute('data-ok') !== '1') { b.setAttribute('data-ok', '1'); b.textContent = 'Wirklich löschen?'; return true; } zi.list = zi.list.filter(function (x) { return x.id !== id; }); ziSave(); return true; }
     else return true;
-    render(); if (a === 'zinew' || a === 'zifrom') { var f = document.getElementById('zi-form'); if (f) f.scrollIntoView({ block: 'center' }); } return true;
+    render(); if (a === 'zinew') { var f = document.getElementById('zi-form'); if (f) f.scrollIntoView({ block: 'center' }); } return true;
   }
   function ziSubmit(e) {
     var F = e.target; if (F.id !== 'zi-up' && F.id !== 'zi-form') return false; e.preventDefault(); if (!ziEd()) return true;
