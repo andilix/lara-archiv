@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '84ea47de6a03a55f') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '7711d324cd0c8d2e') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1816,6 +1816,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   // Jahresrückblick: ein Kalenderjahr als Bild zum Verschicken
   var yrY = 0, yrP = null, yrT = null, yrB = null;
+  // Fotos, bei denen Lara klein im Bild ist, näher heranholen: [Kopfhöhe %, Mitte %, Vergrößerung]; YRD: Vorauswahl je Jahr
+  var YRZ = { '624194d034': [40, 55, 2.1], '3c47475455': [30, 74, 1.9], '753b917e6f': [41, 52, 2.2], '6941763e29': [39, 74, 1.5], '733e7d3640': [34, 60, 2.6] }, YRD = { 2026: ['3c474754550ee79ac0db6ad239ae8e2e', '753b917e6f91ded5e2c19ebf6af40f21'] };
   function yrList(y) { return state.games.filter(function (g) { return !g.nogame && g.date.slice(0, 4) === String(y) && g.date <= today() && notSub(g) && (played(g) || isT(g.comp)); }).sort(cmp); }
   function yrYears() { var o = {}; state.games.forEach(function (g) { var y = g.date.slice(0, 4); if (!o[y] && yrList(y).length) o[y] = 1; }); return Object.keys(o).sort().reverse(); }
   function yrPics(L, y) {
@@ -1846,8 +1848,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var g = x.createLinearGradient(0, 700, W, H); g.addColorStop(0, '#6E0A14'); g.addColorStop(.5, '#8E0F1B'); g.addColorStop(1, '#3A060C'); x.fillStyle = g; x.fillRect(0, 0, W, H);
     var ims = []; for (var i = 0; i < yrP.length; i++) { var im = await loadImg('/_blob/' + yrP[i]); if (im) ims.push([im, yrP[i]]); } if (!ims.length) { var fb = await loadImg(MGIMG[0]); if (fb) ims.push([fb, '']); }
     var PH = 860, B = ims.length === 1 ? [[0, 0, W, PH]] : ims.length === 2 ? [[0, 0, 536, PH], [544, 0, 536, PH]] : [[0, 0, 656, PH], [664, 0, 416, 426], [664, 434, 416, PH - 434]];
-    ims.forEach(function (q, i) { var b = B[i], iw = q[0].naturalWidth, ih = q[0].naturalHeight, f = FOC[q[1].slice(0, 10)] || [ih > iw ? 0 : 15], k = Math.max(b[2] / iw, b[3] / ih), sw = b[2] / k, sh = b[3] / k, sx = Math.max(0, Math.min(iw - sw, (f[1] == null ? 50 : f[1]) / 100 * iw - sw / 2)), sy = Math.max(0, Math.min(ih - sh, (f[0] / 100 - .06) * ih)); x.drawImage(q[0], sx, sy, sw, sh, b[0], b[1], b[2], b[3]); });
-    g = x.createLinearGradient(0, 420, 0, PH + 4); g.addColorStop(0, 'rgba(94,9,18,0)'); g.addColorStop(.75, 'rgba(94,9,18,.86)'); g.addColorStop(1, '#6E0A14'); x.fillStyle = g; x.fillRect(0, 420, W, PH - 416);
+    ims.forEach(function (q, i) { var b = B[i], iw = q[0].naturalWidth, ih = q[0].naturalHeight, f = YRZ[q[1].slice(0, 10)] || FOC[q[1].slice(0, 10)] || [ih > iw ? 0 : 15], k = Math.max(b[2] / iw, b[3] / ih) * (f[2] || 1), sw = b[2] / k, sh = b[3] / k, sx = Math.max(0, Math.min(iw - sw, (f[1] == null ? 50 : f[1]) / 100 * iw - sw / 2)), sy = Math.max(0, Math.min(ih - sh, (f[0] / 100 - .06) * ih)); x.drawImage(q[0], sx, sy, sw, sh, b[0], b[1], b[2], b[3]); });
+    g = x.createLinearGradient(0, 420, 0, PH + 4); g.addColorStop(0, 'rgba(94,9,18,0)'); g.addColorStop(.75, 'rgba(94,9,18,.86)'); g.addColorStop(1, '#6E0A14'); x.fillStyle = g; x.fillRect(0, 420, ims.length > 2 ? 660 : W, PH - 416); if (ims.length > 2) { g = x.createLinearGradient(0, PH - 130, 0, PH + 4); g.addColorStop(0, 'rgba(110,10,20,0)'); g.addColorStop(1, '#6E0A14'); x.fillStyle = g; x.fillRect(660, PH - 130, W - 660, 134); }
     x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = '#FFD640'; x.font = '800 50px ' + F; x.fillText((state.child || 'Lara') + 's Fußballjahr', 64, 690); x.fillStyle = '#fff'; x.font = '800 230px ' + F; x.fillText(String(y), 52, 880);
     var N = yrNums(L, y), tw = 304, th = 158; N.forEach(function (n, i) { var a = 64 + i % 3 * 324, b = 934 + Math.floor(i / 3) * 176; rr(x, a, b, tw, th, 28); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.textAlign = 'center'; x.fillStyle = '#fff'; var t = fit(n[0], 62, '800', tw - 30); x.fillText(t, a + tw / 2, b + 82); x.fillStyle = '#F6D5D2'; t = fit(n[1], 32, '700', tw - 26); x.fillText(t, a + tw / 2, b + 128); });
     var by = 934 + Math.ceil(N.length / 3) * 176 + 58, HI = yrHi(L).slice(0, by < 1400 ? 4 : 3); x.textAlign = 'left'; if (HI.length) { x.fillStyle = '#FFD640'; x.font = '800 42px ' + F; x.fillText('Höhepunkte', 64, by); }
@@ -1868,7 +1870,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function renderYear() {
     var Y = yrYears(), h = header() + tabs() + '<div class="yr"><div><h1>Jahresrückblick</h1><p>Das ganze Jahr in einem Bild, fertig zum Verschicken.</p></div>'; if (!Y.length) return h + '<div class="empty">Noch keine Spiele eingetragen.</div></div>' + footer();
     if (!yrY || Y.indexOf(String(yrY)) < 0) { yrY = +Y[0]; if (today().slice(5, 7) === '01' && Y[1] && yrY === +today().slice(0, 4)) yrY = +Y[1]; }
-    var L = yrList(yrY), A = yrPics(L, yrY), HI = yrHi(L); if (!yrP) { yrP = yrY === +today().slice(0, 4) && state.photo ? [state.photo] : []; var gs = {}; A.forEach(function (p) { if (yrP.length < 3 && p.g && !gs[p.g.id]) { gs[p.g.id] = 1; yrP.push(p.id); } }); if (!yrP.length && A[0]) yrP = [A[0].id]; }
+    var L = yrList(yrY), A = yrPics(L, yrY), HI = yrHi(L); if (!yrP) { yrP = yrY === +today().slice(0, 4) && state.photo ? [state.photo] : []; (YRD[yrY] || []).forEach(function (id) { if (A.some(function (p) { return p.id === id; })) yrP.push(id); }); var gs = {}; A.forEach(function (p) { if (yrP.length < 3 && p.g && !gs[p.g.id]) { gs[p.g.id] = 1; yrP.push(p.id); } }); if (!yrP.length && A[0]) yrP = [A[0].id]; }
     h += '<label class="wb-ss">Jahr<select id="yr-y">' + Y.map(function (y) { return '<option' + (+y === yrY ? ' selected' : '') + '>' + y + '</option>'; }).join('') + '</select></label><div class="yr-b"><img id="yr-i" hidden alt="' + esc('Jahresrückblick ' + yrY + ': ' + yrNums(L, yrY).map(function (n) { return n.join(' '); }).join(', ')) + '"></div><button type="button" class="mdy-b keep" data-act="yrshare">' + mgIc('dl') + 'Bild teilen oder speichern</button><p class="foot" id="yr-m" role="status" style="margin:0"></p>';
     if (A.length > 1) h += '<section class="yr-c"><h2>Fotos aussuchen</h2><p>Bis zu drei Fotos. Die Zahl zeigt die Reihenfolge.</p><div class="yr-g">' + A.map(function (p) { var i = yrP.indexOf(p.id); return '<button type="button" class="keep" data-act="yrpic" data-id="' + esc(p.id) + '" aria-pressed="' + (i >= 0) + '" aria-label="' + esc('Foto ' + (p.g ? (p.g.opp || p.g.title || '') + ' ' + fmtD(p.g.date) : 'Saisonfoto')) + '"><img loading="lazy" src="/_blob/' + esc(p.id) + '" alt=""><u>' + (i >= 0 ? i + 1 : '') + '</u></button>'; }).join('') + '</div></section>';
     h += '<section class="yr-c"><h2>Dein Gruß unten im Bild</h2><textarea id="yr-t" rows="2" maxlength="90" aria-label="Gruß">' + esc(yrText()) + '</textarea></section>';
