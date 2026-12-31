@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '1893e13b8d2f2223') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '90c6d25cd07782e5') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -889,6 +889,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .ga-m { margin: 0; padding: 0 18px 14px 74px; text-align: left; } .gad form { padding: 0 18px 18px; }
 
 /* Fotos als Mosaik */
+.frh h1 { margin: 0 0 6px; font-size: 24px; } .frh p { margin: 0 0 10px; color: var(--muted); } .thumb.frt { position: relative; aspect-ratio: 1; width: 100%; overflow: hidden; } .frt img { width: 100%; height: 100%; object-fit: cover; opacity: .55; } .frt i { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: rgba(0,0,0,.45); display: grid; place-items: center; color: transparent; } .frt i svg { width: 16px; height: 16px; } .frt small { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 8px 6px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.75)); font-weight: 700; font-size: 12px; text-align: left; } .frt[aria-pressed="true"] img { opacity: 1; } .frt[aria-pressed="true"] i { background: #0E9F6E; color: #fff; } .frt[aria-pressed="true"] { outline: 3px solid #0E9F6E; outline-offset: -3px; }
 .gallery.mos { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } .mos .thumb { aspect-ratio: 1; width: 100%; }
 .mos .m-w { grid-column: span 6; aspect-ratio: 16 / 10; } .mos .m-w.p { aspect-ratio: 1; } .mos .m-h { grid-column: span 3; aspect-ratio: 4 / 5; } .mos .m-s { grid-column: span 2; }
 .mos .m-b { grid-column: 1 / span 4; grid-row: span 2; aspect-ratio: auto; height: 100%; } .mos .m-b.rt { grid-column: 3 / span 4; } .mos .m-s.lf { grid-column: 1 / span 2; }
@@ -922,6 +923,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 (function () {
+  var FR = false; // Freunde-Version: wird nur beim Bauen der Freunde-Webseite auf true gesetzt
   var KEY = 'spieltag-v1';
   var COMPS = ['Liga', 'Turnier', 'Hallenturnier', 'Freundschaftsspiel', 'Cup', 'Bundesländer'];
   function isT(c) { return c === 'Turnier' || c === 'Hallenturnier'; }
@@ -1197,6 +1199,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       var inner = '<div class="medal ' + sy[1] + '">' + esc(sy[0]) + '</div><div style="min-width:0"><div class="t">' + esc(x.type + (x.title ? ' · ' + x.title : '')) + '</div><div class="s">' + esc(evText(x)) + '</div></div>' + (cur ? '<span class="pill">Aktuell</span>' : '');
       return (viewOnly || family) ? '<div class="game">' + inner + '</div>' : '<button class="game" data-act="editev" data-id="' + esc(x.id) + '">' + inner + '</button>';
     }).join('') + '</div>';
+    else if (FR) return '';
     else h += '<p class="foot" style="text-align:left">Noch keine Ereignisse. Hier kannst du Verletzungen, Krankheiten, Vereinswechsel, Nominierungen und anderes festhalten.</p>';
     return h + '<div class="row"><button class="btn sm" data-act="newev">+ Ereignis eintragen</button></div></section>';
   }
@@ -1414,7 +1417,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = kTeam === '__all' ? slist : slist.filter(function (x) { return String(x.club || '').trim().toLowerCase() === String(kTeam).toLowerCase(); });
     var kpk0 = String(kTeam).trim().toLowerCase(), kph0 = curSeason !== 'alle' ? (((state.seasons || {})[curSeason] || {}).kphotos || {})[kpk0] : '', kOne = kTeam !== '__all' && list0.length;
     var kTeams = teams.map(function (t) { var on = kTeam !== '__all' && t.toLowerCase() === String(kTeam).toLowerCase(); return sheetItem('kpick', 'team', esc(t || 'Ohne Verein'), on ? '✓' : '', t); });
-    kTeams.push(sheetItem('weg', 'weg', 'Wegbegleiter'), sheetItem('coaches', 'whistle', 'Trainer'));
+    if (!FR) kTeams.push(sheetItem('weg', 'weg', 'Wegbegleiter'), sheetItem('coaches', 'whistle', 'Trainer'));
     var kEd = ed ? [sheetItem('newk', 'plus', 'Person hinzufügen')].concat(kOne ? [sheetItem('kren', 'pen', 'Kader umbenennen')] : []).concat(kOne && curSeason !== 'alle' && assets ? [sheetItem('kphpick', 'photobook', kph0 ? 'Teamfoto ändern' : 'Teamfoto hinzufügen')].concat(kph0 ? [sheetItem('kphdel', 'bin', 'Teamfoto entfernen')] : []) : []).concat([sheetItem('kpick', 'plus', 'Neuer Kader', '', '__new')]) : [];
     var sel = (teams.length > 1 || ed) ? sheetMenu(ed ? 'Kader wählen und bearbeiten' : 'Kader wählen', [['Kader wählen', kTeams, 1], ['Bearbeiten', kEd]]) : '';
     var ttl = kTeam === '__all' ? 'Alle Kader' : (kTeam || lastClub() || state.team || 'Team'), nT = list.filter(function (x) { return x.role && x.role !== 'Spielerin'; }).length, nP = list.length - nT;
@@ -1426,7 +1429,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var PO = ['Tor', 'Verteidigung', 'Mittelfeld', 'Angriff'], isP = function (x) { return (x.role || 'Spielerin') === 'Spielerin'; }, RE = /(?:^|,\s*)(\d+)\s+Eins(?:atz|ätze),\s*(\d+)\s+Tore?/;
     var st = function (x) { var m = RE.exec(x.note || ''); return m ? [+m[1], +m[2]] : null; }, any = list.some(function (x) { return isP(x) && st(x); });
     var row = function (x) {
-      var me = /^Lara\b/.test(x.name || '') && /Nöbauer/i.test(x.name || ''), t = isP(x), a = t ? st(x) : null, rest = String(x.note || '').replace(RE, '').trim(), nm = [x.first, x.last].filter(Boolean).join(' ') || x.name;
+      var me = x.name === 'Lara' || (/^Lara\b/.test(x.name || '') && /Nöbauer/i.test(x.name || '')), t = isP(x), a = t ? st(x) : null, rest = String(x.note || '').replace(RE, '').trim(), nm = [x.first, x.last].filter(Boolean).join(' ') || x.name;
       var sub = [t ? '' : x.role, curSeason === 'alle' ? x.season : '', kTeam === '__all' ? x.club : '', rest].filter(Boolean).join(' · '), c = function (n) { return '<i class="num' + (n ? '' : ' z') + '">' + (n == null ? '–' : n) + '</i>'; };
       var inner = t ? '<u class="num' + (x.pos === 'Tor' ? ' gk' : '') + '">' + esc(String(x.number || '') || '–') + '</u><span>' + esc(nm) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (any ? c(a ? a[0] : null) + c(a ? a[1] : null) : '') : '<span>' + esc(nm) + '</span><em>' + esc(sub) + '</em>';
       var cl = 'kr' + (t ? any ? '' : ' ns' : ' tr') + (me && t ? ' me' : '');
@@ -1722,7 +1725,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
         '<div class="opp">' + esc(next.opp) + '</div><div class="meta">' + [next.age, next.comp, next.place, next.stadium].filter(Boolean).map(esc).join(' · ') + '</div>' +
         (extra || '') + '<div class="chiprow"><span class="chip">' + ({ home: 'Heimspiel', away: 'Auswärts', neutral: 'Neutraler Platz' }[venue(next)]) + '</span>' + ((next.place || next.stadium) ? '<a class="maplink" href="' + esc(mapUrl([next.stadium, next.place].filter(Boolean).join(', '))) + '" target="_blank" rel="noopener">Karte öffnen</a>' : '') + '</div></section>';
     } else {
-      h += '<section class="hero"><div class="eyebrow">Nächstes Spiel</div><div class="opp">Nichts geplant</div><div class="meta">Trag das nächste Spiel ein, damit es hier steht.</div></section>';
+      h += '<section class="hero"><div class="eyebrow">Nächstes Spiel</div><div class="opp">Nichts geplant</div>' + (FR ? '' : '<div class="meta">Trag das nächste Spiel ein, damit es hier steht.</div>') + '</section>';
     }
     return h;
   }
@@ -2466,7 +2469,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var inj = cbEv();
     (state.events || []).filter(function (x) { return evOut(x) && x.date <= t && (!x.until || x.until >= t) && (x.until || x === inj); }).forEach(function (x) { var l = x.until ? cbDays(t, x.until) : null; h += nline('comeback', l == null ? x.type + ': Tag ' + (cbDays(x.date, t) + 1) : l === 0 ? 'Voraussichtlich ab heute wieder fit' : 'Noch ' + l + (l === 1 ? ' Tag' : ' Tage') + ' bis zum Comeback', x.title || x.type, x === inj ? 'comeback' : 'tab', x === inj ? '' : 'trophies'); });
     h += ziStart();
-    if (miss.length) h += nline('pen', miss.length + (miss.length === 1 ? ' Spiel ohne Ergebnis' : ' Spiele ohne Ergebnis'), 'Zum Nachtragen antippen', 'tab', 'games');
+    if (miss.length && !FR) h += nline('pen', miss.length + (miss.length === 1 ? ' Spiel ohne Ergebnis' : ' Spiele ohne Ergebnis'), 'Zum Nachtragen antippen', 'tab', 'games');
     var wxp = wxPending(); if (wxp.length) h += '<div class="note"><b>Wetter für ' + wxp.length + (wxp.length === 1 ? ' Spiel' : ' Spiele') + ' gefunden</b><span>Wetter und Temperatur zur Anstoßzeit, nachträglich ermittelt (Daten: Open-Meteo). Nur leere Felder werden gefüllt.</span><button class="link" data-act="wxapply">Übernehmen</button></div>';
     var gp = gapGames();
     if (gp.length && !viewOnly) h += nline('pen', gp.length + (gp.length === 1 ? ' Spiel mit fehlenden Angaben' : ' Spiele mit fehlenden Angaben'), 'Belag, Position oder Verein fehlen', 'tab', 'gaps');
@@ -2573,10 +2576,10 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function sheetItem(act, ic, label, extra, v) { return '<button type="button" class="rkm-it" data-act="' + act + '"' + (v != null ? ' data-v="' + esc(v) + '"' : '') + '><span class="ic">' + hubIc(ic) + '</span><b>' + label + '</b>' + (extra ? '<small>' + extra + '</small>' : '') + '</button>'; }
   function statMenu() {
     var ok = function (v) { return view === v ? '✓' : ''; };
-    return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('travel', 'bus', 'Reisebilanz', ok('travel')), sheetItem('tab', 'opps', 'Gegner', ok('opp'), 'opp'), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop')), sheetItem('oppmen', 'weg', 'Häufige Gegenspieler', ok('oppmen'))], 1]]);
+    return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('travel', 'bus', 'Reisebilanz', ok('travel')), sheetItem('tab', 'opps', 'Gegner', ok('opp'), 'opp'), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop'))].concat(FR ? [] : [sheetItem('oppmen', 'weg', 'Häufige Gegenspieler', ok('oppmen'))]), 1]]);
   }
   function laraMenu() {
-    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start')), sheetItem('cal', 'cal', 'Kalender', ok('cal')), sheetItem('goals', 'goals', 'Ziele', ok('goals'))].concat(cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat([sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]);
+    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start')), sheetItem('cal', 'cal', 'Kalender', ok('cal')), ].concat(FR ? [] : [sheetItem('goals', 'goals', 'Ziele', ok('goals'))]).concat(!FR && cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat(FR ? [] : [sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]);
     return sheetMenu(esc(String(state.child || 'Lara').split(' ')[0]) + '-Menü', [[esc(String(state.child || 'Lara').split(' ')[0]), I, 1]]);
   }
   function qMenu(vi, pi) {
@@ -2596,7 +2599,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + qMenu([['year', 'Jahresrückblick'], ['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['recap', 'Saisonrückblick'], ['paper', 'Fußballzeitung']].concat([['weg', 'Wegbegleiter']]), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
+    var h = header() + tabs() + qMenu([['year', 'Jahresrückblick'], ['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['recap', 'Saisonrückblick'], ['paper', 'Fußballzeitung']].concat(FR ? [] : [['weg', 'Wegbegleiter']]), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -3266,7 +3269,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function applyRestore(replace) {
     var p = pendingRestore; if (!p) return;
-    if (replace) state = { videos: state.videos || [], diary: state.diary || [], scouts: state.scouts || [], papers: state.papers || {}, photo: state.photo || '', child: p.child, team: p.team, number: state.number || '', role: state.role || '', games: p.games, trainings: p.trainings, successes: p.successes || [], events: p.events || [], seasons: p.seasons || state.seasons || {}, squad: p.squad || [] };
+    if (replace) state = { fr: state.fr || {}, videos: state.videos || [], diary: state.diary || [], scouts: state.scouts || [], papers: state.papers || {}, photo: state.photo || '', child: p.child, team: p.team, number: state.number || '', role: state.role || '', games: p.games, trainings: p.trainings, successes: p.successes || [], events: p.events || [], seasons: p.seasons || state.seasons || {}, squad: p.squad || [] };
     else {
       var gi = {}, ti = {};
       state.games.forEach(function (g) { gi[g.id] = 1; }); state.trainings.forEach(function (t) { ti[t.id] = 1; });
@@ -4564,7 +4567,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function lineupSection(g) {
     var X = sheetOf(g); if (!X || !X.home || !X.away || !((X.home.players || []).length + (X.away.players || []).length)) return '';
     var ch = String(state.child || 'Lara'), cr = crestIds(g), aw = awayG(g);
-    var isMe = function (p) { return String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name); };
+    var isMe = function (p) { return p.name === ch || (String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name)); };
     var IC = {
       T: '<svg viewBox="0 0 24 24" role="img" aria-label="Tor"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M19.200 4.900A10.200 10.200 0 0 1 4.600 19 11.600 11.600 0 0 0 19.200 4.900z" fill="#D5D8DE"/><path d="M12.10 16.80L12.39 15.84L12.69 14.83L12.97 13.78L13.24 12.73L12.36 12.10L11.45 11.46L10.56 10.83L9.70 10.22L8.81 10.83L7.94 11.46L7.12 12.10L6.37 12.73L6.66 13.78L7.01 14.83L7.41 15.84L7.86 16.80L8.87 16.88L9.94 16.91L11.03 16.88zM9.08 2.47L8.51 2.95L7.97 3.55L7.47 4.24L7.03 5.00L7.70 5.27L8.44 5.63L9.22 6.07L10.01 6.56L10.96 6.07L11.95 5.63L12.94 5.27L13.90 5.00L13.78 4.24L13.65 3.55L13.49 2.95L13.32 2.47L12.27 2.31L11.18 2.25L10.11 2.31zM1.62 11.31L1.61 11.94L1.69 12.58L1.90 13.22L2.21 13.83L2.42 13.23L2.75 12.59L3.18 11.95L3.70 11.33L3.64 10.28L3.69 9.23L3.82 8.21L4.04 7.25L3.59 7.17L3.21 7.14L2.94 7.16L2.77 7.24L2.33 8.19L1.98 9.21L1.75 10.26zM18.38 3.79L17.50 3.18L16.60 2.67L15.71 2.28L14.85 2.00L15.15 2.09L15.45 2.19L15.74 2.29L15.99 2.46L16.96 2.94L17.90 3.53L18.76 4.21L19.54 4.97L19.90 5.25L20.19 5.59L20.46 5.96L20.72 6.34L20.27 5.69L19.73 5.04L19.10 4.40zM19.39 19.03L19.28 18.75L19.09 18.40L18.81 17.97L18.47 17.49L17.59 17.98L16.63 18.41L15.61 18.77L14.58 19.05L14.25 19.80L13.88 20.49L13.49 21.08L13.09 21.55L13.87 21.71L14.64 21.76L15.38 21.71L16.06 21.54L16.98 21.06L17.86 20.47L18.67 19.79zM7.98 21.59L8.26 21.71L8.57 21.76L8.91 21.71L9.28 21.55L8.53 21.08L7.81 20.49L7.13 19.80L6.52 19.05L5.67 18.77L4.88 18.41L4.16 17.98L3.55 17.49L3.64 17.97L3.82 18.40L4.10 18.76L4.39 19.09L5.18 19.85L6.06 20.54L7.01 21.12zM20.05 7.24L19.43 7.16L18.71 7.14L17.92 7.17L17.08 7.25L17.08 8.21L17.02 9.23L16.90 10.28L16.73 11.33L17.51 11.95L18.25 12.59L18.92 13.23L19.49 13.83L20.14 13.22L20.71 12.58L21.18 11.94L21.54 11.31L21.32 10.26L21.00 9.21L20.57 8.19zM20.93 17.33L21.44 16.37L21.87 15.29L22.19 14.10L22.37 12.84L22.40 12.06L22.38 11.33L22.32 10.68L22.22 10.09L22.32 10.75L22.38 11.41L22.40 12.06L22.36 12.69L22.25 13.74L22.02 14.79L21.68 15.81L21.24 16.77L21.18 16.90L21.10 17.03L21.02 17.18z" fill="#15171C"/><path d="M9.70 10.22L9.73 9.46L9.78 8.70L9.85 7.95L9.92 7.23L10.01 6.56M6.37 12.73L5.77 12.45L5.18 12.17L4.64 11.89L4.14 11.60L3.70 11.33M12.10 16.80L12.61 17.31L13.11 17.80L13.62 18.25L14.11 18.67L14.58 19.05M7.86 16.80L7.54 17.31L7.24 17.80L6.97 18.25L6.73 18.67L6.52 19.05M13.24 12.73L13.96 12.45L14.68 12.17L15.39 11.89L16.08 11.60L16.73 11.33M7.03 5.00L6.37 5.37L5.73 5.79L5.12 6.25L4.56 6.74L4.04 7.25M13.32 2.47L13.88 2.36L14.43 2.30L14.98 2.30L15.50 2.35L15.99 2.46M13.90 5.00L14.56 5.37L15.23 5.79L15.87 6.25L16.50 6.74L17.08 7.25M9.08 2.47L8.81 2.36L8.56 2.30L8.33 2.30M2.21 13.83L2.37 14.59L2.58 15.35L2.85 16.10L3.18 16.81L3.55 17.49M2.77 7.24L3.04 6.73M19.54 4.97L19.73 5.35L19.88 5.77L19.98 6.23L20.04 6.73L20.05 7.24M13.09 21.55L12.34 21.66L11.56 21.72L10.78 21.72L10.02 21.66L9.28 21.55M18.47 17.49L18.75 16.81L19.00 16.10L19.21 15.35L19.37 14.59L19.49 13.83M16.06 21.54L15.88 21.65M19.39 19.03L19.85 18.65L20.27 18.23L20.64 17.77M21.54 11.31L21.82 11.58L22.04 11.86L22.21 12.14L22.32 12.42L22.36 12.69" fill="none" stroke="#15171C" stroke-width=".7" stroke-linecap="round"/><circle cx="12" cy="12" r="10.800" fill="none" stroke="#15171C" stroke-width=".9"/></svg>',
       E: '<svg viewBox="0 0 24 24" role="img" aria-label="Eigentor"><circle cx="12" cy="12" r="11" fill="#fff"/><path d="M19.200 4.900A10.200 10.200 0 0 1 4.600 19 11.600 11.600 0 0 0 19.200 4.900z" fill="#F6CFD3"/><path d="M12.10 16.80L12.39 15.84L12.69 14.83L12.97 13.78L13.24 12.73L12.36 12.10L11.45 11.46L10.56 10.83L9.70 10.22L8.81 10.83L7.94 11.46L7.12 12.10L6.37 12.73L6.66 13.78L7.01 14.83L7.41 15.84L7.86 16.80L8.87 16.88L9.94 16.91L11.03 16.88zM9.08 2.47L8.51 2.95L7.97 3.55L7.47 4.24L7.03 5.00L7.70 5.27L8.44 5.63L9.22 6.07L10.01 6.56L10.96 6.07L11.95 5.63L12.94 5.27L13.90 5.00L13.78 4.24L13.65 3.55L13.49 2.95L13.32 2.47L12.27 2.31L11.18 2.25L10.11 2.31zM1.62 11.31L1.61 11.94L1.69 12.58L1.90 13.22L2.21 13.83L2.42 13.23L2.75 12.59L3.18 11.95L3.70 11.33L3.64 10.28L3.69 9.23L3.82 8.21L4.04 7.25L3.59 7.17L3.21 7.14L2.94 7.16L2.77 7.24L2.33 8.19L1.98 9.21L1.75 10.26zM18.38 3.79L17.50 3.18L16.60 2.67L15.71 2.28L14.85 2.00L15.15 2.09L15.45 2.19L15.74 2.29L15.99 2.46L16.96 2.94L17.90 3.53L18.76 4.21L19.54 4.97L19.90 5.25L20.19 5.59L20.46 5.96L20.72 6.34L20.27 5.69L19.73 5.04L19.10 4.40zM19.39 19.03L19.28 18.75L19.09 18.40L18.81 17.97L18.47 17.49L17.59 17.98L16.63 18.41L15.61 18.77L14.58 19.05L14.25 19.80L13.88 20.49L13.49 21.08L13.09 21.55L13.87 21.71L14.64 21.76L15.38 21.71L16.06 21.54L16.98 21.06L17.86 20.47L18.67 19.79zM7.98 21.59L8.26 21.71L8.57 21.76L8.91 21.71L9.28 21.55L8.53 21.08L7.81 20.49L7.13 19.80L6.52 19.05L5.67 18.77L4.88 18.41L4.16 17.98L3.55 17.49L3.64 17.97L3.82 18.40L4.10 18.76L4.39 19.09L5.18 19.85L6.06 20.54L7.01 21.12zM20.05 7.24L19.43 7.16L18.71 7.14L17.92 7.17L17.08 7.25L17.08 8.21L17.02 9.23L16.90 10.28L16.73 11.33L17.51 11.95L18.25 12.59L18.92 13.23L19.49 13.83L20.14 13.22L20.71 12.58L21.18 11.94L21.54 11.31L21.32 10.26L21.00 9.21L20.57 8.19zM20.93 17.33L21.44 16.37L21.87 15.29L22.19 14.10L22.37 12.84L22.40 12.06L22.38 11.33L22.32 10.68L22.22 10.09L22.32 10.75L22.38 11.41L22.40 12.06L22.36 12.69L22.25 13.74L22.02 14.79L21.68 15.81L21.24 16.77L21.18 16.90L21.10 17.03L21.02 17.18z" fill="#C8102E"/><path d="M9.70 10.22L9.73 9.46L9.78 8.70L9.85 7.95L9.92 7.23L10.01 6.56M6.37 12.73L5.77 12.45L5.18 12.17L4.64 11.89L4.14 11.60L3.70 11.33M12.10 16.80L12.61 17.31L13.11 17.80L13.62 18.25L14.11 18.67L14.58 19.05M7.86 16.80L7.54 17.31L7.24 17.80L6.97 18.25L6.73 18.67L6.52 19.05M13.24 12.73L13.96 12.45L14.68 12.17L15.39 11.89L16.08 11.60L16.73 11.33M7.03 5.00L6.37 5.37L5.73 5.79L5.12 6.25L4.56 6.74L4.04 7.25M13.32 2.47L13.88 2.36L14.43 2.30L14.98 2.30L15.50 2.35L15.99 2.46M13.90 5.00L14.56 5.37L15.23 5.79L15.87 6.25L16.50 6.74L17.08 7.25M9.08 2.47L8.81 2.36L8.56 2.30L8.33 2.30M2.21 13.83L2.37 14.59L2.58 15.35L2.85 16.10L3.18 16.81L3.55 17.49M2.77 7.24L3.04 6.73M19.54 4.97L19.73 5.35L19.88 5.77L19.98 6.23L20.04 6.73L20.05 7.24M13.09 21.55L12.34 21.66L11.56 21.72L10.78 21.72L10.02 21.66L9.28 21.55M18.47 17.49L18.75 16.81L19.00 16.10L19.21 15.35L19.37 14.59L19.49 13.83M16.06 21.54L15.88 21.65M19.39 19.03L19.85 18.65L20.27 18.23L20.64 17.77M21.54 11.31L21.82 11.58L22.04 11.86L22.21 12.14L22.32 12.42L22.36 12.69" fill="none" stroke="#C8102E" stroke-width=".7" stroke-linecap="round"/><circle cx="12" cy="12" r="10.800" fill="none" stroke="#C8102E" stroke-width=".9"/></svg>',
@@ -4591,6 +4594,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       h = st.length > 6 && known >= st.length - 1 ? G.map(function (k) { return ul(k, st.filter(function (p) { return ps(p) === k; })); }).join('') + ul('Weitere', st.filter(function (p) { return G.indexOf(ps(p)) < 0; })) : ul(er.length ? 'Startelf' : 'Kader', st);
       h += ul(st.length ? 'Bank' : 'Kader', er) + (T.coach ? '<h3>Trainer</h3><p class="lu-c">' + esc(T.coach) + '</p>' : '');
       var lg = [['T', IC.T, 'Tor'], ['E', IC.E, 'Eigentor'], ['B', kc('B'), 'Blaue Karte'], ['G', kc('G'), 'Gelbe Karte'], ['R', kc('R'), 'Rote Karte'], ['o', IC.o, 'ausgewechselt'], ['i', IC.i, 'eingewechselt']].filter(function (x) { return used[x[0]]; });
+      if (FR && !P.length) h = '<p class="lu-c">Die Namen dieses Teams werden hier nicht gezeigt.</p>';
       return '<div class="lu-p ' + sd + (mine ? ' own' : '') + '">' + h + (lg.length ? '<div class="lu-l" aria-hidden="true">' + lg.map(function (x) { return '<span>' + x[1] + x[2] + '</span>'; }).join('') + '</div>' : '') + '</div>';
     };
     var hOpp = X.homeName ? X.homeName === g.opp : aw, aOpp = X.awayName ? X.awayName === g.opp : !aw, meH = (X.home.players || []).some(isMe), meA = (X.away.players || []).some(isMe), ownH = meH || (!meA && !hOpp && (aOpp || !aw));
@@ -4724,6 +4728,29 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += '<label class="wb-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/></svg><input type="search" id="gp-q" placeholder="Name oder Verein suchen" aria-label="Name oder Verein suchen" autocomplete="off" value="' + esc(gpQ) + '"></label><div class="wb-l" id="gp-l">' + gpRows(D) + '</div>';
     return h + '<p class="foot" style="text-align:left">Grundlage sind die Aufstellungen aus ' + D.n + (D.n === 1 ? ' Spiel' : ' Spielen') + ' mit ' + D.A.length + ' Gegenspielern. Gezählt wird, wer beim Gegner aufgestellt oder Ersatz war. Spiele ohne eingetragene Aufstellung und Turniere fehlen.</p></div>' + footer();
   }
+  // Fotos und Videos für die Freunde-Webseite freigeben: state.fr = { bild-id: 1 }; ohne Haken kommt nichts hinaus
+  function frGroups() {
+    var G = [], seen = {}, SN = state.seasons || {}, add = function (t, L) { L = L.filter(function (x) { return x[0] && !seen[x[0]] && (seen[x[0]] = 1); }); if (L.length) G.push([t, L]); };
+    var ks = Object.keys(SN).sort().reverse();
+    add('Profilbilder', [[state.photo, 'Profilbild']].concat(ks.map(function (k) { return [SN[k].avatar, k]; })));
+    add('Mannschafts- und Saisonfotos', ks.reduce(function (a, k) { var o = SN[k].kphotos || {}; return a.concat([[SN[k].photo, 'Saison ' + k]], Object.keys(o).map(function (t) { return [o[t], k]; })); }, []));
+    add('Videos', vids().map(function (v) { return [v.a, v.t, v.poster || '']; }));
+    var P = state.games.filter(function (g) { return (g.photos || []).length && ['Verletzung', 'Krank'].indexOf(g.pos) < 0; }).map(function (g) { return { d: g.date, t: g.opp, p: g.photos }; })
+      .concat((state.events || []).filter(function (x) { return x.date && x.type === 'Erlebnis' && (x.photos || []).length; }).map(function (x) { return { d: x.date, t: x.title || x.type, p: x.photos }; }));
+    P.sort(function (a, b) { return b.d.localeCompare(a.d); }).forEach(function (x) { add(fmtD(x.d) + ' · ' + x.t, x.p.map(function (i) { return [i, '']; })); });
+    return G;
+  }
+  function frCount() { var n = 0, f = 0; frGroups().forEach(function (q) { q[1].forEach(function (x) { n++; if ((state.fr || {})[x[0]]) f++; }); }); return f + ' von ' + n + ' freigegeben'; }
+  function renderFreunde() {
+    var F = state.fr || {}, h = header() + tabs() + photoSwitch() + '<section class="frh"><h1>Für Freunde</h1><p>Tippe an, was Laras Freunde sehen dürfen. Ohne Haken bleibt ein Bild nur in der Familie. Auf Mannschaftsfotos sind auch andere Kinder zu sehen.</p><b class="num" id="fr-n" role="status">' + frCount() + '</b></section>';
+    frGroups().forEach(function (q) {
+      h += '<section><h2>' + esc(q[0]) + '</h2><div class="gallery">' + q[1].map(function (x) {
+        var src = x.length > 2 ? x[2] : x[0];
+        return '<button type="button" class="thumb frt" data-act="frt" data-id="' + esc(x[0]) + '" aria-pressed="' + !!F[x[0]] + '" aria-label="' + esc(x[1] || 'Foto') + ' für Freunde">' + (src ? '<img loading="lazy" src="/_blob/' + esc(src) + '" alt="">' : '') + '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>' + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</button>';
+      }).join('') + '</div></section>';
+    });
+    return h + footer();
+  }
   // Videoarchiv: kurze Clips als Asset (Video + Vorschaubild), Daten in state.videos
   var VCAT = ['Paraden', 'Elfmeter', 'Highlights'], VMAX = 19.5 * 1048576, VLEN = 60, vCat = 'Alle', vSort = 'neu', vF = null, vBusy = false;
   function vids() { return Array.isArray(state.videos) ? state.videos : []; }
@@ -4733,7 +4760,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function vVs(v) { var g = vGame(v); if (!g) return ''; var own = g.club || state.team || ''; return isT(g.comp) ? g.opp : awayG(g) ? g.opp + ' – ' + own : own + ' – ' + g.opp; }
   function vMB(n) { return String(Math.round(n / 1048576 * 10) / 10).replace('.', ',') + ' MB'; }
   function vCard(v) { return '<button type="button" class="va-c keep" data-act="vplay" data-id="' + esc(v.id) + '"><span class="va-p">' + (v.poster ? '<img loading="lazy" src="/_blob/' + esc(v.poster) + '" alt="">' : '') + '<i aria-hidden="true"></i>' + (v.dur ? '<em class="num">' + vTime(v.dur) + '</em>' : '') + '</span><span class="va-t" style="margin:0;background:none;border-radius:0;color:inherit;font-weight:400"><b>' + esc(v.t) + '</b><small class="num">' + esc([vDate(v) ? fmtD(vDate(v)) : '', vVs(v)].filter(Boolean).join(' · ')) + '</small><span>' + esc(v.c) + '</span></span></button>'; }
-  function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')].concat(!viewOnly && !forcedRO && !family && assets ? [sheetItem('newevp', 'plus', 'Fotos ohne Spiel hinzufügen')] : []), 1]]); }
+  function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')].concat(!viewOnly && !forcedRO && !family && assets ? [sheetItem('newevp', 'plus', 'Fotos ohne Spiel hinzufügen'), sheetItem('tab', 'team', 'Für Freunde freigeben', ok('freunde'), 'freunde')] : []), 1]]); }
   function vCanAdd() { return !viewOnly && !forcedRO && !family && !!assets; }
   function renderVideos() {
     var all = vids(), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
@@ -4843,7 +4870,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function renderPhotos() {
     var list = state.games.concat((state.events || []).filter(function (x) { return x.date && (x.photos || []).length; }).map(function (x) { return { id: x.id, ev: 1, date: x.date, season: evSeason(x), opp: x.title || x.type, note: x.note, photos: x.photos }; })).filter(function (g) { return g.photos && g.photos.length && inSeason(g); }).sort(cmp).reverse();
     var h = header() + tabs() + photoSwitch(), pe = !viewOnly && !forcedRO && !family && assets;
-    if (!list.length) h += '<div class="empty">Noch keine Fotos. Füge sie bei einem Spiel hinzu oder über den roten Knopf auch ohne Spiel.</div>';
+    if (!list.length) h += FR ? '<div class="empty">Hier sind noch keine Fotos.</div>' : '<div class="empty">Noch keine Fotos. Füge sie bei einem Spiel hinzu oder über den roten Knopf auch ohne Spiel.</div>';
     var lastSn = null, cnt = {};
     list.forEach(function (g) { var k = g.season || seasonOf(g.date); cnt[k] = (cnt[k] || 0) + g.photos.length; });
     list.forEach(function (g) {
@@ -4977,12 +5004,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return '<nav class="tabs" aria-label="Ansicht"><button data-act="home" aria-pressed="' + (view === 'start' || view === 'cal' || view === 'goals' || view === 'comeback' || view === 'profile') + '">' + esc(String(state.child || 'Lara').split(' ')[0]) + '</button><button data-act="tab" data-v="games" aria-pressed="' + (view === 'games' || view === 'matchday') + '">Spiele</button>' +
       '<button data-act="tab" data-v="trophies" aria-pressed="' + (view === 'trophies' || view === 'year' || view === 'recap' || view === 'timeline' || view === 'paper' || view === 'sform' || view === 'eform' || view === 'diary' || view === 'dform' || view === 'cards' || view === 'card' || view === 'magazin') + '">Rückblick</button>' +
       '<button data-act="tab" data-v="stats" aria-pressed="' + (view === 'stats' || view === 'compare' || view === 'map' || view === 'opptop' || view === 'oppmen' || view === 'opp') + '">Statistik</button>' +
-      '<button data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos' || view === 'videos' || view === 'vform') + '">Fotos</button>' +
+      '<button data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos' || view === 'videos' || view === 'vform' || view === 'freunde') + '">Fotos</button>' +
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform' || view === 'weg' || view === 'coaches') + '">Kader</button></nav>';
   }
   function footer() {
     var t = !dbReady ? 'Stand: 31.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
+    if (FR) return '<p class="foot">' + t + '</p><div class="ftl"><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + themeSel + '</div>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="ftl"><button data-act="profile">Profil</button>' + (forcedRO ? '' : '<button data-act="ro">Nur ansehen</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a>' + themeSel + '</div><div class="ftl">' +
       (dl ? '<button data-act="bk" data-k="json" aria-label="Sicherung herunterladen"><span class="lg">Sicherung&nbsp;</span><span class="cap">herunterladen</span></button>' : '') +
@@ -5063,17 +5091,17 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       ['Elfer gehalten', function (d) { return d.gk.pe; }, 1], ['Tore', function (d) { return d.s.goals; }, 1], ['Vorlagen', function (d) { return d.s.assists; }, 1],
       ['Ø Note', function (d) { return d.s.gn ? Math.round(d.s.gs / d.s.gn * 100) / 100 : null; }, -1, '', 2],
       ['Podestplätze und Titel', function (d) { return d.pod; }, 1], ['Jubiläen', function (d) { return d.ms; }, 1], ['Trainings', function (d) { return d.tr; }, 1],
-      ['Tage verletzt oder krank', function (d) { return d.inj; }, -1], ['Gefahrene Kilometer', function (d) { return d.s.km; }, 0]
+      FR ? null : ['Tage verletzt oder krank', function (d) { return d.inj; }, -1], ['Gefahrene Kilometer', function (d) { return d.s.km; }, 0]
     ];
     var fmtv = function (v, r) { return v == null ? '-' : (r[4] ? dec(v, r[4]) : fmtN(v)) + (r[3] || ''); };
-    h += '<section><div class="tablewrap"><table class="num cmpt"><thead><tr><th></th><th>' + esc(cmpA) + '</th><th>' + esc(cmpB) + '</th><th>Veränderung</th></tr></thead><tbody>' + rows.map(function (r) {
+    h += '<section><div class="tablewrap"><table class="num cmpt"><thead><tr><th></th><th>' + esc(cmpA) + '</th><th>' + esc(cmpB) + '</th><th>Veränderung</th></tr></thead><tbody>' + rows.filter(function (r) { return r && !(FR && r[0] === 'Trainings'); }).map(function (r) {
       var a = r[1](A), b = r[1](B), cl = '', ch = '';
       if (a != null && b != null && a !== b) {
         var diff = b - a; cl = r[2] === 0 ? '' : (diff > 0) === (r[2] > 0) ? 'up' : 'dn';
         ch = (diff > 0 ? '▲ +' : '▼ ') + (r[4] ? dec(diff, r[4]) : fmtN(diff)) + (r[3] === ' %' ? ' Pkt.' : '');
       } else if (a != null && b != null) ch = '=';
       return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + fmtv(a, r) + '</td><td>' + fmtv(b, r) + '</td><td class="' + cl + '">' + ch + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="foot" style="text-align:left">Grün heißt besser, rot schlechter. Bei Gegentoren und Verletzungstagen ist weniger besser, bei der Note eine kleinere Zahl. Eine laufende Saison ist noch nicht fertig.</p></section>';
+    }).join('') + '</tbody></table></div><p class="foot" style="text-align:left">Grün heißt besser, rot schlechter. Bei Gegentoren' + (FR ? '' : ' und Verletzungstagen') + ' ist weniger besser, bei der Note eine kleinere Zahl. Eine laufende Saison ist noch nicht fertig.</p></section>';
     return h + footer();
   }
   function renderStats() {
@@ -5508,7 +5536,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'recap', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', trainer: 'coaches', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', ziele: 'goals', tagebuch: 'diary', karte: 'map', reisebilanz: 'travel', kalender: 'cal', jahresrueckblick: 'year', sammelkarten: 'cards' };
   function applyHash() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) {}
-    var v = ROUTES[h]; if (!v || family) return false;
+    var v = ROUTES[h]; if (!v || family || (FR && ['weg', 'coaches', 'oppmen', 'goals', 'diary', 'profile', 'gaps'].indexOf(v) >= 0)) return false;
     lightbox = null;
     if (v === 'story') storyS = storySlides(), storyI = 0;
     if (v === 'profile') { pPhoto = state.photo || ''; pNew = []; }
@@ -5525,7 +5553,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     state.games.forEach(function (g) { if (g.pos === 'Sturm') { g.pos = 'Angriff'; migr = true; } });
     (state.squad || []).forEach(function (x) { if (x.pos === 'Sturm') { x.pos = 'Angriff'; migr = true; } if (x.role === 'Tormanntrainer') { x.role = 'Torwarttrainer'; migr = true; } });
     if (migr && !forcedRO && ref && synced) setTimeout(persist, 0);
-    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'opptop' ? renderOppTop() + statMenu() : view === 'oppmen' ? renderOppMen() + statMenu() : view === 'goals' ? renderGoals() + laraMenu() : view === 'cal' ? renderCal() + laraMenu() : view === 'year' ? renderYear() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'videos' ? renderVideos() : view === 'weg' ? renderWeg() : view === 'coaches' ? renderCoaches() : view === 'vform' ? renderVForm() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() + statMenu() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() + laraMenu() : view === 'comeback' ? renderComeback() + laraMenu() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'travel' ? renderTravel() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
+    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'opptop' ? renderOppTop() + statMenu() : view === 'oppmen' ? renderOppMen() + statMenu() : view === 'goals' ? renderGoals() + laraMenu() : view === 'cal' ? renderCal() + laraMenu() : view === 'year' ? renderYear() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'freunde' && !viewOnly && !forcedRO ? renderFreunde() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'videos' ? renderVideos() : view === 'weg' ? renderWeg() : view === 'coaches' ? renderCoaches() : view === 'vform' ? renderVForm() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() + statMenu() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() + laraMenu() : view === 'comeback' ? renderComeback() + laraMenu() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'travel' ? renderTravel() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
     if (!document.getElementById('vp')) document.documentElement.style.overflow = ''; // Menü ist nach dem Neuzeichnen immer zu: Scroll-Sperre lösen
     if (view === 'form' || view === 'tform' || view === 'profile') $app.insertAdjacentHTML('afterbegin', '<div class="row"><button class="btn sm" type="button" data-act="home">Startseite</button></div>');
     $app.classList.toggle('ro', viewOnly); if (viewOnly) applyRO();
@@ -5632,6 +5660,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   $app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.getAttribute('data-act');
+    if (a === 'frt') { if (viewOnly || forcedRO) return; var fi = b.getAttribute('data-id'); state.fr = state.fr || {}; if (state.fr[fi]) delete state.fr[fi]; else state.fr[fi] = 1; b.setAttribute('aria-pressed', !!state.fr[fi]); document.getElementById('fr-n').textContent = frCount(); persist(); return; }
     if (a === 'matchday') { if (e.target.closest('a')) return; mdBack = view === 'games' ? 'games' : 'start'; mdId = b.getAttribute('data-id'); view = 'matchday'; render(); window.scrollTo(0, 0); return; }
     if (a === 'magazin') { mgP = null; mgDraft = null; view = 'magazin'; render(); window.scrollTo(0, 0); return; }
     if (a === 'mgopen') { mgP = b.getAttribute('data-v') || null; mgDraft = null; render(); window.scrollTo(0, 0); return; }
@@ -5961,7 +5990,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
         if (snap.metadata && snap.metadata.hasPendingWrites) return;
         if (snap.exists) {
           var d = JSON.parse(JSON.stringify(snap.data()));
-          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], scouts: Array.isArray(d.scouts) ? d.scouts : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], videos: Array.isArray(d.videos) ? d.videos : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {} };
+          state = { photo: d.photo || '', child: d.child || '', team: d.team || '', number: d.number || '', role: d.role || '', games: Array.isArray(d.games) ? d.games : [], trainings: Array.isArray(d.trainings) ? d.trainings : [], successes: Array.isArray(d.successes) ? d.successes : [], events: Array.isArray(d.events) ? d.events : [], diary: Array.isArray(d.diary) ? d.diary : [], scouts: Array.isArray(d.scouts) ? d.scouts : [], seasons: d.seasons && typeof d.seasons === 'object' ? d.seasons : {}, squad: Array.isArray(d.squad) ? d.squad : [], videos: Array.isArray(d.videos) ? d.videos : [], papers: d.papers && typeof d.papers === 'object' ? d.papers : {}, fr: d.fr && typeof d.fr === 'object' ? d.fr : {} };
           try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
         }
         synced = true;
