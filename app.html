@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '52dbfeebe2433e82') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '289f273042c66e13') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -896,6 +896,18 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .game.rW { background: linear-gradient(100deg, rgba(14,159,110,.2) 0, rgba(14,159,110,.05) 48%, rgba(14,159,110,0) 75%), var(--surface); }
 .game.rg { background: linear-gradient(100deg, rgba(242,183,5,.26) 0, rgba(242,183,5,.07) 50%, rgba(242,183,5,0) 78%), var(--surface); box-shadow: inset 0 0 0 2px #E8AE05, var(--shadow); }
 .zn { display: inline-flex; align-items: center; gap: 4px; margin-top: 5px; padding: 2px 9px 2px 6px; border-radius: 99px; font-size: 12px; font-weight: 700; background: rgba(14,159,110,.16); color: var(--fg); } .zn svg { width: 15px; height: 15px; color: var(--win); } .zn.g { background: #F2B705; color: #1C1314; } .zn.g svg { color: #1C1314; }
+.lu-g { grid-template-columns: 1fr 1fr; gap: 0; position: relative; } .lu-g > div + div { border-left: 0; padding-left: 0; }
+.lu-g input { position: absolute; opacity: 0; width: 1px; height: 1px; } .lu-g label { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 6px 8px; font-weight: 700; font-size: 14px; line-height: 1.15; color: var(--muted); background: var(--surface2); border: 4px solid var(--surface2); border-radius: 15px 0 0 15px; cursor: pointer; } .lu-g label + input + label { border-radius: 0 15px 15px 0; }
+.lu-g label span { min-width: 0; overflow-wrap: anywhere; } .lu-g label img { width: 28px; height: 28px; padding: 2px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; } .lu-g input:checked + label { background: var(--surface); color: var(--fg); border-radius: 15px; box-shadow: inset 0 0 0 1.5px var(--accent); } .lu-g input:focus-visible + label { outline: 3px solid var(--accent); outline-offset: 2px; }
+.lu-p { grid-column: 1 / -1; display: none; } .lu-g .home:checked ~ .lu-p.home, .lu-g .away:checked ~ .lu-p.away { display: block; }
+.lu h3 { margin: 16px 0 2px; font-size: 13px; font-weight: 800; color: var(--accent); }
+.lu li { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 12px; min-height: 46px; padding: 6px 8px; font-size: 15.5px; font-weight: 600; line-height: 1.25; } .lu li + li { border-top: 1px solid var(--line); }
+.lu li i { width: 30px; height: 30px; border-radius: 9px; font-size: 13.5px; background: #2B4C9B; color: #fff; } .lu .own li i { background: #C4122B; } .lu .lu-p li i.gk { background: #1E7F55; } .lu .own li i.gk { background: #F2B705; color: #1C1314; }
+.lu li.me { background: #FFD640; color: #1C1314; border-radius: 13px; border-top-color: transparent; font-weight: 800; } .lu li.me + li { border-top-color: transparent; } .lu .lu-p li.me i, .lu .lu-p li.me i.gk { background: #1C1314; color: #FFD640; }
+.lu-i { display: flex; align-items: center; gap: 4px; } .lu-i svg, .lu-l svg { width: 20px; height: 20px; flex: none; } .lu .lu-i small { display: inline; margin: 0 2px 0 0; font-size: 12.5px; font-weight: 600; } .lu li.me small { color: #4A3C00; } .lu-i em { font-style: normal; font-weight: 800; font-size: 14px; }
+.kt { display: inline-block; width: 13px; height: 18px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.22); margin: 0 2px; } .kt.B { background: #2563EB; } .kt.G { background: #FFD21F; } .kt.R { background: #DC2626; }
+.lu abbr { margin-left: 4px; display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 6px; background: var(--fg); color: var(--surface); font-size: 11.5px; font-weight: 800; text-decoration: none; vertical-align: 1px; } .lu li.me abbr { background: #1C1314; color: #FFD640; } .lu-c { margin: 4px 8px 0; font-size: 15px; font-weight: 600; }
+.lu-l { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 8px 0; font-size: 13px; color: var(--muted); } .lu-l span { display: inline-flex; align-items: center; gap: 6px; } .lu-l .kt { margin: 0; } .lu-l svg { width: 18px; height: 18px; }
 </style>
 
 <div class="wrap" id="app"><div class="sk" style="height:140px"></div><div class="sk" style="height:50px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:90px"></div><p class="foot">Lade Spiele ...</p></div>
@@ -4541,16 +4553,36 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function lineupSection(g) {
     var X = sheetOf(g); if (!X || !X.home || !X.away || !((X.home.players || []).length + (X.away.players || []).length)) return '';
     var ch = String(state.child || 'Lara'), cr = crestIds(g), aw = awayG(g);
-    var li = function (p) {
-      var s = [p.pos ? esc(p.pos) : '', p.goals ? (p.goals > 1 ? p.goals + ' Tore' : '1 Tor') : '', p.cap ? 'Kapitänin' : '', p.in != null ? 'ab ' + p.in + '. Min.' : '', p.out != null ? 'bis ' + p.out + '. Min.' : '', p.sw ? (p.start ? 'ausgewechselt' : 'eingewechselt') : ''].filter(Boolean).join(' · ');
-      return '<li' + (String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name) ? ' class="me"' : '') + '><i class="num">' + esc(String(p.n || '')) + '</i><span>' + esc(p.name || '') + (s ? '<small>' + s + '</small>' : '') + '</span></li>';
+    var isMe = function (p) { return String(p.name || '').split(' ')[0] === ch && /N\u00f6bauer/.test(p.name); };
+    var IC = {
+      T: '<svg viewBox="0 0 24 24" role="img" aria-label="Tor"><circle cx="12" cy="12" r="10.600" fill="#fff" stroke="#1C1314" stroke-width="1.600"/><path d="M12 7.300l4.500 3.300-1.700 5.300H9.200l-1.700-5.300z" fill="#1C1314"/><path d="M12 7.300V2M16.500 10.600l5.200-1.700M14.800 15.900l3.200 4.500M9.200 15.900L6 20.400M7.500 10.600L2.300 8.900" stroke="#1C1314" stroke-width="1.500"/></svg>',
+      o: '<svg viewBox="0 0 24 24" role="img" aria-label="ausgewechselt"><circle cx="12" cy="12" r="11" fill="#D64545"/><path d="M12 7v10M7.500 12.500L12 17l4.500-4.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      i: '<svg viewBox="0 0 24 24" role="img" aria-label="eingewechselt"><circle cx="12" cy="12" r="11" fill="#0E9F6E"/><path d="M12 17V7M7.500 11.500L12 7l4.500 4.500" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    }, KN = { B: 'Blaue Karte', G: 'Gelbe Karte', R: 'Rote Karte' }, kc = function (t) { return '<span class="kt ' + t + '" role="img" aria-label="' + KN[t] + '"></span>'; };
+    var cardsOf = function (p, sd) {
+      var c = (X.events || []).filter(function (e) { return KN[e.t] && e.team === sd && String(e.txt || '').slice(-String(p.name || '-').length) === p.name; }).map(function (e) { return [e.t, e.m]; });
+      if (!c.length && isMe(p) && g.card) Object.keys(KN).forEach(function (t) { if (KN[t] === g.card) c.push([t, null]); });
+      return c;
     };
-    var col = function (T, nm, id) {
-      var P = T.players || [], st = P.filter(function (p) { return p.start; }), er = P.filter(function (p) { return !p.start; });
-      return '<div><div class="lu-t">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '') + '<span>' + esc(nm) + '</span></div><ul>' + st.map(li).join('') + '</ul>' + (er.length ? '<h3>Ersatz</h3><ul>' + er.map(li).join('') + '</ul>' : '') + (T.coach ? '<h3>Trainer</h3><ul><li style="grid-template-columns:1fr;min-height:0">' + esc(T.coach) + '</li></ul>' : '') + '</div>';
+    var col = function (T, sd, mine) {
+      var P = T.players || [], st = P.filter(function (p) { return p.start; }), er = P.filter(function (p) { return !p.start; }), used = {};
+      var li = function (p) {
+        var r = '', mi = function (m) { return m != null ? '<small class="num">' + esc(String(m)) + '\u2032</small>' : ''; };
+        if (p.goals) { used.T = 1; r += p.goals > 3 ? '<em class="num">' + p.goals + '\u00d7</em>' + IC.T : new Array(p.goals + 1).join(IC.T); }
+        cardsOf(p, sd).forEach(function (c) { used[c[0]] = 1; r += kc(c[0]) + mi(c[1]); });
+        if (p.sw || p.out != null || p.in != null) { var out = p.out != null || (p.in == null && p.start); used[out ? 'o' : 'i'] = 1; r += IC[out ? 'o' : 'i'] + mi(out ? p.out : p.in); }
+        return '<li' + (isMe(p) ? ' class="me"' : '') + '><i class="num' + (/^Tor/.test(p.pos || '') ? ' gk' : '') + '">' + esc(String(p.n || '')) + '</i><span>' + esc(p.name || '') + (p.cap ? ' <abbr title="Kapitänin">C</abbr>' : '') + '</span><div class="lu-i">' + r + '</div></li>';
+      };
+      var ul = function (t, L) { return L.length ? '<h3>' + t + '</h3><ul>' + L.map(li).join('') + '</ul>' : ''; }, G = ['Tor', 'Verteidigung', 'Mittelfeld', 'Sturm'], ps = function (p) { return p.pos === 'Libero' ? 'Verteidigung' : p.pos; }, known = st.filter(function (p) { return G.indexOf(ps(p)) >= 0; }).length, h;
+      h = st.length > 6 && known >= st.length - 1 ? G.map(function (k) { return ul(k, st.filter(function (p) { return ps(p) === k; })); }).join('') + ul('Weitere', st.filter(function (p) { return G.indexOf(ps(p)) < 0; })) : ul(er.length ? 'Startelf' : 'Kader', st);
+      h += ul(st.length ? 'Bank' : 'Kader', er) + (T.coach ? '<h3>Trainer</h3><p class="lu-c">' + esc(T.coach) + '</p>' : '');
+      var lg = [['T', IC.T, 'Tor'], ['B', kc('B'), 'Blaue Karte'], ['G', kc('G'), 'Gelbe Karte'], ['R', kc('R'), 'Rote Karte'], ['o', IC.o, 'ausgewechselt'], ['i', IC.i, 'eingewechselt']].filter(function (x) { return used[x[0]]; });
+      return '<div class="lu-p ' + sd + (mine ? ' own' : '') + '">' + h + (lg.length ? '<div class="lu-l" aria-hidden="true">' + lg.map(function (x) { return '<span>' + x[1] + x[2] + '</span>'; }).join('') + '</div>' : '') + '</div>';
     };
+    var hOpp = X.homeName ? X.homeName === g.opp : aw, aOpp = X.awayName ? X.awayName === g.opp : !aw, meH = (X.home.players || []).some(isMe), meA = (X.away.players || []).some(isMe), ownH = meH || (!meA && !hOpp && (aOpp || !aw));
+    var tb = function (sd, nm, id, on) { return '<input type="radio" name="lu-r" id="lu-' + sd + '" class="' + sd + '"' + (on ? ' checked' : '') + '><label for="lu-' + sd + '">' + (id ? '<img src="/_blob/' + esc(id) + '" alt="">' : '') + '<span>' + esc(nm) + '</span></label>'; };
     var f = [X.round || '', X.stadium || '', X.ref ? 'Schiedsrichter ' + X.ref : '', X.spect ? X.spect + ' Zuschauer' : ''].filter(Boolean);
-    return '<section><details class="lu"><summary><b>Aufstellung</b><span>Beide Teams</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lu-g">' + col(X.home, X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || ((X.homeName ? X.homeName === g.opp : aw) ? cr.opp : cr.own)) + col(X.away, X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || ((X.awayName ? X.awayName === g.opp : !aw) ? cr.opp : cr.own)) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</details></section>';
+    return '<section><details class="lu"><summary><b>Aufstellung</b><span>Beide Teams</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="lu-g">' + tb('home', X.homeName || (aw ? g.opp : g.club) || 'Heim', X.crestHome || (hOpp ? cr.opp : cr.own), ownH) + tb('away', X.awayName || (aw ? g.club : g.opp) || 'Gast', X.crestAway || (aOpp ? cr.opp : cr.own), !ownH) + col(X.home, 'home', ownH) + col(X.away, 'away', !ownH) + '</div>' + (f.length ? '<p class="lu-f">' + f.map(esc).join(' · ') + '</p>' : '') + '</details></section>';
   }
   function renderInfo() {
     var g = state.games.find(function (x) { return x.id === editId; });
