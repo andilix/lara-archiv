@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6ee6ead640c69ed1') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '09def96b154fde88') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -1000,18 +1000,18 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       }).join('') + '</tbody></table></div><p class="foot" style="text-align:left">Karten: blau/gelb/rot. Es zählen nur Spiele mit Ergebnis.</p>' +
       '</section>';
   }
-  function reportBody() {
+  function reportBody(page) {
     var list = state.games.filter(inSeason).filter(notSub).sort(cmp), s = stats(list), pl = list.filter(played), tc = trainCounts();
     var name = state.child || 'Mein Kind', sn = curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason;
     var dd = function (g) { return fmtD(g.date); };
-    var h = '<h1>Saisonbericht ' + esc(name) + '</h1><p class="sub">' + esc([state.team, sn].filter(Boolean).join(' · ')) + '</p>';
-    h += '<h2>Team</h2><p>' + s.P + ' Spiele: ' + s.W + ' Siege, ' + s.D + ' Unentschieden, ' + s.L + ' Niederlagen. Torverhältnis ' + s.GF + ':' + s.GA + '.</p>';
-    h += '<h2>Lara</h2><ul><li>Tore: ' + s.goals + '</li><li>Vorlagen: ' + s.assists + '</li><li>Gegentore: ' + s.conceded + '</li><li>Spielminuten: ' + s.min + '</li><li>Spielminuten Tor: ' + s.minT + '</li><li>Spielminuten Feld: ' + s.minF + '</li><li>Gefahrene Kilometer: ' + fmtN(s.km) + ' km</li><li>Einsatzquote: ' + (s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-') + '</li><li>Karten: ' + s.blue + ' blau, ' + s.yellow + ' gelb, ' + s.red + ' rot</li></ul>';
+    var h = page ? '' : '<h1>Saisonbericht ' + esc(name) + '</h1><p class="sub">' + esc([state.team, sn].filter(Boolean).join(' · ')) + '</p>';
+    if (!page) h += '<h2>Team</h2><p>' + s.P + ' Spiele: ' + s.W + ' Siege, ' + s.D + ' Unentschieden, ' + s.L + ' Niederlagen. Torverhältnis ' + s.GF + ':' + s.GA + '.</p>';
+    if (!page) h += '<h2>Lara</h2><ul><li>Tore: ' + s.goals + '</li><li>Vorlagen: ' + s.assists + '</li><li>Gegentore: ' + s.conceded + '</li><li>Spielminuten: ' + s.min + '</li><li>Spielminuten Tor: ' + s.minT + '</li><li>Spielminuten Feld: ' + s.minF + '</li><li>Gefahrene Kilometer: ' + fmtN(s.km) + ' km</li><li>Einsatzquote: ' + (s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-') + '</li><li>Karten: ' + s.blue + ' blau, ' + s.yellow + ' gelb, ' + s.red + ' rot</li></ul>';
     var imp = list.filter(function (g) { return g.star; });
-    if (imp.length) h += '<h2>Wichtige Spiele</h2><ul>' + imp.map(function (g) { return '<li>' + dd(g) + ' gegen ' + esc(g.opp) + (played(g) ? ': ' + scoreHA(g) : '') + '</li>'; }).join('') + '</ul>';
+    if (!page && imp.length) h += '<h2>Wichtige Spiele</h2><ul>' + imp.map(function (g) { return '<li>' + dd(g) + ' gegen ' + esc(g.opp) + (played(g) ? ': ' + scoreHA(g) : '') + '</li>'; }).join('') + '</ul>';
     var rks = list.filter(function (g) { return g.rank > 0; });
-    if (rks.length) h += '<h2>Turniere</h2><ul>' + rks.map(function (g) { return '<li>' + dd(g) + ' (' + esc(g.opp) + '): ' + g.rank + '. Platz' + (g.teams ? ' von ' + g.teams + ' Teams' : '') + '</li>'; }).join('') + '</ul>';
-    var sp = list.filter(function (g) { return g.event; });
+    if (!page && rks.length) h += '<h2>Turniere</h2><ul>' + rks.map(function (g) { return '<li>' + dd(g) + ' (' + esc(g.opp) + '): ' + g.rank + '. Platz' + (g.teams ? ' von ' + g.teams + ' Teams' : '') + '</li>'; }).join('') + '</ul>';
+    var sp = list.filter(function (g) { return g.event && !(page && g.event === 'Auszeichnung bei Spiel'); });
     if (sp.length) h += '<h2>Besonderes</h2><ul>' + sp.map(function (g) { return '<li>' + dd(g) + ' gegen ' + esc(g.opp) + ': ' + esc(g.event) + (g.eventText ? ' (' + esc(g.eventText) + ')' : '') + '</li>'; }).join('') + '</ul>';
     var rtab = function (title, head, rows) {
       if (!rows.length) return '';
@@ -1113,21 +1113,22 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function renderRecap() {
     var isEx = state.games.length === 0, list = (isEx ? examples() : state.games.filter(inSeason)).filter(notSub), s = stats(list);
     var name = state.child || 'Mein Kind', sn = curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason;
-    var h = header() + '<div class="row"><button class="btn sm" data-act="tab" data-v="trophies">Zurück</button></div>' +
+    var h = header() + '<div class="row"><button class="btn sm" data-act="tab" data-v="trophies">Zurück</button>' + (dl && !isEx && (s.P || s.T) ? '<button class="btn sm" data-act="dlreport">Als Datei speichern</button>' : '') + '</div><p class="foot" id="rp-msg" role="status" style="text-align:left;margin:0"></p>' +
       '<section class="hero"><div class="eyebrow">Saisonrückblick</div><div class="opp">' + esc(name) + '</div><div class="when">' + esc([state.team, sn].filter(Boolean).join(' · ')) + '</div></section>';
     if (isEx) h += '<div class="note"><b>Beispieldaten</b><span>Die Zahlen stammen aus Beispielspielen.</span></div>';
     if (!s.P && !s.T) return h + '<div class="empty">Für diese Saison gibt es noch keine Spiele mit Ergebnis.</div>' + footer();
     h += '<section><h2>Die Saison in Zahlen</h2><div class="stats num">' +
-      [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Tore', s.goals], ['Vorlagen', s.assists], ['Spielminuten', s.min], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Gefahrene km', fmtN(s.km)], ['Ø Note', gavg(s)]].map(function (x) { return '<div class="stat"><div class="v">' + x[1] + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div></section>';
+      [['Spiele', s.P], ['Siege', s.W], ['Unentschieden', s.D], ['Niederlagen', s.L], ['Torverhältnis', s.GF + ':' + s.GA], ['Gegentore', s.conceded], ['Tore Lara', s.goals], ['Vorlagen', s.assists], ['Spielminuten', s.min], ['Spielminuten Tor', s.minT], ['Spielminuten Feld', s.minF], ['Gefahrene km', fmtN(s.km)], ['Einsatzquote', s.qd ? Math.round(s.qm / s.qd * 100) + ' %' : '-'], ['Karten blau/gelb/rot', s.blue + '/' + s.yellow + '/' + s.red], ['Ø Note', gavg(s)]].map(function (x) { return '<div class="stat"><div class="v">' + x[1] + '</div><div class="l">' + x[0] + '</div></div>'; }).join('') + '</div></section>';
     h += recordsSection(list);
     var mo = momentItems(list);
     h += '<section><h2>Wichtige Momente</h2>' + (mo.length ? '<ol class="tl">' + mo.map(function (m) {
-      return '<li><div class="d num">' + esc(fdate(m.g) + ' · ' + m.g.opp) + '</div><div class="tx">' + esc(m.text) + '</div></li>';
+      return '<li><div class="d num">' + esc(fdate(m.g) + ' · ' + m.g.opp) + (played(m.g) ? ' · ' + scoreHA(m.g) : '') + '</div><div class="tx">' + esc(m.text) + '</div></li>';
     }).join('') + '</ol>' : '<p class="foot" style="text-align:left">Trag bei einem Spiel unter „Wichtiger Moment" einen Satz ein, dann erscheint er hier.</p>') + '</section>';
     var ph = [];
     list.slice().sort(cmp).reverse().forEach(function (g) { (g.photos || []).forEach(function (id) { ph.push({ id: id, g: g }); }); });
     if (ph.length) h += '<section><h2>Fotos</h2><div class="gallery">' + ph.slice(0, 9).map(function (p) { return '<button class="thumb" data-act="lightbox" data-id="' + p.id + '"><img loading="lazy" src="/_blob/' + p.id + '" alt="Foto vom Spiel gegen ' + esc(p.g.opp) + '"></button>'; }).join('') + '</div>' +
       '<div class="row"><button class="btn sm" data-act="tab" data-v="photos">' + (ph.length > 9 ? 'Alle ' + ph.length + ' Fotos ansehen' : 'Zum Fotoalbum') + '</button></div></section>';
+    if (!isEx) { var rb = reportBody(true); if (rb) h += '<section><h2>Auswertung</h2><article class="report">' + rb + '</article></section>'; }
     if (lightbox) h += lbHtml();
     return h + footer();
   }
@@ -2222,7 +2223,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return '<div class="lb" role="dialog" aria-label="Fehler melden"><div class="rdlg"><h3>Fehler melden</h3><p>Was stimmt nicht? Zum Beispiel ein falsches Ergebnis oder ein Tippfehler.</p><textarea id="rep-text" rows="5" maxlength="1500" placeholder="Beschreibe kurz den Fehler ..."></textarea>' +
       '<p class="rmsg" role="status">' + esc(repMsg) + '</p><div class="row"><button class="btn rsend" type="button" data-act="repsend">Senden</button><button class="btn" type="button" data-act="repclose">Abbrechen</button></div></div></div>';
   }
-  var VIEWNAMES = { start: 'Startseite', games: 'Spiele', ginfo: 'Spielansicht', trophies: 'Rückblick', stats: 'Statistik', opp: 'Gegner', photos: 'Fotos', videos: 'Videoarchiv', weg: 'Wegbegleiter', coaches: 'Trainer', squad: 'Kader', compare: 'Saisonvergleich', diary: 'Laras Tagebuch', comeback: 'Laras Comeback', map: 'Groundhopping-Karte', cal: 'Kalender', year: 'Jahresrückblick', travel: 'Reisebilanz', cards: 'Sammelkarten', card: 'Sammelkarte', timeline: 'Zeitstrahl', paper: 'Zeitung', recap: 'Saisonrückblick', report: 'Saisonbericht' };
+  var VIEWNAMES = { start: 'Startseite', games: 'Spiele', ginfo: 'Spielansicht', trophies: 'Rückblick', stats: 'Statistik', opp: 'Gegner', photos: 'Fotos', videos: 'Videoarchiv', weg: 'Wegbegleiter', coaches: 'Trainer', squad: 'Kader', compare: 'Saisonvergleich', diary: 'Laras Tagebuch', comeback: 'Laras Comeback', map: 'Groundhopping-Karte', cal: 'Kalender', year: 'Jahresrückblick', travel: 'Reisebilanz', cards: 'Sammelkarten', card: 'Sammelkarte', timeline: 'Zeitstrahl', paper: 'Zeitung', recap: 'Saisonrückblick', report: 'Saisonrückblick' };
   async function sendReport() {
     var ta = document.getElementById('rep-text'), txt = ta ? ta.value.trim() : '';
     if (!txt) { repMsg = 'Bitte zuerst beschreiben, was nicht stimmt.'; render(); return; }
@@ -2468,7 +2469,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     if (n >= 2) ser.push(n + ' Spiele ohne Gegentor in Folge');
     if (ss.P || ss.T || f5.length) {
       h += '<section><h2>Saison ' + esc(sn) + ' bisher</h2>';
-      h += '<div class="strip strip4 num"><div><div class="v">' + ss.P + '</div><div class="l">Spiele</div></div><div><div class="v">' + ss.W + '-' + ss.D + '-' + ss.L + '</div><div class="l">S-U-N</div></div><div><div class="v">' + zn + '</div><div class="l">Zu null</div></div><div><div class="v form5" aria-label="Letzte Ergebnisse">' + (f5.length ? f5.map(function (g) { return '<span class="badge ' + result(g) + '" title="' + esc(fdate(g) + ' ' + g.opp + ' ' + scoreHA(g)) + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span>'; }).join('') : '-') + '</div><div class="l">Form</div></div></div>';
+      h += '<div class="strip strip4 num"><div><div class="v">' + ss.P + '</div><div class="l">Spiele</div></div><div><div class="v"' + ((ss.W + '-' + ss.D + '-' + ss.L).length > 5 ? ' style="font-size:17px;line-height:26px;white-space:nowrap"' : '') + '>' + ss.W + '-' + ss.D + '-' + ss.L + '</div><div class="l">S-U-N</div></div><div><div class="v">' + zn + '</div><div class="l">Zu null</div></div><div><div class="v form5" aria-label="Letzte Ergebnisse">' + (f5.length ? f5.map(function (g) { return '<span class="badge ' + result(g) + '" title="' + esc(fdate(g) + ' ' + g.opp + ' ' + scoreHA(g)) + '">' + { W: 'S', D: 'U', L: 'N' }[result(g)] + '</span>'; }).join('') : '-') + '</div><div class="l">Form</div></div></div>';
       if (ser.length) h += '<div class="row" style="margin-top:8px">' + ser.map(function (x) { return '<span class="pill ok">' + esc(x) + '</span>'; }).join('') + '</div>';
       h += '</section>';
     }
@@ -2524,7 +2525,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     dl: '<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'
   };
   // Vorschaubilder vom Kopf abwärts: [Kopfhöhe in % von oben, Mitte in % von links]; ohne Eintrag oben ausgerichtet
-  var FOC = {"b701daafcf":[44,52],"6db6c4ed34":[30,60],"5104ccd27d":[58,57],"0f1d275e99":[19,52],"b9510cb613":[14,50],"aa915f272d":[17,42],"f2fae27f12":[37,50],"8c1a44d7db":[29],"001d2b03c0":[18,70],"8dd1cfc9cf":[23,43],"df7a50c9a5":[30,50],"26fef50b08":[12,50],"60948b8626":[27,56],"cd50ae854c":[12,84],"88c909fe51":[31,74],"11140f567c":[9],"4cf345c4fe":[3,47],"328206fb20":[26,50],"058e517edb":[8,52],"34d312781f":[19,48],"34d43f96ae":[2],"c26c01bc14":[15,41],"89f93755d8":[22,45],"680748439d":[29,72],"66f11b43ef":[36,57],"8394ec23e8":[53,45],"3b76eb7d03":[53,45],"ee435798c2":[12,59],"f06c64c447":[38],"592274a54b":[45],"8b76cb770b":[29],"27c21706e6":[14],"715028cb01":[66,34],"838da6a55e":[10],"eaaa2e895d":[10],"54123a9127":[52],"da7662beeb":[56],"5a339f4f81":[33],"667416cf33":[6],"54730f5647":[38],"624194d034":[38,50],"3c47475455":[22,74],"06dee20cc0":[13,49],"130caab858":[16],"1b9e2c33ea":[28],"fa1bb49734":[6],"6069b0ef31":[26,38],"3b1f9bc083":[4],"4ac4df6fc2":[29],"fbb541b8d2":[11,45],"7fa98a4a26":[28],"aa78b08cc2":[12],"d6c70f1884":[28,44],"e7956d292b":[24],"14167b76ec":[22],"6cfe9bf8a6":[23],"4838bc7dff":[13],"98f3e9a613":[56],"cdbab0bc14":[4],"eb7e6ae531":[46],"5a1ab99d46":[30],"1337c8771d":[33,33],"733e7d3640":[34],"6941763e29":[39,75],"753b917e6f":[41],"56b5e49b42":[14],"94b0534dab":[10],"b0bf8636c4":[14],"20c23f9fdf":[33],"acddd0e99d":[58],"d38e170a54":[23,45],"9fd6ef7194":[10],"c5353b3d71":[20],"47172783c2":[14,48],"9867792314":[8],"cd52f542a4":[19,45],"abaeccf93e":[15,47],"2e90f55d09":[21,42],"07dc5234d7":[13],"c226ec621c":[11],"c0ab261b8e":[8],"485369d235":[36],"dce5b9083b":[55],"7e48be451f":[4],"aae13e1f64":[47],"df0223e460":[20],"5b89f8e57a":[15,42],"8e1e79d6f1":[45,20],"415be6d745":[39]};
+  var FOC = {"566d0a84db":[22,24],"6ab2e832a9":[10,50],"1873e45368":[37,50],"c4ca60487e":[25,57],"875aeef30a":[31,50],"d1fe797f01":[18,40],"8356ace4d3":[32,50],"c33b7f704e":[28,38],"d8e78a9159":[36,58],"d63bfee5a9":[12,42],"d5ab80c6d1":[40,40],"01e444c42a":[29,50],"3aa4dcdfb9":[49,43],"b701daafcf":[44,52],"6db6c4ed34":[30,60],"5104ccd27d":[58,57],"0f1d275e99":[19,52],"b9510cb613":[14,50],"aa915f272d":[17,42],"f2fae27f12":[37,50],"8c1a44d7db":[29],"001d2b03c0":[18,70],"8dd1cfc9cf":[23,43],"df7a50c9a5":[30,50],"26fef50b08":[12,50],"60948b8626":[27,56],"cd50ae854c":[12,84],"88c909fe51":[31,74],"11140f567c":[9],"4cf345c4fe":[3,47],"328206fb20":[26,50],"058e517edb":[8,52],"34d312781f":[19,48],"34d43f96ae":[2],"c26c01bc14":[15,41],"89f93755d8":[22,45],"680748439d":[29,72],"66f11b43ef":[36,57],"8394ec23e8":[53,45],"3b76eb7d03":[53,45],"ee435798c2":[12,59],"f06c64c447":[38],"592274a54b":[45],"8b76cb770b":[29],"27c21706e6":[14],"715028cb01":[66,34],"838da6a55e":[10],"eaaa2e895d":[10],"54123a9127":[52],"da7662beeb":[56],"5a339f4f81":[33],"667416cf33":[6],"54730f5647":[38],"624194d034":[38,50],"3c47475455":[22,74],"06dee20cc0":[13,49],"130caab858":[16],"1b9e2c33ea":[28],"fa1bb49734":[6],"6069b0ef31":[26,38],"3b1f9bc083":[4],"4ac4df6fc2":[29],"fbb541b8d2":[11,45],"7fa98a4a26":[28],"aa78b08cc2":[12],"d6c70f1884":[28,44],"e7956d292b":[24],"14167b76ec":[22],"6cfe9bf8a6":[23],"4838bc7dff":[13],"98f3e9a613":[56],"cdbab0bc14":[4],"eb7e6ae531":[46],"5a1ab99d46":[30],"1337c8771d":[33,33],"733e7d3640":[34],"6941763e29":[39,75],"753b917e6f":[41],"56b5e49b42":[14],"94b0534dab":[10],"b0bf8636c4":[14],"20c23f9fdf":[33],"acddd0e99d":[58],"d38e170a54":[23,45],"9fd6ef7194":[10],"c5353b3d71":[20],"47172783c2":[14,48],"9867792314":[8],"cd52f542a4":[19,45],"abaeccf93e":[15,47],"2e90f55d09":[21,42],"07dc5234d7":[13],"c226ec621c":[11],"c0ab261b8e":[8],"485369d235":[36],"dce5b9083b":[55],"7e48be451f":[4],"aae13e1f64":[47],"df0223e460":[20],"5b89f8e57a":[15,42],"8e1e79d6f1":[45,20],"415be6d745":[39]};
   function focSet(im) {
     var m = /\/_blob\/([0-9a-f]{32})/.exec(im.getAttribute('src') || ''), id = im.getAttribute('data-b') || (m && m[1]); if (!id || !im.naturalWidth || im.classList.contains('avatar') || im.closest('.avatar, .pb-ph')) return;
     if (getComputedStyle(im).objectFit !== 'cover') return; var bw = im.clientWidth, bh = im.clientHeight, iw = im.naturalWidth, ih = im.naturalHeight; if (!bw || !bh) return;
@@ -2563,7 +2564,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var list = state.games.filter(inSeason).sort(cmp).reverse();
     var tn = list.filter(function (g) { return g.rank > 0; }), aw = list.filter(function (g) { return g.event === 'Auszeichnung bei Spiel'; });
     var c1 = tn.filter(function (g) { return g.rank === 1; }).length, c2 = tn.filter(function (g) { return g.rank === 2; }).length, c3 = tn.filter(function (g) { return g.rank === 3; }).length;
-    var h = header() + tabs() + qMenu([['year', 'Jahresrückblick'], ['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['report', 'Bericht'], ['recap', 'Rückblick'], ['paper', 'Fußballzeitung']].concat([['weg', 'Wegbegleiter']]), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
+    var h = header() + tabs() + qMenu([['year', 'Jahresrückblick'], ['magazin', 'Saisonmagazin'], ['story', 'Story'], ['timeline', 'Zeitstrahl'], ['cards', 'Sammelkarten'], ['recap', 'Saisonrückblick'], ['paper', 'Fußballzeitung']].concat([['weg', 'Wegbegleiter']]), dl ? [['profilepdf', 'Steckbrief'], ['sheetband', 'Spielberichte'], ['photobook', 'Fotobuch']] : []) + '<p class="foot" id="yb-msg" role="status" style="text-align:left;margin-top:-8px"></p>' +
       '<section class="hero"><div class="eyebrow">Pokale und Medaillen</div><div class="opp">' + esc(state.child || 'Mein Kind') + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + '</div></section>';
     h += seasonBlock();
     var sx = (state.successes || []).filter(function (x) { return curSeason === 'alle' || x.season === curSeason; });
@@ -2754,10 +2755,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       try { await dl.save({ filename: name, data: blob }); msg.textContent = 'Bild gespeichert.'; }
       catch (e) { msg.textContent = e && e.code === 'declined' ? '' : 'Das Speichern ist hier nicht möglich.'; }
     } else msg.textContent = 'Das Speichern ist hier nicht möglich.';
-  }
-  function renderReport() {
-    return header() + '<div class="row"><button class="btn sm" data-act="tab" data-v="trophies">Zurück</button>' + (dl ? '<button class="btn sm" data-act="dlreport">Bericht als Datei speichern</button>' : '') + '</div>' +
-      '<article class="report">' + reportBody() + '</article><p class="foot" id="rp-msg" role="status">Zum Drucken die gespeicherte Datei öffnen und von dort drucken.</p>';
   }
   function seasonBlock() {
     if (curSeason === 'alle') return '';
@@ -4915,13 +4912,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   }
   function tabs() {
     return '<nav class="tabs" aria-label="Ansicht"><button data-act="home" aria-pressed="' + (view === 'start' || view === 'cal' || view === 'goals' || view === 'comeback' || view === 'profile') + '">' + esc(String(state.child || 'Lara').split(' ')[0]) + '</button><button data-act="tab" data-v="games" aria-pressed="' + (view === 'games' || view === 'matchday') + '">Spiele</button>' +
-      '<button data-act="tab" data-v="trophies" aria-pressed="' + (view === 'trophies' || view === 'year' || view === 'recap' || view === 'timeline' || view === 'paper' || view === 'report' || view === 'sform' || view === 'eform' || view === 'diary' || view === 'dform' || view === 'cards' || view === 'card' || view === 'magazin') + '">Rückblick</button>' +
+      '<button data-act="tab" data-v="trophies" aria-pressed="' + (view === 'trophies' || view === 'year' || view === 'recap' || view === 'timeline' || view === 'paper' || view === 'sform' || view === 'eform' || view === 'diary' || view === 'dform' || view === 'cards' || view === 'card' || view === 'magazin') + '">Rückblick</button>' +
       '<button data-act="tab" data-v="stats" aria-pressed="' + (view === 'stats' || view === 'compare' || view === 'map' || view === 'opptop' || view === 'oppmen' || view === 'opp') + '">Statistik</button>' +
       '<button data-act="tab" data-v="photos" aria-pressed="' + (view === 'photos' || view === 'videos' || view === 'vform') + '">Fotos</button>' +
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform' || view === 'weg' || view === 'coaches') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 30.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 31.12.2026 · Familien-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
     return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="bk"><div class="eyebrow">Sicherung</div><div class="ftl"><button data-act="profile">Profil</button>' + (forcedRO ? '' : '<button data-act="ro">Nur ansehen</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a>' + themeSel + '</div><div class="ftl">' +
@@ -5445,7 +5442,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<div class="row" style="margin-top:12px"><button class="btn" type="button" data-act="pcard">Spielerkarte teilen</button></div><p class="foot" id="pc-msg" role="status" style="text-align:left">Die Karte nutzt das gespeicherte Profilbild, Position und Nummer. Nach dem Speichern wird sie aktualisiert.</p></section>';
   }
 
-  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'report', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', trainer: 'coaches', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', ziele: 'goals', tagebuch: 'diary', karte: 'map', reisebilanz: 'travel', kalender: 'cal', jahresrueckblick: 'year', sammelkarten: 'cards' };
+  var hashDone = false, ROUTES = { start: 'start', spiele: 'games', rueckblick: 'trophies', statistik: 'stats', gegner: 'opp', fotos: 'photos', kader: 'squad', story: 'story', zeitstrahl: 'timeline', saisonbericht: 'recap', saisonrueckblick: 'recap', zeitung: 'paper', magazin: 'magazin', jahrbuch: 'magazin', videos: 'videos', wegbegleiter: 'weg', trainer: 'coaches', profil: 'profile', luecken: 'gaps', saisonvergleich: 'compare', gegnerrangliste: 'opptop', gegenspieler: 'oppmen', ziele: 'goals', tagebuch: 'diary', karte: 'map', reisebilanz: 'travel', kalender: 'cal', jahresrueckblick: 'year', sammelkarten: 'cards' };
   function applyHash() {
     var h = ''; try { h = decodeURIComponent((location.hash || '').slice(1)).toLowerCase(); } catch (e) {}
     var v = ROUTES[h]; if (!v || family) return false;
@@ -5465,7 +5462,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     state.games.forEach(function (g) { if (g.pos === 'Sturm') { g.pos = 'Angriff'; migr = true; } });
     (state.squad || []).forEach(function (x) { if (x.pos === 'Sturm') { x.pos = 'Angriff'; migr = true; } if (x.role === 'Tormanntrainer') { x.role = 'Torwarttrainer'; migr = true; } });
     if (migr && !forcedRO && ref && synced) setTimeout(persist, 0);
-    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'opptop' ? renderOppTop() + statMenu() : view === 'oppmen' ? renderOppMen() + statMenu() : view === 'goals' ? renderGoals() + laraMenu() : view === 'cal' ? renderCal() + laraMenu() : view === 'year' ? renderYear() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'report' ? renderReport() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'videos' ? renderVideos() : view === 'weg' ? renderWeg() : view === 'coaches' ? renderCoaches() : view === 'vform' ? renderVForm() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() + statMenu() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() + laraMenu() : view === 'comeback' ? renderComeback() + laraMenu() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'travel' ? renderTravel() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
+    $app.innerHTML = family ? renderFamily() : view === 'form' ? renderForm() : view === 'tform' ? renderTrainForm() : view === 'profile' ? renderProfile() : view === 'stats' ? renderStats() + statMenu() : view === 'opptop' ? renderOppTop() + statMenu() : view === 'oppmen' ? renderOppMen() + statMenu() : view === 'goals' ? renderGoals() + laraMenu() : view === 'cal' ? renderCal() + laraMenu() : view === 'year' ? renderYear() : view === 'training' ? renderTraining() : view === 'photos' ? renderPhotos() : view === 'restore' ? renderRestore() : view === 'ginfo' ? renderInfo() : view === 'matchday' ? renderMatchday() : view === 'magazin' ? renderMagazin() : view === 'videos' ? renderVideos() : view === 'weg' ? renderWeg() : view === 'coaches' ? renderCoaches() : view === 'vform' ? renderVForm() : view === 'tinfo' ? renderTInfo() : view === 'import' ? renderImport() : view === 'ics' ? renderIcs() : view === 'opp' ? renderOpp() + statMenu() : view === 'recap' ? renderRecap() : view === 'story' ? renderStory() : view === 'paper' ? renderPaper() : view === 'timeline' ? renderTimeline() : view === 'start' ? renderStart() + laraMenu() : view === 'comeback' ? renderComeback() + laraMenu() : view === 'trophies' ? renderTrophies() : view === 'sform' ? renderSucForm() : view === 'eform' ? renderEvForm() : view === 'diary' ? renderDiary() : view === 'map' ? renderMap() + statMenu() : view === 'travel' ? renderTravel() + statMenu() : view === 'cards' ? renderCards() : view === 'card' ? renderCard() : view === 'dform' ? renderDiaryForm() : view === 'compare' ? renderCompare() + statMenu() : view === 'squad' ? renderSquad() : view === 'kform' ? renderKForm() : view === 'gaps' ? renderGaps() : renderGames();
     if (!document.getElementById('vp')) document.documentElement.style.overflow = ''; // Menü ist nach dem Neuzeichnen immer zu: Scroll-Sperre lösen
     if (view === 'form' || view === 'tform' || view === 'profile') $app.insertAdjacentHTML('afterbegin', '<div class="row"><button class="btn sm" type="button" data-act="home">Startseite</button></div>');
     $app.classList.toggle('ro', viewOnly); if (viewOnly) applyRO();
@@ -5628,7 +5625,6 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       if (src) { tdraft = { date: addDays(src.date, 7), time: src.time, topic: src.topic, place: src.place, note: src.note, status: '' }; editTid = null; confirmDel = false; formErr = ''; view = 'tform'; render(); }
     }
     else if (a === 'bk') { backup(b.getAttribute('data-k')); }
-    else if (a === 'report') { view = 'report'; render(); }
     else if (a === 'newk') { if (viewOnly) return; kId = null; confirmDel = false; formErr = ''; view = 'kform'; render(); window.scrollTo(0, 0); }
     else if (a === 'editk') { if (viewOnly) return; kId = b.getAttribute('data-id'); confirmDel = false; formErr = ''; view = 'kform'; render(); window.scrollTo(0, 0); }
     else if (a === 'kren') { if (viewOnly) return; renameTeam(); }
