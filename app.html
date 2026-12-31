@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '6534ea12e8bfc123') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '1893e13b8d2f2223') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -908,6 +908,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
 .kt { display: inline-block; width: 13px; height: 18px; border-radius: 3px; flex: none; box-shadow: 0 0 0 1px rgba(0,0,0,.22); margin: 0 2px; } .kt.B { background: #2563EB; } .kt.G { background: #FFD21F; } .kt.R { background: #DC2626; }
 .lu abbr { margin-left: 4px; display: inline-grid; place-items: center; width: 19px; height: 19px; border-radius: 6px; background: var(--fg); color: var(--surface); font-size: 11.5px; font-weight: 800; text-decoration: none; vertical-align: 1px; } .lu li.me abbr { background: #1C1314; color: #FFD640; } .lu-c { margin: 4px 8px 0; font-size: 15px; font-weight: 600; }
 .lu-l { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 8px 0; font-size: 13px; color: var(--muted); } .lu-l span { display: inline-flex; align-items: center; gap: 6px; } .lu-l .kt { margin: 0; } .lu-l svg { width: 18px; height: 18px; }
+.kh { border-radius: 22px; overflow: hidden; background: linear-gradient(115deg, #6A0C18, #B3132A); color: #fff; box-shadow: var(--shadow); } .kh-p { display: block; width: 100%; height: auto; } .kh-t { display: flex; align-items: center; gap: 14px; padding: 18px; } .kh.ph .kh-t { padding: 14px 18px 16px; } .kh-t img { width: 52px; height: 52px; padding: 6px; border-radius: 50%; background: #fff; object-fit: contain; flex: none; } .kh-t > div { min-width: 0; } .kh .kh-t h2 { margin: 0; padding: 0; color: #fff; font-size: 23px; font-weight: 800; line-height: 1.15; letter-spacing: -.02em; overflow-wrap: anywhere; } .kh .kh-t h2::before, .kh .kh-t h2::after { display: none; } .kh-t p { margin: 4px 0 0; font-size: 14px; line-height: 1.35; opacity: .94; }
+.kl { background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: 14px; } .kl h3 { margin: 18px 0 4px; padding: 0 8px; font-size: 14.5px; font-weight: 800; color: var(--accent); } .kl h3 span { color: var(--muted); font-weight: 600; } .kl h3:first-child { margin-top: 2px; } .kr-h + h3 { margin-top: 6px; }
+.kr-h { display: grid; grid-template-columns: minmax(0, 1fr) 46px 42px; gap: 8px; padding: 0 8px; font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; } .kr-h span:first-child { text-align: left; }
+.kr { display: grid; grid-template-columns: 32px minmax(0, 1fr) 46px 42px; gap: 8px; align-items: center; width: 100%; min-height: 48px; padding: 7px 8px; margin: 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; color: var(--fg); font: inherit; font-size: 15.5px; font-weight: 600; line-height: 1.25; text-align: left; } button.kr { cursor: pointer; } button.kr:active { background: var(--surface2); } .kr:last-child { border-bottom: 0; } .kr.ns { grid-template-columns: 32px minmax(0, 1fr); } .kr.tr { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; }
+.kr > span { min-width: 0; overflow-wrap: anywhere; padding-left: 4px; } .kr.tr > span { padding-left: 0; } .kr small { display: block; margin-top: 2px; font-size: 13px; font-weight: 500; color: var(--muted); } .kr em { font-style: normal; font-weight: 500; font-size: 14px; color: var(--muted); text-align: right; max-width: 46vw; }
+.kr u { text-decoration: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-size: 14px; font-weight: 800; background: #C4122B; color: #fff; } .kr u.gk { background: #F2B705; color: #1C1314; } .kr i { font-style: normal; font-weight: 700; text-align: center; } .kr i.z { font-weight: 500; color: var(--muted); }
+.kr.me { background: #FFD640; color: #1C1314; border-radius: 13px; border-bottom-color: transparent; font-weight: 800; } .kr.me u, .kr.me u.gk { background: #1C1314; color: #FFD640; } .kr.me i.z, .kr.me small { color: #4A3C00; }
 </style>
 
 <div class="wrap" id="app"><div class="sk" style="height:140px"></div><div class="sk" style="height:50px"></div><div class="sk" style="height:170px"></div><div class="sk" style="height:90px"></div><p class="foot">Lade Spiele ...</p></div>
@@ -1395,6 +1402,8 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     } catch (e) { say(e && e.code === 'declined' ? '' : 'Das PDF konnte nicht erstellt werden.'); }
     saveCalPdf.b = false;
   }
+  // Saisonfoto auch als Teamfoto zeigen, solange kein eigenes gespeichert ist
+  var KPF = { '2026/27|vfv auswahl u15': 1 };
   function renderSquad() {
     var all = state.squad || [], slist = all.filter(function (x) { return curSeason === 'alle' || x.season === curSeason; }), ed = !viewOnly && !family;
     var teams = [], seen = {};
@@ -1408,22 +1417,24 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     kTeams.push(sheetItem('weg', 'weg', 'Wegbegleiter'), sheetItem('coaches', 'whistle', 'Trainer'));
     var kEd = ed ? [sheetItem('newk', 'plus', 'Person hinzufügen')].concat(kOne ? [sheetItem('kren', 'pen', 'Kader umbenennen')] : []).concat(kOne && curSeason !== 'alle' && assets ? [sheetItem('kphpick', 'photobook', kph0 ? 'Teamfoto ändern' : 'Teamfoto hinzufügen')].concat(kph0 ? [sheetItem('kphdel', 'bin', 'Teamfoto entfernen')] : []) : []).concat([sheetItem('kpick', 'plus', 'Neuer Kader', '', '__new')]) : [];
     var sel = (teams.length > 1 || ed) ? sheetMenu(ed ? 'Kader wählen und bearbeiten' : 'Kader wählen', [['Kader wählen', kTeams, 1], ['Bearbeiten', kEd]]) : '';
-    var h = header() + tabs() + sel + '<section class="hero"><div class="eyebrow">Mannschaftskader</div><div class="opp">' + esc(kTeam === '__all' ? 'Alle Kader' : (kTeam || lastClub() || state.team || 'Team')) + '</div><div class="when">' + esc(curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + ' · ' + list.length + (list.length === 1 ? ' Person' : ' Personen') + '</div></section>';
-    if (kTeam !== '__all' && list0.length) {
-      var kpk = String(kTeam).trim().toLowerCase(), kph = curSeason !== 'alle' ? (((state.seasons || {})[curSeason] || {}).kphotos || {})[kpk] : '';
-      if (kph) h += '<section><img class="teamph" src="/_blob/' + esc(kph) + '" alt="Mannschaftsfoto ' + esc(kTeam) + '"></section>';
-      if (ed && curSeason !== 'alle' && assets) h += '<input type="file" id="k-photo" accept="image/*" hidden><div class="foot" id="ts-msg" role="status" style="text-align:left"></div>';
-    }
+    var ttl = kTeam === '__all' ? 'Alle Kader' : (kTeam || lastClub() || state.team || 'Team'), nT = list.filter(function (x) { return x.role && x.role !== 'Spielerin'; }).length, nP = list.length - nT;
+    var ssn = (state.seasons || {})[curSeason] || {}, kph = kOne && curSeason !== 'alle' ? (kph0 || (KPF[curSeason + '|' + kpk0] ? ssn.photo : '')) : '';
+    var cm = crestMap(), ck = ttl.toLowerCase().trim(), crest = kTeam === '__all' ? '' : cm[ck] || cm[ck.replace(/\s+u\d+$/, '')] || '';
+    var h = header() + tabs() + sel + '<section class="kh' + (kph ? ' ph' : '') + '">' + (kph ? '<img class="kh-p" src="/_blob/' + esc(kph) + '" alt="Mannschaftsfoto ' + esc(ttl) + '">' : '') + '<div class="kh-t">' + (crest ? '<img src="/_blob/' + esc(crest) + '" alt="">' : '') + '<div><h2>' + esc(ttl) + '</h2><p>' + esc((curSeason === 'alle' ? 'Alle Saisons' : 'Saison ' + curSeason) + ' · ' + nP + ' im Kader' + (nT ? ' · ' + nT + ' im Trainerteam' : '')) + '</p></div></div></section>';
+    if (kOne && ed && curSeason !== 'alle' && assets) h += '<input type="file" id="k-photo" accept="image/*" hidden><div class="foot" id="ts-msg" role="status" style="text-align:left"></div>';
     if (!list.length) return h + '<div class="empty">' + (all.length ? 'Für diese Saison ist noch niemand eingetragen.' : 'Noch kein Kader eingetragen. Trag Mitspielerinnen und Trainer ein.') + '</div>' + footer();
-    var groups = [['Trainerteam', function (x) { return x.role && x.role !== 'Spielerin'; }], ['Tor', function (x) { return x.role === 'Spielerin' && x.pos === 'Tor'; }], ['Verteidigung', function (x) { return x.role === 'Spielerin' && x.pos === 'Verteidigung'; }], ['Mittelfeld', function (x) { return x.role === 'Spielerin' && x.pos === 'Mittelfeld'; }], ['Angriff', function (x) { return x.role === 'Spielerin' && x.pos === 'Angriff'; }], ['Ohne Position', function (x) { return (x.role || 'Spielerin') === 'Spielerin' && ['Tor', 'Verteidigung', 'Mittelfeld', 'Angriff'].indexOf(x.pos) < 0; }]];
-    groups.forEach(function (gr) {
-      var ms = list.filter(gr[1]).sort(function (a, b) { return (KROLES.indexOf(a.role) - KROLES.indexOf(b.role)) || (parseInt(a.number, 10) || 999) - (parseInt(b.number, 10) || 999) || a.name.localeCompare(b.name, 'de'); });
-      if (!ms.length) return;
-      h += '<section><h2>' + gr[0] + ' <span class="muted num">(' + ms.length + ')</span></h2><div class="list">' + ms.map(function (x) {
-        var inner = '<div class="medal ' + (x.role && x.role !== 'Spielerin' ? 'k' : 'o') + '">' + esc(kbadge(x, x.name.charAt(0).toUpperCase())) + '</div><div style="min-width:0"><div class="t">' + esc(kName(x)) + '</div><div class="s">' + esc([x.role !== 'Spielerin' ? x.role : x.pos, curSeason === 'alle' ? x.season : '', kTeam === '__all' ? x.club : '', x.note].filter(Boolean).join(' · ')) + '</div></div>';
-        return ed ? '<button class="game" data-act="editk" data-id="' + esc(x.id) + '">' + inner + '</button>' : '<div class="game">' + inner + '</div>';
-      }).join('') + '</div></section>';
-    });
+    var PO = ['Tor', 'Verteidigung', 'Mittelfeld', 'Angriff'], isP = function (x) { return (x.role || 'Spielerin') === 'Spielerin'; }, RE = /(?:^|,\s*)(\d+)\s+Eins(?:atz|ätze),\s*(\d+)\s+Tore?/;
+    var st = function (x) { var m = RE.exec(x.note || ''); return m ? [+m[1], +m[2]] : null; }, any = list.some(function (x) { return isP(x) && st(x); });
+    var row = function (x) {
+      var me = /^Lara\b/.test(x.name || '') && /Nöbauer/i.test(x.name || ''), t = isP(x), a = t ? st(x) : null, rest = String(x.note || '').replace(RE, '').trim(), nm = [x.first, x.last].filter(Boolean).join(' ') || x.name;
+      var sub = [t ? '' : x.role, curSeason === 'alle' ? x.season : '', kTeam === '__all' ? x.club : '', rest].filter(Boolean).join(' · '), c = function (n) { return '<i class="num' + (n ? '' : ' z') + '">' + (n == null ? '–' : n) + '</i>'; };
+      var inner = t ? '<u class="num' + (x.pos === 'Tor' ? ' gk' : '') + '">' + esc(String(x.number || '') || '–') + '</u><span>' + esc(nm) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + (any ? c(a ? a[0] : null) + c(a ? a[1] : null) : '') : '<span>' + esc(nm) + '</span><em>' + esc(sub) + '</em>';
+      var cl = 'kr' + (t ? any ? '' : ' ns' : ' tr') + (me && t ? ' me' : '');
+      return ed ? '<button type="button" class="' + cl + '" data-act="editk" data-id="' + esc(x.id) + '" aria-label="' + esc(nm + (t && x.number ? ', Nummer ' + x.number : '') + (a ? ', ' + a[0] + ' Spiele, ' + a[1] + ' Tore' : '') + (sub ? ', ' + sub : '') + ' bearbeiten') + '">' + inner + '</button>' : '<div class="' + cl + '">' + inner + '</div>';
+    };
+    var srt = function (L) { return L.sort(function (a, b) { return (KROLES.indexOf(a.role) - KROLES.indexOf(b.role)) || (parseInt(a.number, 10) || 999) - (parseInt(b.number, 10) || 999) || a.name.localeCompare(b.name, 'de'); }); };
+    var sec = function (t, L) { return L.length ? '<h3>' + t + ' <span class="num">' + L.length + '</span></h3>' + srt(L).map(row).join('') : ''; }, pls = list.filter(isP), noP = pls.filter(function (x) { return PO.indexOf(x.pos) < 0; });
+    h += '<section class="kl">' + (any ? '<div class="kr-h" aria-hidden="true"><span>Name</span><span>Spiele</span><span>Tore</span></div>' : '') + PO.map(function (p) { return sec(p, pls.filter(function (x) { return x.pos === p; })); }).join('') + sec(noP.length === pls.length ? 'Kader' : 'Ohne Position', noP) + sec('Trainerteam', list.filter(function (x) { return !isP(x); })) + '</section>';
     return h + footer();
   }
   function addLists() {
