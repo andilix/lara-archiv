@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('pub-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('pub-b'); } catch (e) {}
-  if (!kb || bd !== '90c6d25cd07782e5') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '7ad9351b8ccdffb8') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('spieltag-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -4728,7 +4728,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     h += '<label class="wb-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L20 20"/></svg><input type="search" id="gp-q" placeholder="Name oder Verein suchen" aria-label="Name oder Verein suchen" autocomplete="off" value="' + esc(gpQ) + '"></label><div class="wb-l" id="gp-l">' + gpRows(D) + '</div>';
     return h + '<p class="foot" style="text-align:left">Grundlage sind die Aufstellungen aus ' + D.n + (D.n === 1 ? ' Spiel' : ' Spielen') + ' mit ' + D.A.length + ' Gegenspielern. Gezählt wird, wer beim Gegner aufgestellt oder Ersatz war. Spiele ohne eingetragene Aufstellung und Turniere fehlen.</p></div>' + footer();
   }
-  // Fotos und Videos für die Freunde-Webseite freigeben: state.fr = { bild-id: 1 }; ohne Haken kommt nichts hinaus
+  // Fotos und Videos für die Freunde-Webseite freigeben: Fotos sind sichtbar, außer state.fr[id] ist 0; Videos nur mit state.fr[id] = 1
   function frGroups() {
     var G = [], seen = {}, SN = state.seasons || {}, add = function (t, L) { L = L.filter(function (x) { return x[0] && !seen[x[0]] && (seen[x[0]] = 1); }); if (L.length) G.push([t, L]); };
     var ks = Object.keys(SN).sort().reverse();
@@ -4740,13 +4740,14 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     P.sort(function (a, b) { return b.d.localeCompare(a.d); }).forEach(function (x) { add(fmtD(x.d) + ' · ' + x.t, x.p.map(function (i) { return [i, '']; })); });
     return G;
   }
-  function frCount() { var n = 0, f = 0; frGroups().forEach(function (q) { q[1].forEach(function (x) { n++; if ((state.fr || {})[x[0]]) f++; }); }); return f + ' von ' + n + ' freigegeben'; }
+  function frOn(id) { var q = (state.fr || {})[id]; return vids().some(function (v) { return v.a === id; }) ? !!q : q !== 0; }
+  function frCount() { var n = 0, f = 0; frGroups().forEach(function (q) { q[1].forEach(function (x) { n++; if (frOn(x[0])) f++; }); }); return f + ' von ' + n + ' freigegeben'; }
   function renderFreunde() {
-    var F = state.fr || {}, h = header() + tabs() + photoSwitch() + '<section class="frh"><h1>Für Freunde</h1><p>Tippe an, was Laras Freunde sehen dürfen. Ohne Haken bleibt ein Bild nur in der Familie. Auf Mannschaftsfotos sind auch andere Kinder zu sehen.</p><b class="num" id="fr-n" role="status">' + frCount() + '</b></section>';
+    var h = header() + tabs() + photoSwitch() + '<section class="frh"><h1>Für Freunde</h1><p>Alles mit Haken sehen auch Laras Freunde. Tippe ein Bild an, um den Haken wegzunehmen, dann bleibt es nur in der Familie. Neue Fotos bekommen den Haken automatisch, Videos nicht.</p><b class="num" id="fr-n" role="status">' + frCount() + '</b></section>';
     frGroups().forEach(function (q) {
       h += '<section><h2>' + esc(q[0]) + '</h2><div class="gallery">' + q[1].map(function (x) {
         var src = x.length > 2 ? x[2] : x[0];
-        return '<button type="button" class="thumb frt" data-act="frt" data-id="' + esc(x[0]) + '" aria-pressed="' + !!F[x[0]] + '" aria-label="' + esc(x[1] || 'Foto') + ' für Freunde">' + (src ? '<img loading="lazy" src="/_blob/' + esc(src) + '" alt="">' : '') + '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>' + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</button>';
+        return '<button type="button" class="thumb frt" data-act="frt" data-id="' + esc(x[0]) + '" aria-pressed="' + frOn(x[0]) + '" aria-label="' + esc(x[1] || 'Foto') + ' für Freunde">' + (src ? '<img loading="lazy" src="/_blob/' + esc(src) + '" alt="">' : '') + '<i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></i>' + (x[1] ? '<small>' + esc(x[1]) + '</small>' : '') + '</button>';
       }).join('') + '</div></section>';
     });
     return h + footer();
@@ -4760,7 +4761,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function vVs(v) { var g = vGame(v); if (!g) return ''; var own = g.club || state.team || ''; return isT(g.comp) ? g.opp : awayG(g) ? g.opp + ' – ' + own : own + ' – ' + g.opp; }
   function vMB(n) { return String(Math.round(n / 1048576 * 10) / 10).replace('.', ',') + ' MB'; }
   function vCard(v) { return '<button type="button" class="va-c keep" data-act="vplay" data-id="' + esc(v.id) + '"><span class="va-p">' + (v.poster ? '<img loading="lazy" src="/_blob/' + esc(v.poster) + '" alt="">' : '') + '<i aria-hidden="true"></i>' + (v.dur ? '<em class="num">' + vTime(v.dur) + '</em>' : '') + '</span><span class="va-t" style="margin:0;background:none;border-radius:0;color:inherit;font-weight:400"><b>' + esc(v.t) + '</b><small class="num">' + esc([vDate(v) ? fmtD(vDate(v)) : '', vVs(v)].filter(Boolean).join(' · ')) + '</small><span>' + esc(v.c) + '</span></span></button>'; }
-  function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')].concat(!viewOnly && !forcedRO && !family && assets ? [sheetItem('newevp', 'plus', 'Fotos ohne Spiel hinzufügen'), sheetItem('tab', 'team', 'Für Freunde freigeben', ok('freunde'), 'freunde')] : []), 1]]); }
+  function photoSwitch() { var ok = function (v) { return view === v ? '✓' : ''; }; return sheetMenu('Fotos und Videos', [['Fotos und Videos', [sheetItem('tab', 'img', 'Fotos', ok('photos'), 'photos'), sheetItem('tab', 'vid', 'Videos', ok('videos'), 'videos')].concat(!viewOnly && !forcedRO && !family && assets ? [sheetItem('newevp', 'plus', 'Fotos ohne Spiel hinzufügen'), sheetItem('tab', 'team', 'Fotos für Freunde', ok('freunde'), 'freunde')] : []), 1]]); }
   function vCanAdd() { return !viewOnly && !forcedRO && !family && !!assets; }
   function renderVideos() {
     var all = vids(), L = all.filter(function (v) { return vCat === 'Alle' || v.c === vCat; });
@@ -5660,7 +5661,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   $app.addEventListener('click', function (e) {
     var b = e.target.closest('[data-act]'); if (!b) return;
     var a = b.getAttribute('data-act');
-    if (a === 'frt') { if (viewOnly || forcedRO) return; var fi = b.getAttribute('data-id'); state.fr = state.fr || {}; if (state.fr[fi]) delete state.fr[fi]; else state.fr[fi] = 1; b.setAttribute('aria-pressed', !!state.fr[fi]); document.getElementById('fr-n').textContent = frCount(); persist(); return; }
+    if (a === 'frt') { if (viewOnly || forcedRO) return; var fi = b.getAttribute('data-id'); state.fr = state.fr || {}; var fo = frOn(fi), fv = vids().some(function (v) { return v.a === fi; }); if (fo === fv) delete state.fr[fi]; else state.fr[fi] = fv ? 1 : 0; b.setAttribute('aria-pressed', !fo); document.getElementById('fr-n').textContent = frCount(); persist(); return; }
     if (a === 'matchday') { if (e.target.closest('a')) return; mdBack = view === 'games' ? 'games' : 'start'; mdId = b.getAttribute('data-id'); view = 'matchday'; render(); window.scrollTo(0, 0); return; }
     if (a === 'magazin') { mgP = null; mgDraft = null; view = 'magazin'; render(); window.scrollTo(0, 0); return; }
     if (a === 'mgopen') { mgP = b.getAttribute('data-v') || null; mgDraft = null; render(); window.scrollTo(0, 0); return; }
