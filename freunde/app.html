@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('fr-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('fr-b'); } catch (e) {}
-  if (!kb || bd !== '5936e539a5015fb7') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'f2673b6d90ae0557') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('freunde-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2422,7 +2422,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     ['Beinarbeit und Koordination', 2, ['2 × schnelle Schritte vorwärts', '2 × Sidesteps je Richtung', '4 × kurzer Antritt, dann Ball fangen'], '4 Hütchen im Abstand von 1 Meter'],
     ['Fangtechnik', 3, ['5 × flach und hüfthoch: Ball im „Körbchen“ vor dem Körper sichern', '5 × halbhoch: zügige Würfe direkt auf die Hände', '5 × brusthoch und höher: Hände bilden ein „W“, Ellbogen leicht gebeugt', '5 × fangen nach seitlicher Bewegung'], 'Trainer/in steht 5–7 Meter entfernt'],
     ['Abtauchen und Hechten', 3, ['3 × je Seite flache Bälle, seitlich abrollen', '2 × je Seite halbhohe Bälle', '2 × je Seite hechten nach Sidesteps'], 'Über Unterarm, Hüfte und Oberschenkel abrollen. Zwischen den Serien kurz erholen.'],
-    ['Flanken und hohe Bälle', 3, ['3 × Flanken von links', '3 × Flanken von rechts', '2 × hohe Bälle zum Fausten'], 'Am höchsten Punkt fangen und laut rufen, wie im Team ausgemacht: „Torfrau!“, „Leo!“ oder „Hab ich!“'],
+    ['Flanken und hohe Bälle', 3, ['3 × Flanken von links', '3 × Flanken von rechts', '2 × hohe Bälle zum Fausten'], 'Am höchsten Punkt fangen und laut rufen, wie im Team ausgemacht: „Torfrau!“, „Capybara!“ oder „Hab ich!“'],
     ['Spielaufbau', 2, ['Kurze, scharfe Flachpässe mit beiden Füßen', '3 × Rückpass: mit dem ersten Kontakt zur Seite, dann abspielen', '2 × gezielter Abwurf, gerollt und über Kopf', '2 × lockerer Abschlag']],
     ['Spielnahe Torschüsse', 3, ['4 × mit halber Kraft direkt auf die Torfrau', '4 × platziert und haltbar aus etwa 16 Metern, auch mit Nachschuss', '2 × Reaktion aus 6–8 Metern', '2 × sichere Fangbälle zum Abschluss'], 'Mit einem guten Gefühl aufhören']
   ], wu = { i: 0, left: WUP[0][1] * 60, end: 0, done: false }, wuT = 0, wuAc = null, wuLock = null;
