@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('fr-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('fr-b'); } catch (e) {}
-  if (!kb || bd !== 'ccd7295443d1f141') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== 'e75b619e3cc4515f') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('freunde-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2610,7 +2610,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     return sheetMenu('Statistik-Menü', [['Statistik', [sheetItem('tab', 'report', 'Statistik', ok('stats'), 'stats'), sheetItem('compare', 'compare', 'Saisonvergleich', ok('compare')), sheetItem('map', 'map', 'Landkarte', ok('map')), sheetItem('travel', 'bus', 'Reisebilanz', ok('travel')), sheetItem('tab', 'opps', 'Gegner', ok('opp'), 'opp'), sheetItem('opptop', 'opptop', 'Häufige Gegner', ok('opptop'))].concat(FR ? [] : [sheetItem('oppmen', 'weg', 'Häufige Gegenspieler', ok('oppmen'))]), 1]]);
   }
   function laraMenu() {
-    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start')), sheetItem('cal', 'cal', 'Kalender', ok('cal')), ].concat(FR ? [] : [sheetItem('warm', 'warm', 'Aufwärmen', ok('warm')), sheetItem('goals', 'goals', 'Ziele', ok('goals'))]).concat(!FR && cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat(FR ? [] : [sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]);
+    var ok = function (v) { return view === v ? '✓' : ''; }, I = [sheetItem('home', 'home', 'Übersicht', ok('start')), sheetItem('cal', 'cal', 'Kalender', ok('cal')), ].concat(FR ? [] : [sheetItem('goals', 'goals', 'Ziele', ok('goals'))]).concat(!FR && cbEv() ? [sheetItem('comeback', 'comeback', 'Comeback', ok('comeback'))] : []).concat(FR ? [] : [sheetItem('diary', 'diary', 'Tagebuch')]).concat(viewOnly || forcedRO ? [] : [sheetItem('profile', 'pen', 'Profil bearbeiten')]).concat(FR ? [] : [sheetItem('warm', 'warm', 'Aufwärmen', ok('warm'))]);
     return sheetMenu(esc(String(state.child || 'Lara').split(' ')[0]) + '-Menü', [[esc(String(state.child || 'Lara').split(' ')[0]), I, 1]]);
   }
   function qMenu(vi, pi) {
