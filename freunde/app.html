@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('fr-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('fr-b'); } catch (e) {}
-  if (!kb || bd !== 'f2673b6d90ae0557') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '7358f7bb8e1fe30c') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('freunde-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -5044,7 +5044,7 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
       '<button data-act="tab" data-v="squad" aria-pressed="' + (view === 'squad' || view === 'kform' || view === 'weg' || view === 'coaches') + '">Kader</button></nav>';
   }
   function footer() {
-    var t = !dbReady ? 'Stand: 01.01.2027 · Freunde-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
+    var t = !dbReady ? 'Stand: 02.01.2027 · Freunde-Ansicht' : saveErr ? 'Speichern ist fehlgeschlagen. Bitte später erneut versuchen.' : 'Alle Änderungen werden gespeichert.';
     var themeSel = '<label class="themesel"><span>Design</span><select id="theme-sel" aria-label="Design"><option value=""' + (theme === '' ? ' selected' : '') + '>Automatisch</option><option value="light"' + (theme === 'light' ? ' selected' : '') + '>Hell</option><option value="dark"' + (theme === 'dark' ? ' selected' : '') + '>Dunkel</option></select></label>';
     if (FR) return '<p class="foot">' + t + '</p><div class="ftl"><a class="btn sm" style="text-decoration:none" href="index.html#abmelden">Abmelden</a>' + themeSel + '</div>';
     if (viewOnly) return reportsSection() + '<p class="foot">' + t + '</p><p class="foot" id="rep-ok" role="status"></p>' + reportDialog() + '<div class="ftl">' + (forcedRO ? '' : '<button data-act="ro">Bearbeiten aktivieren</button>') + '<a href="https://claude.ai/artifact/GL3ZrPb4Wshh1rDw8BdkzM" target="_blank" rel="noopener">Sitemap</a><button data-act="repopen">Fehler melden</button>' + themeSel + '</div>';
