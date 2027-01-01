@@ -2,7 +2,7 @@
 (function () {
   var kb = null; try { kb = localStorage.getItem('fr-k'); } catch (e) {}
   var bd = null; try { bd = localStorage.getItem('fr-b'); } catch (e) {}
-  if (!kb || bd !== '1af1cee5f40fe583') { location.replace('index.html' + location.hash); return; }
+  if (!kb || bd !== '5936e539a5015fb7') { location.replace('index.html' + location.hash); return; }
   try { localStorage.setItem('freunde-ro', '1'); } catch (e) {}
   var raw = Uint8Array.from(atob(kb), function (c) { return c.charCodeAt(0); });
   var keyP = crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
@@ -2418,13 +2418,13 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
   function ziInput(e) { if (e.target.id === 'yr-t') { yrT = e.target.value; clearTimeout(yrDraw.t); yrDraw.t = setTimeout(yrDraw, 350); return; } if (e.target.id === 'zi-fb' || e.target.id === 'zi-fw') { if (e.target.id === 'zi-fb') zi.fb = e.target.value; else zi.fw = e.target.value; document.getElementById('zi-fp').textContent = ziMsg().replace(/^\*|\*(?= \()/g, ''); document.getElementById('zi-wa').href = ziWa(); return; } var o = { 'zi-v': 'zi-o', 'zi-from': 'zi-fo', 'zi-goal': 'zi-go' }[e.target.id]; if (o) { document.getElementById(o).textContent = e.target.value; return; } if (e.target.id === 'zi-m' || e.target.id === 'zi-s') { var m = val('zi-m'); document.getElementById('zi-hint').innerHTML = ziHint(m, val('zi-s')); document.getElementById('zi-tl').textContent = ZIM[m].max ? 'Höchstens' : 'Zielwert'; } }
   // Aufwärmen für Torfrauen: fester Ablauf mit Stoppuhr, der Stand gilt nur für diese Sitzung
   var WUP = [
-    ['Allgemeine Erwärmung', 3, ['Locker einlaufen', 'Sidesteps und Rückwärtslaufen', 'Kniehebelauf und Anfersen', 'Schulter- und Armkreisen', 'Hüfte, Hand- und Sprunggelenke mobilisieren']],
+    ['Allgemeine Erwärmung', 4, ['Locker einlaufen: Sidesteps, Überkreuzlaufen, rückwärts', 'Kniehebelauf und Anfersen', 'Hüfte: Knie nach außen und innen kreisen', 'Armkreisen, Handgelenke lockern', 'Ausfallschritte mit Drehung des Oberkörpers', 'Auf die Zehenspitzen hochdrücken, sauber abrollen', 'Locker federn, auch auf einem Bein weich landen']],
     ['Beinarbeit und Koordination', 2, ['2 × schnelle Schritte vorwärts', '2 × Sidesteps je Richtung', '4 × kurzer Antritt, dann Ball fangen'], '4 Hütchen im Abstand von 1 Meter'],
-    ['Fangtechnik', 3, ['5 × Bälle auf Brusthöhe', '5 × flache Bälle', '5 × halbhohe Bälle', '5 × fangen nach seitlicher Bewegung'], 'Trainer/in steht 5–7 Meter entfernt'],
-    ['Abtauchen und Hechten', 4, ['3 × je Seite flache Bälle aus der Grundstellung', '3 × je Seite halbhohe Bälle', '2 × je Seite hechten nach Sidesteps'], 'Kurze Erholung zwischen den Serien'],
-    ['Flanken und hohe Bälle', 3, ['3 × Flanken von links', '3 × Flanken von rechts', '2 × hohe Bälle zum Fausten'], 'Laut rufen: „HAB ICH!“'],
-    ['Spielaufbau', 2, ['3 × Rückpass mit rechts und links verarbeiten', '2 × gezielter Abwurf', '2 × langer Abschlag']],
-    ['Spielnahe Torschüsse', 3, ['4 × kontrollierte Schüsse aus 12–16 Metern', '4 × platzierte, haltbare Schüsse in die Ecken', '2 × Reaktionsbälle', '2 × sichere Fangbälle zum Abschluss']]
+    ['Fangtechnik', 3, ['5 × flach und hüfthoch: Ball im „Körbchen“ vor dem Körper sichern', '5 × halbhoch: zügige Würfe direkt auf die Hände', '5 × brusthoch und höher: Hände bilden ein „W“, Ellbogen leicht gebeugt', '5 × fangen nach seitlicher Bewegung'], 'Trainer/in steht 5–7 Meter entfernt'],
+    ['Abtauchen und Hechten', 3, ['3 × je Seite flache Bälle, seitlich abrollen', '2 × je Seite halbhohe Bälle', '2 × je Seite hechten nach Sidesteps'], 'Über Unterarm, Hüfte und Oberschenkel abrollen. Zwischen den Serien kurz erholen.'],
+    ['Flanken und hohe Bälle', 3, ['3 × Flanken von links', '3 × Flanken von rechts', '2 × hohe Bälle zum Fausten'], 'Am höchsten Punkt fangen und laut rufen, wie im Team ausgemacht: „Torfrau!“, „Leo!“ oder „Hab ich!“'],
+    ['Spielaufbau', 2, ['Kurze, scharfe Flachpässe mit beiden Füßen', '3 × Rückpass: mit dem ersten Kontakt zur Seite, dann abspielen', '2 × gezielter Abwurf, gerollt und über Kopf', '2 × lockerer Abschlag']],
+    ['Spielnahe Torschüsse', 3, ['4 × mit halber Kraft direkt auf die Torfrau', '4 × platziert und haltbar aus etwa 16 Metern, auch mit Nachschuss', '2 × Reaktion aus 6–8 Metern', '2 × sichere Fangbälle zum Abschluss'], 'Mit einem guten Gefühl aufhören']
   ], wu = { i: 0, left: WUP[0][1] * 60, end: 0, done: false }, wuT = 0, wuAc = null, wuLock = null;
   function wuLeft() { return wu.end ? Math.max(0, Math.ceil((wu.end - Date.now()) / 1000)) : wu.left; }
   function wuClock(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
@@ -2454,8 +2454,9 @@ section > h2, .report h2 { border: 0 !important; padding: 0 2px !important; colo
     var P = WUP[wu.i], sum = WUP.reduce(function (n, p) { return n + p[1]; }, 0), x = cbEv(), l = wuLeft(), hurt = x && (!x.until || x.until > today());
     var h = header() + tabs() + '<div class="wb wu"><div class="wb-h"><h1>Aufwärmen</h1><p>' + sum + ' Minuten in ' + WUP.length + ' Schritten. Etwa 5 Minuten vor dem Anpfiff fertig sein.</p><p class="wu-m"><b>Material:</b> 6–8 Bälle, 4 Hütchen, 1 Tor</p></div>';
     if (hurt) h += '<p class="wu-n"><b>Gerade verletzt</b>Erst wieder aufwärmen, wenn Ärztin oder Arzt das Training erlaubt.</p>';
-    h += '<div class="wu-c">' + (wu.done ? '<small>Fertig</small><h2>Bereit fürs Spiel</h2><ul><li>Einen Schluck trinken</li><li>Handschuhe und Schuhe prüfen</li><li>Dreimal tief durchatmen</li></ul>' : '<small>Schritt ' + (wu.i + 1) + ' von ' + WUP.length + '</small><h2>' + P[0] + '</h2><div class="wu-t num" id="wu-t" role="timer">' + wuClock(l) + '</div><div class="wu-p"><i id="wu-b" style="width:' + (100 - l / (P[1] * 60) * 100) + '%"></i></div><ul>' + P[2].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' + (P[3] ? '<p class="wu-h">' + P[3] + '</p>' : '')) +
-      '<div class="wu-a"><button type="button" class="btn keep wu-go" data-act="wugo">' + (wu.done ? 'Noch einmal' : wu.end ? 'Pause' : 'Start') + '</button>' + (wu.done ? '' : '<button type="button" class="btn keep" data-act="wunext">' + (wu.i < WUP.length - 1 ? 'Weiter' : 'Fertig') + '</button>') + '</div></div>';
+    var A = '<div class="wu-a"><button type="button" class="btn keep wu-go" data-act="wugo">' + (wu.done ? 'Noch einmal' : wu.end ? 'Pause' : 'Start') + '</button>' + (wu.done ? '' : '<button type="button" class="btn keep" data-act="wunext">' + (wu.i < WUP.length - 1 ? 'Weiter' : 'Fertig') + '</button>') + '</div>';
+    h += '<div class="wu-c">' + (wu.done ? '<small>Fertig</small><h2>Bereit fürs Spiel</h2><ul><li>Einen Schluck trinken</li><li>Handschuhe und Schuhe prüfen</li><li>Dreimal tief durchatmen</li></ul>' + A : '<small>Schritt ' + (wu.i + 1) + ' von ' + WUP.length + '</small><h2>' + P[0] + '</h2><div class="wu-t num" id="wu-t" role="timer">' + wuClock(l) + '</div><div class="wu-p"><i id="wu-b" style="width:' + (100 - l / (P[1] * 60) * 100) + '%"></i></div>' + A + '<ul>' + P[2].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' + (P[3] ? '<p class="wu-h">' + P[3] + '</p>' : '')) +
+      '</div>';
     h += '<section><h2>Ablauf</h2><ol class="wu-l">' + WUP.map(function (p, i) { var d = wu.done || i < wu.i, c = !wu.done && i === wu.i; return '<li><button type="button" class="keep' + (c ? ' on' : d ? ' ok' : '') + '" data-act="wujump" data-i="' + i + '"' + (c ? ' aria-current="step"' : '') + '><i aria-hidden="true">' + (d ? '✓' : i + 1) + '</i><b>' + p[0] + '</b><small class="num">' + p[1] + ' Min.</small></button></li>'; }).join('') + '</ol></section>';
     if (wu.i || wu.done || wu.end || l < P[1] * 60) h += '<button type="button" class="btn keep" data-act="wureset">Von vorne beginnen</button>';
     h += '<section><h2>Tipps für den Spieltag</h2><ul class="wu-tp">' + [
